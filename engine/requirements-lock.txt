@@ -1,0 +1,9 @@
+# Verified on CPython 3.13.14; exact transitive runtime pins.
+numpy==2.5.1
+scipy==1.18.1
+astropy==7.2.4
+astropy-iers-data==0.2026.12.21.0.35.56
+pyerfa==2.0.1.5
+packaging==26.3
+PyYAML==6.0.3
+pytest==9.2.0

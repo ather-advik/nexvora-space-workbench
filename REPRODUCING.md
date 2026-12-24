@@ -1,6 +1,6 @@
 # Reproduction guide
 
-1. Use Python 3.11+ and Node.js 22.
+1. Use Python 3.13 for the checked-in exact environment lock and Node.js 22. The installable package supports Python 3.11+.
 2. Install `python -m pip install -r engine/requirements-lock.txt` and `python -m pip install --no-deps ./engine`.
 3. Run `python -m pytest -q tests`.
 4. Regenerate synthetic experiment manifests with `python research/run_experiments.py`.

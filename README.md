@@ -25,7 +25,7 @@ flowchart LR
 
 ## Install and run
 
-Python 3.11+ is required.
+The installable package supports Python 3.11+. The exact repository lock and CI run use Python 3.13.
 
 ```sh
 python -m pip install .

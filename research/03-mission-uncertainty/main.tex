@@ -1,3 +1,62 @@
-\documentclass{article}\usepackage[margin=1in]{geometry}\title{Numerical Reliability and Uncertainty in CubeSat Mission Estimates}\author{NEXVORA Space Workbench contributors}\date{Draft 0.1}\begin{document}\maketitle
-\begin{abstract}This package defines a reproducible uncertainty study around idealized two-body transfer and power/eclipse calculations. Quantitative results remain pending execution and review.\end{abstract}
-\section{Question}How do input uncertainty and time-step resolution affect transfer delta-v and eclipse energy estimates under stated idealizations?\section{Methods}Use seeded Monte Carlo input draws; compare analytic Kepler/Hohmann values; evaluate power-ledger convergence over successively halved time steps; report quantiles and numerical differences.\section{Results}Not measured yet. Populate from versioned runs only.\section{Limitations}Point-mass, circular-orbit, constant-load and simple eclipse assumptions omit perturbations, thermal effects, battery dynamics, faults, and operational constraints.\section{Reproduction}Use \texttt{nexvora\_space.mission} with recorded parameters and seed.\section*{References}Curtis, H. D. (2013), Orbital Mechanics for Engineering Students, 3rd ed., Butterworth-Heinemann.\end{document}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\title{Numerical Reliability and Input Uncertainty in Idealized CubeSat Mission Estimates}
+\author{Advik Bhange \\ NEXVORA Space Workbench}
+\date{Software research draft, version 0.2}
+\begin{document}
+\maketitle
+\begin{abstract}
+We quantify seeded altitude uncertainty in an idealized Hohmann delta-v calculation and compare a simple eclipse power ledger across time steps against a one-second numerical reference. A 50,000-sample simulation (seed 71000) produced mean delta-v 216.678 m/s, standard deviation 0.772 m/s, and 5th--95th percentile interval 215.404--217.947 m/s. Power-ledger net-energy absolute error versus the one-second reference ranged from approximately 0.0315 to 0.0945 Wh for 120, 60 and 30 s steps, and was below 10$^{-9}$ Wh for 15 s in this phase-aligned case. These are simulated outputs, not mission predictions or hardware validation.
+\end{abstract}
+\section{Research questions}
+How does seeded altitude input uncertainty propagate to idealized transfer delta-v, and how sensitive is a simplified eclipse/load energy ledger to its integration step?
+\section{Methods}
+The uncertainty experiment draws 50,000 altitudes with fixed seed 71000, evaluates the package's two-body Hohmann calculation, and reports the mean, standard deviation and empirical 5th/95th percentiles.
+
+Inputs and code are recorded in \url{research/run_experiments.py} and \url{research/results/mission_uncertainty.json}. This estimates one selected altitude uncertainty distribution; it is not a full mission uncertainty model.
+
+The power experiment uses a circular orbit radius of 6,878,137 m, 30 W panel peak, 0.28 panel efficiency, incidence cosine 0.9, 0.36 eclipse fraction, constant 7 W load and one day duration. Net energy at 120, 60, 30 and 15 s steps is compared with a 1 s reference. A finite step grid can alias eclipse transitions, so monotonic error reduction is not assumed.
+\section{Results}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}
+\toprule
+Statistic & Simulated result \\
+\midrule
+Monte Carlo samples / seed & 50,000 / 71000 \\
+Mean delta-v & 216.678 m/s \\
+Standard deviation & 0.772 m/s \\
+5th--95th percentiles & 215.404--217.947 m/s \\
+\bottomrule
+\end{tabular}
+\caption{Hohmann transfer sensitivity to the seeded altitude draw.}
+\end{table}
+\begin{table}[ht]
+\centering
+\begin{tabular}{rr}
+\toprule
+Step (s) & Absolute net-energy difference from 1 s reference (Wh) \\
+\midrule
+120 & 0.0315 \\
+60 & 0.0945 \\
+30 & 0.0315 \\
+15 & $6.35\times10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\caption{Power ledger timestep comparison. Reference net energy is -53.5605 Wh.}
+\end{table}
+The nonmonotonic 60 s error illustrates transition alignment effects in this coarse rectangular integration. The unusually small 15 s difference is likewise specific to this orbit, grid and phase; it is not a general convergence guarantee.
+\section{Limitations}
+The transfer uses two-body coplanar circular-orbit and impulsive-burn assumptions. Monte Carlo samples only one altitude uncertainty input. The power ledger uses a simplified eclipse fraction, constant load and idealized panel incidence/efficiency; it omits battery state-of-charge limits, thermal behavior, degradation, attitude scheduling, orbital perturbations and faults. The 1 s calculation is a numerical reference, not an analytical truth. No real spacecraft data are included.
+\section{Reproduction}
+From repository root, run \url{python research/run_experiments.py}. Exact inputs, seed, outcomes and timestep comparisons are in \url{research/results/mission_uncertainty.json}. Unit tests compare Kepler/Hohmann calculations against direct analytical expressions and check power ledger edge conditions.
+\section*{AI assistance and status}
+AI assistance was used in code, documentation and manuscript drafting. This is an unreviewed software research draft, not a peer-reviewed paper or flight analysis.
+\begin{thebibliography}{9}
+\bibitem{curtis} H. D. Curtis, \emph{Orbital Mechanics for Engineering Students}, 3rd ed., Butterworth-Heinemann, 2013.
+\bibitem{vallado} D. A. Vallado, \emph{Fundamentals of Astrodynamics and Applications}, 4th ed., Microcosm Press, 2013.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,55 @@
+{
+  "protocol": "seeded altitude Monte Carlo plus eclipse power-ledger timestep convergence against 1 s numerical reference",
+  "monte_carlo": {
+    "n": 50000,
+    "seed": 71000,
+    "mean_dv_m_s": 216.6777165337594,
+    "std_dv_m_s": 0.7719267206460508,
+    "p05_m_s": 215.40352265154314,
+    "p95_m_s": 217.94733539566386
+  },
+  "power_inputs": {
+    "orbit_radius_m": 6878137.0,
+    "panel_peak_w": 30.0,
+    "panel_efficiency": 0.28,
+    "incidence_cosine": 0.9,
+    "eclipse_fraction": 0.36,
+    "load_w": 7.0,
+    "duration_s": 86400.0
+  },
+  "power_reference_net_energy_wh": -53.56049999923414,
+  "power_step_results": [
+    {
+      "step_s": 120.0,
+      "net_energy_wh": -53.59200000000658,
+      "reference_1s_wh": -53.56049999923414,
+      "abs_error_wh": 0.03150000077243931,
+      "minimum_energy_wh": 446.4079999999934,
+      "classification": "simulated numerical convergence"
+    },
+    {
+      "step_s": 60.0,
+      "net_energy_wh": -53.46599999998074,
+      "reference_1s_wh": -53.56049999923414,
+      "abs_error_wh": 0.0944999992534008,
+      "minimum_energy_wh": 446.53400000001926,
+      "classification": "simulated numerical convergence"
+    },
+    {
+      "step_s": 30.0,
+      "net_energy_wh": -53.5290000000324,
+      "reference_1s_wh": -53.56049999923414,
+      "abs_error_wh": 0.03149999920174196,
+      "minimum_energy_wh": 446.4709999999676,
+      "classification": "simulated numerical convergence"
+    },
+    {
+      "step_s": 15.0,
+      "net_energy_wh": -53.56049999986868,
+      "reference_1s_wh": -53.56049999923414,
+      "abs_error_wh": 6.345430847431999e-10,
+      "minimum_energy_wh": 446.4395000001313,
+      "classification": "simulated numerical convergence"
+    }
+  ]
+}

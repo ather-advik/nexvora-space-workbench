@@ -1,40 +1,86 @@
 # NEXVORA Space Workbench
 
-An independent, reproducible Python science package plus a static mission-control interface. Version 0.1 is an engineering prototype: the Python kernels are executable; the web UI uses clearly labeled deterministic preview data and has no browser-to-Python bridge.
+NEXVORA is an independent scientific Python package and browser based aerospace engineering workstation. Version 0.2.0 contains executable orbital, transit, actuator identification, attitude propagation, power and telemetry tools. All bundled study results are simulated numerical experiments unless explicitly marked otherwise.
 
 ```mermaid
 flowchart LR
-  A[Deterministic fixtures] --> B[Python 3.11 scientific kernels]
-  B --> C[pytest and CLI benchmark]
-  A --> D[Next.js static interface]
-  C --> E[CSV / JSON reports]
-  F[Imported source copies] --> G[Provenance register]
+  F[Deterministic fixtures] --> P[Python nexvora_space]
+  P --> T[pytest and reproducible study runner]
+  T --> R[CSV and JSON result manifests]
+  P --> W[Pyodide browser runtime]
+  W --> UI[Next.js / React Three Fiber / Plotly workstation]
+  L[Lean 4 + Mathlib proofs] --> CI[GitHub Actions]
+  T --> CI
+  UI --> CI
 ```
 
-## Modules
+## Features
 
-- Transit: seeded 500 ppm synthetic noise, random dropout/downlink gap injection, Astropy BoxLeastSquares recovery, CSV/JSON benchmark CLI.
-- ADCS: first-order ARX identification of supplied command/angle telemetry, R² and velocity RMSE. MG90S-class equipment is actuator identification only, not flight-qualified hardware.
-- Mission: SI two-body orbital period/Hohmann estimates, idealized eclipse/power accumulation, seeded altitude-uncertainty Monte Carlo.
-- Web: responsive static Next.js preview with transit dropout and CSV export, attitude command visualization, and Hohmann calculator. Python calculations are run in the package/CLI, not silently claimed in-browser.
+- **Transit recovery:** deterministic BLS with Astropy and NumPy backends, simulated Gaussian noise, random and periodic gaps, independent seeds, periodogram and folded light curve plots.
+- **ADCS:** rigid-body quaternion propagation with three reaction wheels, wheel momentum and torque saturation, PID control with anti-windup, gravity-gradient and configurable sinusoidal disturbances. This is a simulated idealized model. MG90S/MPU6050 work is actuator identification only, not flight qualification.
+- **Orbit and power:** two-body Kepler periods, coplanar Hohmann transfers, eclipse and energy ledger with explicit SI units and stated idealizations.
+- **Telemetry:** CRC-protected packet framing, sequence/time integrity checks, fault injection, anomaly flags, and lossless zlib/LZMA compression measurements.
+- **Web:** real Three.js/React Three Fiber 1U CubeSat and reaction wheel visualization, Plotly scientific plots, interactive controls, and local Pyodide execution of the packaged Python engine. The UI requires network access to load the pinned Pyodide runtime from jsDelivr on first visit; it does not imply a static-hosted Python server.
+- **Formal methods:** Lean 4 + Mathlib source and CI build for named arithmetic/orbital lemmas. Only statements that pass the recorded Lean build are presented as verified.
 
-## Install and reproduce
+## Install and run
+
+Python 3.11+ is required.
 
 ```sh
-python -m pip install ./engine
+python -m pip install .
 python -m pip install pytest
 pytest -q
 nexvora-bench --trials 12 --seed 2026 --csv benchmark.csv --json benchmark.json
 ```
 
-`python -m pip install ./engine` requires Python 3.11+ and installs NumPy, SciPy, and Astropy. Web build: `cd web && npm ci && npm run build`; static output is `web/out/`, suitable for Vercel static output or GitHub Pages artifact deployment. No backend is configured.
+Build the web workstation:
 
-## Initial reproducible benchmark
+```sh
+cd web
+npm ci
+npm run build
+npm run test:e2e
+```
 
-Executed locally with CPython 3.13.14, NumPy 2.5.1, SciPy 1.18.1 and Astropy 7.2.4: `python -m nexvora_space.cli --trials 12 --seed 2026` reported 12/12 trials (1.0 fraction) with absolute period error below 0.1 day. Each trial used the deterministic synthetic setup, a fixed 3 day period and 500 ppm Gaussian noise; random dropout ranged from 0 to 30% and an 8% periodic downlink window was applied. The generated row-level manifest is `benchmark.json`. This small, seeded result is a reproducibility check, not a general recovery performance estimate. No timing benchmark or independent hardware result is supplied.
+Builds use static export. GitHub Pages project path configuration is handled by CI. The Pyodide browser runtime is downloaded from its pinned CDN URL; offline browser execution is not currently supported.
 
-## Scientific boundaries
+## Reproducible study results
 
-The transit fixtures are simulated, not archived Kepler data. The ADCS estimator is a linear ARX model, not a rigid-body reaction-wheel simulation or a validated PID tuner. Power/eclipse uses a circular orbit and a constant eclipse fraction; battery energy may go negative because this is an unconstrained energy ledger. Hohmann assumes coplanar circular orbits and impulsive burns. These tools are educational and are not flight software.
+Run `python research/run_experiments.py` to regenerate versioned CSV/JSON manifests under `research/results/`. The committed results were generated with deterministic seeds and are synthetic/simulated:
 
-Three research folders contain manuscript **draft packages**, with explicit result placeholders until their reproducible experiments and literature reviews are completed. No publication, novelty, Lean verification, authorship beyond the disclosed project contribution, or experimental result is asserted. AI assistance was used for implementation drafting; all scientific claims require human review.
+| Study | Cases | Result summary |
+|---|---:|---|
+| Transit recovery | 270 | At 250 and 500 ppm, all 30 trials in each of three gap patterns recovered within the configured period tolerance. At 1000 ppm, recovery was 0.70 random, 0.90 periodic, and 0.60 combined. Wilson 95% intervals are in `summary.json`. |
+| ARX identification | 90 | Synthetic held-out mean R²: step 0.9911, chirp 0.9315, PRBS 0.9566. These are simulated fixture results, not measurements from an ESP32/servo/IMU. |
+| Attitude integration reference | 120 | Constant-torque analytic comparison. Maximum angle error fell from 4.03e-10 rad at 0.2 s to 1.18e-13 rad at 0.025 s across the recorded cases. |
+| Mission uncertainty | 50,000 | Seed 71000 altitude Monte Carlo: Δv mean 216.678 m/s, SD 0.772 m/s, 5th–95th percentiles 215.404–217.947 m/s. Power integration is compared to a 1 s numerical reference in the manifest. |
+
+These experiments validate software behavior under specified synthetic assumptions; they do not validate a physical spacecraft or establish operational performance. Full protocols and limitations are in the three manuscript packages.
+
+## Validation and security
+
+```sh
+python -m pytest -q tests
+python research/run_experiments.py
+cd web && npm ci && npm audit --audit-level=high && npm run build && npm run test:e2e
+python -m pip_audit -r engine/requirements-lock.txt
+```
+
+GitHub Actions runs Python tests and dependency audit, web audit/build/browser checks, Lean build and Pages deployment. Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for supported reporting. Release wheels and source archives are generated with `python -m build engine`; they are installable artifacts, not uploaded to PyPI by this workflow.
+
+## Research packages
+
+`research/01-transit-gaps`, `research/02-actuator-identification`, and `research/03-mission-uncertainty` each contain a LaTeX draft, exact reproduction commands and corresponding machine-readable results. They are draft manuscripts, not peer-reviewed publications. No novelty or physical validation claim is made.
+
+## Provenance and disclosure
+
+Imported local source and license details are recorded in `provenance/IMPORTS.md`; copied ExoSignal source license text is preserved in `provenance/EXOSIGNAL-LICENSE`. Other named projects are not represented as contributors or upstream code sources unless listed there. NEXVORA implementation and research scripts were developed independently in this repository. AI assistance was used to draft and refine code, documentation, tests and manuscript text; a human maintainer remains responsible for source review, scientific interpretation and release decisions.
+
+## Deployment
+
+GitHub Actions builds the static site and deploys the artifact to GitHub Pages after push to `main`. For Vercel, import the repository, set the project root to `web`, and use `npm ci` / `npm run build`. GitHub Pages remains the reproducible default deployment.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Third-party attribution and source licensing are recorded separately in `provenance/`.

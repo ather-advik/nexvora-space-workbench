@@ -1,3 +1,64 @@
-\documentclass{article}\usepackage[margin=1in]{geometry}\title{Actuator Identification and Attitude Model Validation with Low-Cost Telemetry}\author{NEXVORA Space Workbench contributors}\date{Draft 0.1}\begin{document}\maketitle
-\begin{abstract}We define a telemetry-based first-order ARX identification study and its validation protocol. No physical experiment or result is claimed in this draft.\end{abstract}
-\section{Question}When does a first-order ARX model adequately predict the response of a low-cost servo test fixture across step, chirp, and PRBS excitation?\section{Methods}Keep training and independent test sessions separate, preserve raw timestamped telemetry, document sensor calibration and sample timing, and report R-squared and velocity RMSE with uncertainty across repeated runs.\section{Results}No physical telemetry has been imported. Results pending measured data and independent test protocol.\section{Limitations}Servo/IMU bench behavior is actuator identification, not reaction-wheel dynamics, spacecraft attitude qualification, or flight hardware evidence.\section{Reproduction}Record experiment configuration and role metadata; run the engine identification function on the independent test data.\section*{References}Ljung, L. (1999), System Identification: Theory for the User, 2nd ed., Prentice Hall.\end{document}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\title{Synthetic Actuator Identification and Idealized Attitude Integrator Validation}
+\author{Advik Bhange \\ NEXVORA Space Workbench}
+\date{Software research draft, version 0.2}
+\begin{document}
+\maketitle
+\begin{abstract}
+This software study asks whether a first-order ARX identification pipeline recovers synthetic actuator dynamics under step, chirp and PRBS excitation, and whether the attitude propagation implementation agrees with a constant-torque analytic reference. Across 90 synthetic held-out identification cases, mean R-squared was 0.9911 (step), 0.9315 (chirp) and 0.9566 (PRBS). Across 120 numerical reference cases, maximum attitude-angle error decreased from 4.03e-10 rad at 0.2 s to 1.18e-13 rad at 0.025 s. No physical telemetry was measured; these values characterize generated fixtures and deterministic software comparisons.
+\end{abstract}
+\section{Research questions}
+(1) How does excitation affect held-out fit of the package's first-order ARX estimator on a known synthetic actuator? (2) How does integration step affect error against a constant-torque attitude reference?
+\section{Methods}
+The identification sweep contains 30 seeded cases for each of step, chirp and PRBS. Synthetic commands and responses are generated with fixed first-order coefficients plus noise; fitting and scoring use separated portions of each generated series. The reported R-squared and angular-velocity RMSE are averaged by excitation in \texttt{research/results/summary.json}. This design is a software regression experiment and must not be interpreted as ESP32/MG90S/MPU6050 measurements.
+
+The attitude reference sweep contains 120 cases spanning time steps 0.2, 0.1, 0.05 and 0.025 s with 30 torque cases per step. Constant inertial-axis torque on an idealized rigid body has a closed-form quadratic angle and linear rate solution. The implementation's quaternion attitude is compared to that reference after propagation. The model's other behaviors (wheel momentum/torque saturation, PID and disturbances) are separately covered by unit tests and are not validated against hardware.
+\section{Results}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Excitation & Mean held-out $R^2$ & Mean velocity RMSE (model units/s) \\
+\midrule
+Step & 0.9911 & 1.3835 \\
+Chirp & 0.9315 & 1.3935 \\
+PRBS & 0.9566 & 1.4110 \\
+\bottomrule
+\end{tabular}
+\caption{Synthetic first-order ARX holdout results; 30 cases per excitation.}
+\end{table}
+\begin{table}[ht]
+\centering
+\begin{tabular}{rr}
+\toprule
+Step (s) & Maximum absolute angle error (rad) \\
+\midrule
+0.200 & $4.03\times10^{-10}$ \\
+0.100 & $2.52\times10^{-11}$ \\
+0.050 & $1.56\times10^{-12}$ \\
+0.025 & $1.18\times10^{-13}$ \\
+\bottomrule
+\end{tabular}
+\caption{Constant-torque analytic reference; 30 cases per step.}
+\end{table}
+The integrator errors decrease by about four orders of magnitude across an eightfold step reduction. This observed convergence is specific to the constant-torque comparison and does not imply equivalent accuracy under saturation switching or high-frequency disturbances.
+\section{Limitations}
+All identification data are generated. No physical actuator, sensor calibration, timestamp jitter, quantization, or experiment has been analyzed. A high synthetic R-squared does not establish identifiability or predictive adequacy for actual servo telemetry. The idealized attitude comparison omits real wheel friction, flexible modes, magnetic/environmental torques and sensor errors. MG90S-class devices are bench actuators, not flight-qualified spacecraft wheels.
+\section{Reproduction}
+Run the study and regression commands from the repository root:
+\begin{verbatim}
+python research/run_experiments.py
+python -m pytest -q tests
+\end{verbatim}
+The CSV and JSON output manifests are in \url{research/results/}.
+\section*{AI assistance and status}
+AI assistance was used for implementation and text drafting. This manuscript is an unreviewed software research draft; it is not a physical validation report or peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{ljung} L. Ljung, \emph{System Identification: Theory for the User}, 2nd ed., Prentice Hall, 1999.
+\bibitem{yang} Y. Yang, \emph{Spacecraft Modeling, Attitude Determination, and Control: Quaternion-Based Approach}, CRC Press, 2024. doi:10.1201/9780429446580.
+\end{thebibliography}
+\end{document}

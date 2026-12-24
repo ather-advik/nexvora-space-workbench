@@ -1,0 +1,1087 @@
+{
+  "protocol": "single-axis constant torque; exact rigid-body angular acceleration and rotation compared with RK4; varied dt and deterministic torque levels",
+  "duration_s": 20,
+  "seed_count": 30,
+  "rows": [
+    {
+      "dt_s": 0.2,
+      "seed": 0,
+      "torque_nm": 0.00010008499590589252,
+      "rate_abs_error_rad_s": 2.7755575615628914e-17,
+      "angle_abs_error_rad": 3.5860625580141914e-10,
+      "final_error_deg": 95.57413094598279,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 1,
+      "torque_nm": 0.00010016996724855975,
+      "rate_abs_error_rad_s": 2.498001805406602e-16,
+      "angle_abs_error_rad": 3.601323683710689e-10,
+      "final_error_deg": 95.65527260113521,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 2,
+      "torque_nm": 0.00010025488947187516,
+      "rate_abs_error_rad_s": 5.551115123125783e-17,
+      "angle_abs_error_rad": 3.6165959116374324e-10,
+      "final_error_deg": 95.73636735076172,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 3,
+      "torque_nm": 0.00010033973803390724,
+      "rate_abs_error_rad_s": 2.7755575615628914e-17,
+      "angle_abs_error_rad": 3.6319414142838014e-10,
+      "final_error_deg": 95.81739175904367,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 4,
+      "torque_nm": 0.00010042448841401209,
+      "rate_abs_error_rad_s": 1.1102230246251565e-16,
+      "angle_abs_error_rad": 3.6472957987143673e-10,
+      "final_error_deg": 95.8983224104913,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 5,
+      "torque_nm": 0.00010050911611991973,
+      "rate_abs_error_rad_s": 2.498001805406602e-16,
+      "angle_abs_error_rad": 3.6627167965264107e-10,
+      "final_error_deg": 95.97913591670934,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 6,
+      "torque_nm": 0.00010059359669481219,
+      "rate_abs_error_rad_s": 3.3306690738754696e-16,
+      "angle_abs_error_rad": 3.678137794338454e-10,
+      "final_error_deg": 96.05980892315725,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 7,
+      "torque_nm": 0.00010067790572439126,
+      "rate_abs_error_rad_s": 1.1102230246251565e-16,
+      "angle_abs_error_rad": 3.693563233042596e-10,
+      "final_error_deg": 96.1403181158976,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 8,
+      "torque_nm": 0.00010076201884393423,
+      "rate_abs_error_rad_s": 2.220446049250313e-16,
+      "angle_abs_error_rad": 3.7090108762072305e-10,
+      "final_error_deg": 96.22064022833396,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 9,
+      "torque_nm": 0.00010084591174533498,
+      "rate_abs_error_rad_s": 1.942890293094024e-16,
+      "angle_abs_error_rad": 3.7244629602639634e-10,
+      "final_error_deg": 96.30075204793492,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 10,
+      "torque_nm": 0.0001009295601841289,
+      "rate_abs_error_rad_s": 2.498001805406602e-16,
+      "angle_abs_error_rad": 3.7399616736877306e-10,
+      "final_error_deg": 96.38063042294196,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 11,
+      "torque_nm": 0.00010101293998649932,
+      "rate_abs_error_rad_s": 2.220446049250313e-16,
+      "angle_abs_error_rad": 3.755391553283971e-10,
+      "final_error_deg": 96.46025226906121,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 12,
+      "torque_nm": 0.00010109602705626376,
+      "rate_abs_error_rad_s": 1.3877787807814457e-16,
+      "angle_abs_error_rad": 3.770870282693295e-10,
+      "final_error_deg": 96.53959457613271,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 13,
+      "torque_nm": 0.00010117879738183726,
+      "rate_abs_error_rad_s": 8.326672684688674e-17,
+      "angle_abs_error_rad": 3.7863356894263234e-10,
+      "final_error_deg": 96.6186344147822,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 14,
+      "torque_nm": 0.00010126122704317189,
+      "rate_abs_error_rad_s": 4.163336342344337e-16,
+      "angle_abs_error_rad": 3.801767789468613e-10,
+      "final_error_deg": 96.69734894304656,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 15,
+      "torque_nm": 0.0001013432922186692,
+      "rate_abs_error_rad_s": 1.1102230246251565e-16,
+      "angle_abs_error_rad": 3.8172243144174445e-10,
+      "final_error_deg": 96.7757154129746,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 16,
+      "torque_nm": 0.00010142496919206465,
+      "rate_abs_error_rad_s": 3.0531133177191805e-16,
+      "angle_abs_error_rad": 3.8326142259847984e-10,
+      "final_error_deg": 96.85371117720247,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 17,
+      "torque_nm": 0.0001015062343592814,
+      "rate_abs_error_rad_s": 5.551115123125783e-17,
+      "angle_abs_error_rad": 3.84798193309166e-10,
+      "final_error_deg": 96.93131369549683,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 18,
+      "torque_nm": 0.00010158706423525172,
+      "rate_abs_error_rad_s": 2.7755575615628914e-17,
+      "angle_abs_error_rad": 3.863347419752472e-10,
+      "final_error_deg": 97.00850054126988,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 19,
+      "torque_nm": 0.00010166743546070408,
+      "rate_abs_error_rad_s": 2.220446049250313e-16,
+      "angle_abs_error_rad": 3.8786551748160036e-10,
+      "final_error_deg": 97.08524940806073,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 20,
+      "torque_nm": 0.00010174732480891365,
+      "rate_abs_error_rad_s": 2.220446049250313e-16,
+      "angle_abs_error_rad": 3.893942945865092e-10,
+      "final_error_deg": 97.1615381159808,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 21,
+      "torque_nm": 0.00010182670919241486,
+      "rate_abs_error_rad_s": 3.3306690738754696e-16,
+      "angle_abs_error_rad": 3.909110812827521e-10,
+      "final_error_deg": 97.23734461812501,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 22,
+      "torque_nm": 0.00010190556566967337,
+      "rate_abs_error_rad_s": 1.6653345369377348e-16,
+      "angle_abs_error_rad": 3.9243031046964916e-10,
+      "final_error_deg": 97.312647006941,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 23,
+      "torque_nm": 0.00010198387145171616,
+      "rate_abs_error_rad_s": 1.3877787807814457e-16,
+      "angle_abs_error_rad": 3.9393999173853445e-10,
+      "final_error_deg": 97.3874235205632,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 24,
+      "torque_nm": 0.00010206160390871713,
+      "rate_abs_error_rad_s": 3.3306690738754696e-16,
+      "angle_abs_error_rad": 3.954438998476917e-10,
+      "final_error_deg": 97.46165254909934,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 25,
+      "torque_nm": 0.0001021387405765373,
+      "rate_abs_error_rad_s": 5.551115123125783e-17,
+      "angle_abs_error_rad": 3.9694025844028147e-10,
+      "final_error_deg": 97.53531264087694,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 26,
+      "torque_nm": 0.0001022152591632165,
+      "rate_abs_error_rad_s": 1.6653345369377348e-16,
+      "angle_abs_error_rad": 3.984297336501186e-10,
+      "final_error_deg": 97.608382508642,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 27,
+      "torque_nm": 0.00010229113755541579,
+      "rate_abs_error_rad_s": 8.326672684688674e-17,
+      "angle_abs_error_rad": 3.999085507189193e-10,
+      "final_error_deg": 97.68084103571155,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 28,
+      "torque_nm": 0.00010236635382480793,
+      "rate_abs_error_rad_s": 3.3306690738754696e-16,
+      "angle_abs_error_rad": 4.0138070644957224e-10,
+      "final_error_deg": 97.75266728207534,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.2,
+      "seed": 29,
+      "torque_nm": 0.00010244088623441455,
+      "rate_abs_error_rad_s": 8.326672684688674e-17,
+      "angle_abs_error_rad": 4.0284708902049715e-10,
+      "final_error_deg": 97.823840490448,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 0,
+      "torque_nm": 0.00010008499590589252,
+      "rate_abs_error_rad_s": 5.551115123125783e-17,
+      "angle_abs_error_rad": 2.241939967007056e-11,
+      "final_error_deg": 95.57413096524486,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 1,
+      "torque_nm": 0.00010016996724855975,
+      "rate_abs_error_rad_s": 3.885780586188048e-16,
+      "angle_abs_error_rad": 2.2516211117817875e-11,
+      "final_error_deg": 95.6552726204792,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 2,
+      "torque_nm": 0.00010025488947187516,
+      "rate_abs_error_rad_s": 4.440892098500626e-16,
+      "angle_abs_error_rad": 2.2611024164120863e-11,
+      "final_error_deg": 95.73636737018778,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 3,
+      "torque_nm": 0.00010033973803390724,
+      "rate_abs_error_rad_s": 3.885780586188048e-16,
+      "angle_abs_error_rad": 2.270494903200415e-11,
+      "final_error_deg": 95.81739177855226,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 4,
+      "torque_nm": 0.00010042448841401209,
+      "rate_abs_error_rad_s": 5.273559366969494e-16,
+      "angle_abs_error_rad": 2.2804425015010565e-11,
+      "final_error_deg": 95.89832243008216,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 5,
+      "torque_nm": 0.00010050911611991973,
+      "rate_abs_error_rad_s": 3.885780586188048e-16,
+      "angle_abs_error_rad": 2.2898349882893854e-11,
+      "final_error_deg": 95.97913593638319,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 6,
+      "torque_nm": 0.00010059359669481219,
+      "rate_abs_error_rad_s": 2.220446049250313e-16,
+      "angle_abs_error_rad": 2.2996271553665792e-11,
+      "final_error_deg": 96.05980894291383,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 7,
+      "torque_nm": 0.00010067790572439126,
+      "rate_abs_error_rad_s": 1.3877787807814457e-16,
+      "angle_abs_error_rad": 2.3092638912203256e-11,
+      "final_error_deg": 96.14031813573705,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 8,
+      "torque_nm": 0.00010076201884393423,
+      "rate_abs_error_rad_s": 3.3306690738754696e-16,
+      "angle_abs_error_rad": 2.319033853837027e-11,
+      "final_error_deg": 96.22064024825633,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 9,
+      "torque_nm": 0.00010084591174533498,
+      "rate_abs_error_rad_s": 3.885780586188048e-16,
+      "angle_abs_error_rad": 2.3284929540068333e-11,
+      "final_error_deg": 96.3007520679404,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 10,
+      "torque_nm": 0.0001009295601841289,
+      "rate_abs_error_rad_s": 3.0531133177191805e-16,
+      "angle_abs_error_rad": 2.3383739389259972e-11,
+      "final_error_deg": 96.38063044303057,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 11,
+      "torque_nm": 0.00010101293998649932,
+      "rate_abs_error_rad_s": 4.440892098500626e-16,
+      "angle_abs_error_rad": 2.347899652477281e-11,
+      "final_error_deg": 96.46025228923278,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 12,
+      "torque_nm": 0.00010109602705626376,
+      "rate_abs_error_rad_s": 5.551115123125783e-16,
+      "angle_abs_error_rad": 2.357514183870535e-11,
+      "final_error_deg": 96.53959459638745,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 13,
+      "torque_nm": 0.00010117879738183726,
+      "rate_abs_error_rad_s": 6.106226635438361e-16,
+      "angle_abs_error_rad": 2.3673063509477288e-11,
+      "final_error_deg": 96.61863443511994,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 14,
+      "torque_nm": 0.00010126122704317189,
+      "rate_abs_error_rad_s": 5.273559366969494e-16,
+      "angle_abs_error_rad": 2.376321361907685e-11,
+      "final_error_deg": 96.69734896346755,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 15,
+      "torque_nm": 0.0001013432922186692,
+      "rate_abs_error_rad_s": 5.551115123125783e-16,
+      "angle_abs_error_rad": 2.386379982510789e-11,
+      "final_error_deg": 96.7757154334784,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 16,
+      "torque_nm": 0.00010142496919206465,
+      "rate_abs_error_rad_s": 8.049116928532385e-16,
+      "angle_abs_error_rad": 2.3955948336151778e-11,
+      "final_error_deg": 96.85371119778917,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 17,
+      "torque_nm": 0.0001015062343592814,
+      "rate_abs_error_rad_s": 3.608224830031759e-16,
+      "angle_abs_error_rad": 2.4058754988232067e-11,
+      "final_error_deg": 96.93131371616568,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 18,
+      "torque_nm": 0.00010158706423525172,
+      "rate_abs_error_rad_s": 6.938893903907228e-16,
+      "angle_abs_error_rad": 2.4154456212954756e-11,
+      "final_error_deg": 97.00850056202128,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 19,
+      "torque_nm": 0.00010166743546070408,
+      "rate_abs_error_rad_s": 2.7755575615628914e-17,
+      "angle_abs_error_rad": 2.4252377883726695e-11,
+      "final_error_deg": 97.08524942889423,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 20,
+      "torque_nm": 0.00010174732480891365,
+      "rate_abs_error_rad_s": 4.440892098500626e-16,
+      "angle_abs_error_rad": 2.4344082305560732e-11,
+      "final_error_deg": 97.16153813689664,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 21,
+      "torque_nm": 0.00010182670919241486,
+      "rate_abs_error_rad_s": 4.163336342344337e-16,
+      "angle_abs_error_rad": 2.443489854897507e-11,
+      "final_error_deg": 97.23734463912255,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 22,
+      "torque_nm": 0.00010190556566967337,
+      "rate_abs_error_rad_s": 2.220446049250313e-16,
+      "angle_abs_error_rad": 2.453681702263566e-11,
+      "final_error_deg": 97.31264702801973,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 23,
+      "torque_nm": 0.00010198387145171616,
+      "rate_abs_error_rad_s": 8.326672684688674e-17,
+      "angle_abs_error_rad": 2.4628077355259848e-11,
+      "final_error_deg": 97.38742354172322,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 24,
+      "torque_nm": 0.00010206160390871713,
+      "rate_abs_error_rad_s": 8.326672684688674e-16,
+      "angle_abs_error_rad": 2.4728885605895812e-11,
+      "final_error_deg": 97.46165257033974,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 25,
+      "torque_nm": 0.0001021387405765373,
+      "rate_abs_error_rad_s": 2.7755575615628914e-16,
+      "angle_abs_error_rad": 2.4815483001816574e-11,
+      "final_error_deg": 97.53531266219811,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 26,
+      "torque_nm": 0.0001022152591632165,
+      "rate_abs_error_rad_s": 2.220446049250313e-16,
+      "angle_abs_error_rad": 2.4911406271144187e-11,
+      "final_error_deg": 97.608382530043,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 27,
+      "torque_nm": 0.00010229113755541579,
+      "rate_abs_error_rad_s": 5.551115123125783e-17,
+      "angle_abs_error_rad": 2.5000890246928975e-11,
+      "final_error_deg": 97.68084105719217,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 28,
+      "torque_nm": 0.00010236635382480793,
+      "rate_abs_error_rad_s": 8.326672684688674e-16,
+      "angle_abs_error_rad": 2.5089041955084213e-11,
+      "final_error_deg": 97.75266730363526,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.1,
+      "seed": 29,
+      "torque_nm": 0.00010244088623441455,
+      "rate_abs_error_rad_s": 6.106226635438361e-16,
+      "angle_abs_error_rad": 2.5183632956782276e-11,
+      "final_error_deg": 97.82384051208653,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 0,
+      "torque_nm": 0.00010008499590589252,
+      "rate_abs_error_rad_s": 1.3322676295501878e-15,
+      "angle_abs_error_rad": 1.3982148772129221e-12,
+      "final_error_deg": 95.5741309664493,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 1,
+      "torque_nm": 0.00010016996724855975,
+      "rate_abs_error_rad_s": 0.0,
+      "angle_abs_error_rad": 1.4028778139163478e-12,
+      "final_error_deg": 95.6552726216889,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 2,
+      "torque_nm": 0.00010025488947187516,
+      "rate_abs_error_rad_s": 7.216449660063518e-16,
+      "angle_abs_error_rad": 1.4153123117921496e-12,
+      "final_error_deg": 95.73636737140221,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 3,
+      "torque_nm": 0.00010033973803390724,
+      "rate_abs_error_rad_s": 5.828670879282072e-16,
+      "angle_abs_error_rad": 1.4137579995576743e-12,
+      "final_error_deg": 95.81739177977215,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 4,
+      "torque_nm": 0.00010042448841401209,
+      "rate_abs_error_rad_s": 6.38378239159465e-16,
+      "angle_abs_error_rad": 1.426192497433476e-12,
+      "final_error_deg": 95.89832243130707,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 5,
+      "torque_nm": 0.00010050911611991973,
+      "rate_abs_error_rad_s": 0.0,
+      "angle_abs_error_rad": 1.425748408223626e-12,
+      "final_error_deg": 95.97913593761348,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 6,
+      "torque_nm": 0.00010059359669481219,
+      "rate_abs_error_rad_s": 1.1934897514720433e-15,
+      "angle_abs_error_rad": 1.431965657161527e-12,
+      "final_error_deg": 96.05980894414937,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 7,
+      "torque_nm": 0.00010067790572439126,
+      "rate_abs_error_rad_s": 1.3877787807814457e-16,
+      "angle_abs_error_rad": 1.4437340212225536e-12,
+      "final_error_deg": 96.14031813697743,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 8,
+      "torque_nm": 0.00010076201884393423,
+      "rate_abs_error_rad_s": 3.885780586188048e-16,
+      "angle_abs_error_rad": 1.4530598946294049e-12,
+      "final_error_deg": 96.2206402495018,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 9,
+      "torque_nm": 0.00010084591174533498,
+      "rate_abs_error_rad_s": 5.551115123125783e-17,
+      "angle_abs_error_rad": 1.4510614931850796e-12,
+      "final_error_deg": 96.30075206919138,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 10,
+      "torque_nm": 0.0001009295601841289,
+      "rate_abs_error_rad_s": 3.3306690738754696e-16,
+      "angle_abs_error_rad": 1.4630519018510313e-12,
+      "final_error_deg": 96.38063044428652,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 11,
+      "torque_nm": 0.00010101293998649932,
+      "rate_abs_error_rad_s": 1.4710455076283324e-15,
+      "angle_abs_error_rad": 1.475042310516983e-12,
+      "final_error_deg": 96.46025229049353,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 12,
+      "torque_nm": 0.00010109602705626376,
+      "rate_abs_error_rad_s": 1.609823385706477e-15,
+      "angle_abs_error_rad": 1.481925693269659e-12,
+      "final_error_deg": 96.5395945976533,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 13,
+      "torque_nm": 0.00010117879738183726,
+      "rate_abs_error_rad_s": 1.6653345369377348e-15,
+      "angle_abs_error_rad": 1.4881429422075598e-12,
+      "final_error_deg": 96.61863443639105,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 14,
+      "torque_nm": 0.00010126122704317189,
+      "rate_abs_error_rad_s": 5.828670879282072e-16,
+      "angle_abs_error_rad": 1.4801493364302587e-12,
+      "final_error_deg": 96.6973489647443,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 15,
+      "torque_nm": 0.0001013432922186692,
+      "rate_abs_error_rad_s": 1.3877787807814457e-16,
+      "angle_abs_error_rad": 1.4857004515533845e-12,
+      "final_error_deg": 96.77571543476056,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 16,
+      "torque_nm": 0.00010142496919206465,
+      "rate_abs_error_rad_s": 1.0547118733938987e-15,
+      "angle_abs_error_rad": 1.48903112062726e-12,
+      "final_error_deg": 96.85371119907643,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 17,
+      "torque_nm": 0.0001015062343592814,
+      "rate_abs_error_rad_s": 5.551115123125783e-16,
+      "angle_abs_error_rad": 1.5061285552064874e-12,
+      "final_error_deg": 96.93131371745784,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 18,
+      "torque_nm": 0.00010158706423525172,
+      "rate_abs_error_rad_s": 2.7755575615628914e-16,
+      "angle_abs_error_rad": 1.5156764732182637e-12,
+      "final_error_deg": 97.00850056331839,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 19,
+      "torque_nm": 0.00010166743546070408,
+      "rate_abs_error_rad_s": 6.938893903907228e-16,
+      "angle_abs_error_rad": 1.5158985178231887e-12,
+      "final_error_deg": 97.08524943019692,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 20,
+      "torque_nm": 0.00010174732480891365,
+      "rate_abs_error_rad_s": 2.7755575615628914e-17,
+      "angle_abs_error_rad": 1.517230785452739e-12,
+      "final_error_deg": 97.16153813820452,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 21,
+      "torque_nm": 0.00010182670919241486,
+      "rate_abs_error_rad_s": 9.43689570931383e-16,
+      "angle_abs_error_rad": 1.525446435834965e-12,
+      "final_error_deg": 97.23734464043517,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 22,
+      "torque_nm": 0.00010190556566967337,
+      "rate_abs_error_rad_s": 2.220446049250313e-16,
+      "angle_abs_error_rad": 1.5334400416122662e-12,
+      "final_error_deg": 97.31264702933773,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 23,
+      "torque_nm": 0.00010198387145171616,
+      "rate_abs_error_rad_s": 5.828670879282072e-16,
+      "angle_abs_error_rad": 1.539213201340317e-12,
+      "final_error_deg": 97.38742354304611,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 24,
+      "torque_nm": 0.00010206160390871713,
+      "rate_abs_error_rad_s": 1.1102230246251565e-15,
+      "angle_abs_error_rad": 1.552757922240744e-12,
+      "final_error_deg": 97.46165257166763,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 25,
+      "torque_nm": 0.0001021387405765373,
+      "rate_abs_error_rad_s": 1.1102230246251565e-15,
+      "angle_abs_error_rad": 1.5565326805244695e-12,
+      "final_error_deg": 97.53531266353075,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 26,
+      "torque_nm": 0.0001022152591632165,
+      "rate_abs_error_rad_s": 2.220446049250313e-16,
+      "angle_abs_error_rad": 1.5580869927589447e-12,
+      "final_error_deg": 97.60838253138107,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 27,
+      "torque_nm": 0.00010229113755541579,
+      "rate_abs_error_rad_s": 1.3877787807814457e-15,
+      "angle_abs_error_rad": 1.5643042416968456e-12,
+      "final_error_deg": 97.68084105853498,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 28,
+      "torque_nm": 0.00010236635382480793,
+      "rate_abs_error_rad_s": 3.608224830031759e-16,
+      "angle_abs_error_rad": 1.5634160632771454e-12,
+      "final_error_deg": 97.75266730498319,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.05,
+      "seed": 29,
+      "torque_nm": 0.00010244088623441455,
+      "rate_abs_error_rad_s": 1.609823385706477e-15,
+      "angle_abs_error_rad": 1.5638601524869955e-12,
+      "final_error_deg": 97.82384051343983,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 0,
+      "torque_nm": 0.00010008499590589252,
+      "rate_abs_error_rad_s": 6.38378239159465e-16,
+      "angle_abs_error_rad": 7.172040739078511e-14,
+      "final_error_deg": 95.57413096652529,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 1,
+      "torque_nm": 0.00010016996724855975,
+      "rate_abs_error_rad_s": 1.5265566588595902e-15,
+      "angle_abs_error_rad": 9.303668946358812e-14,
+      "final_error_deg": 95.65527262176393,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 2,
+      "torque_nm": 0.00010025488947187516,
+      "rate_abs_error_rad_s": 2.6922908347160046e-15,
+      "angle_abs_error_rad": 7.216449660063518e-14,
+      "final_error_deg": 95.73636737147916,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 3,
+      "torque_nm": 0.00010033973803390724,
+      "rate_abs_error_rad_s": 6.938893903907228e-16,
+      "angle_abs_error_rad": 7.971401316808624e-14,
+      "final_error_deg": 95.81739177984858,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 4,
+      "torque_nm": 0.00010042448841401209,
+      "rate_abs_error_rad_s": 1.6653345369377348e-16,
+      "angle_abs_error_rad": 8.060219158778636e-14,
+      "final_error_deg": 95.89832243138416,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 5,
+      "torque_nm": 0.00010050911611991973,
+      "rate_abs_error_rad_s": 1.5265566588595902e-15,
+      "angle_abs_error_rad": 9.392486788328824e-14,
+      "final_error_deg": 95.97913593768978,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 6,
+      "torque_nm": 0.00010059359669481219,
+      "rate_abs_error_rad_s": 1.6653345369377348e-15,
+      "angle_abs_error_rad": 7.72715225139109e-14,
+      "final_error_deg": 96.05980894422699,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 7,
+      "torque_nm": 0.00010067790572439126,
+      "rate_abs_error_rad_s": 2.6922908347160046e-15,
+      "angle_abs_error_rad": 8.237854842718662e-14,
+      "final_error_deg": 96.14031813705542,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 8,
+      "torque_nm": 0.00010076201884393423,
+      "rate_abs_error_rad_s": 3.885780586188048e-16,
+      "angle_abs_error_rad": 9.059419880941277e-14,
+      "final_error_deg": 96.22064024957983,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 9,
+      "torque_nm": 0.00010084591174533498,
+      "rate_abs_error_rad_s": 1.582067810090848e-15,
+      "angle_abs_error_rad": 9.681144774731365e-14,
+      "final_error_deg": 96.30075206926898,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 10,
+      "torque_nm": 0.0001009295601841289,
+      "rate_abs_error_rad_s": 2.4980018054066022e-15,
+      "angle_abs_error_rad": 8.637535131583718e-14,
+      "final_error_deg": 96.38063044436541,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 11,
+      "torque_nm": 0.00010101293998649932,
+      "rate_abs_error_rad_s": 8.881784197001252e-16,
+      "angle_abs_error_rad": 9.9253938401489e-14,
+      "final_error_deg": 96.46025229057236,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 12,
+      "torque_nm": 0.00010109602705626376,
+      "rate_abs_error_rad_s": 2.0816681711721685e-15,
+      "angle_abs_error_rad": 1.0769163338864018e-13,
+      "final_error_deg": 96.53959459773203,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 13,
+      "torque_nm": 0.00010117879738183726,
+      "rate_abs_error_rad_s": 6.938893903907228e-16,
+      "angle_abs_error_rad": 9.880984919163893e-14,
+      "final_error_deg": 96.61863443647064,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 14,
+      "torque_nm": 0.00010126122704317189,
+      "rate_abs_error_rad_s": 2.220446049250313e-15,
+      "angle_abs_error_rad": 9.281464485866309e-14,
+      "final_error_deg": 96.69734896482377,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 15,
+      "torque_nm": 0.0001013432922186692,
+      "rate_abs_error_rad_s": 1.4710455076283324e-15,
+      "angle_abs_error_rad": 8.948397578478762e-14,
+      "final_error_deg": 96.77571543484055,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 16,
+      "torque_nm": 0.00010142496919206465,
+      "rate_abs_error_rad_s": 1.6930901125533637e-15,
+      "angle_abs_error_rad": 9.259260025373806e-14,
+      "final_error_deg": 96.85371119915644,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 17,
+      "torque_nm": 0.0001015062343592814,
+      "rate_abs_error_rad_s": 6.106226635438361e-16,
+      "angle_abs_error_rad": 9.814371537686384e-14,
+      "final_error_deg": 96.93131371753852,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 18,
+      "torque_nm": 0.00010158706423525172,
+      "rate_abs_error_rad_s": 1.609823385706477e-15,
+      "angle_abs_error_rad": 9.703349235223868e-14,
+      "final_error_deg": 97.00850056339965,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 19,
+      "torque_nm": 0.00010166743546070408,
+      "rate_abs_error_rad_s": 5.551115123125783e-16,
+      "angle_abs_error_rad": 9.792167077193881e-14,
+      "final_error_deg": 97.08524943027817,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 20,
+      "torque_nm": 0.00010174732480891365,
+      "rate_abs_error_rad_s": 1.5265566588595902e-15,
+      "angle_abs_error_rad": 9.85878045867139e-14,
+      "final_error_deg": 97.16153813828579,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 21,
+      "torque_nm": 0.00010182670919241486,
+      "rate_abs_error_rad_s": 5.551115123125783e-17,
+      "angle_abs_error_rad": 1.0325074129013956e-13,
+      "final_error_deg": 97.23734464051664,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 22,
+      "torque_nm": 0.00010190556566967337,
+      "rate_abs_error_rad_s": 1.942890293094024e-16,
+      "angle_abs_error_rad": 9.769962616701378e-14,
+      "final_error_deg": 97.31264702942,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 23,
+      "torque_nm": 0.00010198387145171616,
+      "rate_abs_error_rad_s": 2.220446049250313e-15,
+      "angle_abs_error_rad": 8.260059303211165e-14,
+      "final_error_deg": 97.38742354312957,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 24,
+      "torque_nm": 0.00010206160390871713,
+      "rate_abs_error_rad_s": 1.7208456881689926e-15,
+      "angle_abs_error_rad": 9.747758156208874e-14,
+      "final_error_deg": 97.461652571751,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 25,
+      "torque_nm": 0.0001021387405765373,
+      "rate_abs_error_rad_s": 1.4988010832439613e-15,
+      "angle_abs_error_rad": 1.0702549957386509e-13,
+      "final_error_deg": 97.53531266361381,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 26,
+      "torque_nm": 0.0001022152591632165,
+      "rate_abs_error_rad_s": 1.942890293094024e-16,
+      "angle_abs_error_rad": 9.592326932761353e-14,
+      "final_error_deg": 97.60838253146484,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 27,
+      "torque_nm": 0.00010229113755541579,
+      "rate_abs_error_rad_s": 3.4139358007223564e-15,
+      "angle_abs_error_rad": 1.1834977442504169e-13,
+      "final_error_deg": 97.68084105861784,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 28,
+      "torque_nm": 0.00010236635382480793,
+      "rate_abs_error_rad_s": 6.661338147750939e-16,
+      "angle_abs_error_rad": 9.947598300641403e-14,
+      "final_error_deg": 97.75266730506708,
+      "classification": "simulated numerical reference"
+    },
+    {
+      "dt_s": 0.025,
+      "seed": 29,
+      "torque_nm": 0.00010244088623441455,
+      "rate_abs_error_rad_s": 2.1094237467877974e-15,
+      "angle_abs_error_rad": 7.926992395823618e-14,
+      "final_error_deg": 97.8238405135249,
+      "classification": "simulated numerical reference"
+    }
+  ]
+}

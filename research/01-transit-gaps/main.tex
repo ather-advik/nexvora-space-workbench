@@ -1,3 +1,44 @@
-\documentclass{article}\usepackage[margin=1in]{geometry}\title{Transit Recovery Under Structured Observation Gaps: Reproducible Synthetic Experiments}\author{NEXVORA Space Workbench contributors}\date{Draft 0.1}\begin{document}\maketitle
-\begin{abstract}We specify a reproducible experiment for measuring box least-squares transit recovery under random cadence loss and periodic downlink gaps. This draft reports no result until the benchmark is run and independently reviewed.\end{abstract}
-\section{Question}How do random and periodic observation gaps affect recovery of a seeded box transit under 500 ppm Gaussian noise?\section{Methods}Use the versioned NEXVORA transit generator, fixed seed schedule, and Astropy BoxLeastSquares grid. Record recovery tolerance, recovered depth, cadence count, and uncertainty over repeated seeds.\section{Results}Not yet measured. Run \texttt{nexvora-bench}; attach generated manifest without editing values.\section{Limitations}Synthetic white noise and a box model do not represent correlated stellar variability, real Kepler systematics, or a validated observing schedule.\section{Reproduction}Install the engine and run the documented CLI.\section*{References}Astropy Collaboration (2022), The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project and the Latest Major Release (v5.0) of the Astropy Core Package, ApJ 935, 167, doi:10.3847/1538-4357/ac7c74.\end{document}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\title{Synthetic Transit Recovery Under Structured Observation Gaps: A Reproducible BLS Study}
+\author{Advik Bhange \\ NEXVORA Space Workbench}
+\date{Software research draft, version 0.2}
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluate a deterministic Box Least Squares (BLS) recovery pipeline under three simulated observation-gap patterns and Gaussian noise levels. A seeded sweep of 270 synthetic light curves (30 independent seeds in each of nine noise-pattern cells) recovered the injected period within the prespecified tolerance in all 180 trials at 250 and 500 ppm. At 1000 ppm, recovery fractions were 0.70 for random gaps, 0.90 for periodic downlink gaps, and 0.60 for combined gaps. These are synthetic benchmark results and do not estimate performance on archived or observed stellar data.
+\end{abstract}
+\section{Research question}
+How do noise amplitude and structured cadence loss affect period recovery in the NEXVORA BLS pipeline on a controlled transit fixture?
+\section{Methods}
+The experiment uses a fixed synthetic box-like transit, Gaussian additive noise, and three observation patterns: random dropout, periodic downlink windows, and their combination. Noise levels were 250, 500, and 1000 ppm. Thirty independent deterministic seeds were run per cell (270 total). Each trial searches the configured period grid using Astropy's \texttt{BoxLeastSquares}; an explicit NumPy fallback is also tested by the software suite. A trial counts as recovered if its best period is within the fixed tolerance encoded in \texttt{research/run\_experiments.py}. Cell fractions and Wilson score 95\% intervals are calculated from binomial counts.
+\section{Results}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Noise (ppm) & Random & Periodic downlink & Combined \\
+\midrule
+250 & 1.00 [0.886, 1.000] & 1.00 [0.886, 1.000] & 1.00 [0.886, 1.000] \\
+500 & 1.00 [0.886, 1.000] & 1.00 [0.886, 1.000] & 1.00 [0.886, 1.000] \\
+1000 & 0.70 [0.521, 0.833] & 0.90 [0.744, 0.965] & 0.60 [0.423, 0.754] \\
+\bottomrule
+\end{tabular}
+\caption{Recovery fraction and Wilson 95\% interval, 30 trials per cell.}
+\end{table}
+The complete row-level records and runtime are in \texttt{research/results/transit\_sweep.csv} and \texttt{summary.json}. The observed 0.90 recovery in the periodic-gap cell exceeding the random-gap cell at 1000 ppm is a finite-sample outcome, not evidence that periodic gaps improve general recovery.
+\section{Limitations}
+The light curves are simulated and simplified; no Kepler archive observations, stellar variability, instrumental systematics, transit timing variations, or astrophysical false positives are represented. Thirty seeds per cell leave broad uncertainty. Results are conditional on this injected period, transit shape, cadence, search grid, and recovery tolerance. The study does not claim astrophysical discovery capability or novelty.
+\section{Reproduction}
+From the repository root, install the package and run \texttt{python research/run\_experiments.py}. The runner records fixed seeds and emits CSV/JSON manifests. The software tests cover both Astropy and NumPy BLS paths. Environment versions and full input parameters are recorded in the manifest.
+\section*{AI assistance and status}
+AI assistance was used in drafting implementation, documentation, and manuscript wording. This is an unreviewed software research draft, not a peer-reviewed publication. Human review is required before scientific reuse.
+\begin{thebibliography}{9}
+\bibitem{kovacs} G. Kov\'acs, S. Zucker, and T. Mazeh, ``A box-fitting algorithm in the search for periodic transits,'' \emph{Astronomy \& Astrophysics}, 391, 369--377, 2002. doi:10.1051/0004-6361:20020802.
+\bibitem{astropy} Astropy Collaboration et al., ``The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project and the Latest Major Release (v5.0) of the Core Package,'' \emph{The Astrophysical Journal}, 935, 167, 2022. doi:10.3847/1538-4357/ac7c74.
+\end{thebibliography}
+\end{document}

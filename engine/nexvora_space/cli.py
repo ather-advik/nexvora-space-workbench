@@ -2,6 +2,7 @@ import argparse,csv,json
 from pathlib import Path
 import numpy as np
 from .transit import inject,search
+from .studies import transit_gap_noise_sweep,export_transit_sweep
 
 def main():
  p=argparse.ArgumentParser(description="Reproducible synthetic transit-recovery benchmark"); p.add_argument("--trials",type=int,default=12); p.add_argument("--seed",type=int,default=2026); p.add_argument("--csv",default="benchmark.csv"); p.add_argument("--json",default="benchmark.json"); a=p.parse_args()
@@ -14,3 +15,10 @@ def main():
  manifest={"method":"Astropy BoxLeastSquares, synthetic Gaussian noise 500 ppm","seed":a.seed,"trials":a.trials,"recovery_within_0.1d":sum(r["abs_error_d"]<.1 for r in rows)/len(rows),"rows":rows}
  Path(a.json).write_text(json.dumps(manifest,indent=2),encoding="utf-8"); print(json.dumps({k:v for k,v in manifest.items() if k!="rows"},indent=2))
 if __name__=="__main__": main()
+
+def sweep_main():
+ p=argparse.ArgumentParser(description="Transit gap/noise/seeds sensitivity study with Astropy BLS")
+ p.add_argument("--seeds-per-cell",type=int,default=20);p.add_argument("--seed-base",type=int,default=42000)
+ p.add_argument("--csv",default="transit-sweep.csv");p.add_argument("--json",default="transit-sweep.json");a=p.parse_args()
+ m=transit_gap_noise_sweep(a.seeds_per_cell,a.seed_base);export_transit_sweep(m,a.csv,a.json)
+ print(json.dumps({k:v for k,v in m.items() if k!="rows"},indent=2))

@@ -36,16 +36,17 @@ Combined & 333 / 265 & 79.6\% & 70.3--88.9\% \\
 \end{table}
 \begin{table}[ht]
 \centering
+\small
 \begin{tabular}{lrrr}
 \toprule
-Gap pattern & Held-out trials / recovered & Held-out recovery & Held-out controls over 7 MAD \\
+Pattern & Trials / recovered & Recovery & Controls $>7$ MAD \\
 \midrule
 Random 10\% & 220 / 181 & 82.3\% [72.7, 90.9] & 16 / 20 (80.0\%) \\
 Periodic 1.5 d / 30 d & 220 / 182 & 82.7\% [72.7, 92.3] & 16 / 20 (80.0\%) \\
 Combined & 220 / 177 & 80.5\% [70.0, 90.0] & 16 / 20 (80.0\%) \\
 \bottomrule
 \end{tabular}
-\caption{Held-out confirmed-target recovery and catalog false-positive control threshold crossings. Brackets show target-cluster bootstrap 95\% intervals for recovery.}
+\caption{Held-out target recovery and false-positive-control threshold crossings. Recovery intervals use target-cluster bootstrap.}
 \end{table}
 Across depth, recovery was 221/360 (61.4\%) at 500 ppm, 317/360 (88.1\%) at 1000 ppm, and 269/280 (96.1\%) at 2000 ppm. The uneven 2000-ppm count follows from distributing exactly 1,000 trials over the 270 target-pattern-depth cells. Control threshold crossings were 24/30 (80.0\%) under random gaps, 24/30 (80.0\%) under periodic gaps, and 22/30 (73.3\%) under combined gaps. Thus the threshold is permissive on this selected control set; these fractions must not be presented as generic instrument false-alarm rates or catalog reliability estimates.
 
@@ -53,7 +54,15 @@ The target-specific raw BLS and NumPy binned-fallback baseline values, data-file
 \section{Limitations}
 This is a controlled injection-recovery study on a deterministic, catalog-ordered sample, not an independent population survey. It uses pipeline-corrected PDCSAP flux and catalog-derived period and duration labels; the duration neighborhood is a prior. Median filtering and transit interpolation can change local noise and correlated structure. The imposed periodic mask is a sensitivity scenario, not an archived spacecraft downlink log. Transit shapes are box-like and depth/epoch injections are simulated. The 30 controls are DR25 false-positive targets, not labeled pure noise, and the high threshold-crossing fraction shows that BLS plus a robust-SNR cutoff does not supply full vetting. This study does not establish discovery completeness, astrophysical reliability, pipeline equivalence, or novelty.
 \section{Reproduction}
-From the repository root, install the pinned environment with \texttt{python -m pip install -r engine/requirements-lock.txt} and run \texttt{python research/real\_kepler\_campaign.py --targets 30 --trials 1000 --controls 30}. The runner downloads missing public MAST FITS atomically, records SHA-256 digests, and writes CSV/JSON manifests. A successful run is preserved as GitHub Actions campaign 51741084324. The committed raw FITS files permit offline reproduction of the archived inputs; the campaign still queries MAST directory listings before using its cache.
+From the repository root, install the pinned environment:
+\begin{verbatim}
+python -m pip install -r engine/requirements-lock.txt
+\end{verbatim}
+Then run the archived-data campaign:
+\begin{verbatim}
+python research/real_kepler_campaign.py --targets 30 --trials 1000 --controls 30
+\end{verbatim}
+The runner downloads missing public MAST FITS atomically, records SHA-256 digests, and writes CSV/JSON manifests. A successful run is preserved as GitHub Actions campaign 51742956373. The committed raw FITS files permit offline reproduction of the archived inputs; the campaign still queries MAST directory listings before using its cache.
 \section*{AI assistance and status}
 AI assistance was used in code, documentation, and manuscript drafting. This is an unreviewed software research draft, not a peer-reviewed publication or a claim of discovery. Human review remains necessary before scientific reuse.
 \begin{thebibliography}{9}

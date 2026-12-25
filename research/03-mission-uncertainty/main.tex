@@ -5,20 +5,20 @@
 \usepackage{hyperref}
 \title{Numerical Reliability and Input Uncertainty in Idealized CubeSat Mission Estimates}
 \author{Advik Bhange \\ NEXVORA Space Workbench}
-\date{Software research draft, version 0.2}
+\date{Software research draft, version 0.3}
 \begin{document}
 \maketitle
 \begin{abstract}
-We quantify seeded altitude uncertainty in an idealized Hohmann delta-v calculation and compare a simple eclipse power ledger across time steps against a one-second numerical reference. A 50,000-sample simulation (seed 71000) produced mean delta-v 216.678 m/s, standard deviation 0.772 m/s, and 5th--95th percentile interval 215.404--217.947 m/s. Power-ledger net-energy absolute error versus the one-second reference ranged from approximately 0.0315 to 0.0945 Wh for 120, 60 and 30 s steps, and was below 10$^{-9}$ Wh for 15 s in this phase-aligned case. These are simulated outputs, not mission predictions or hardware validation.
+We quantify seeded altitude uncertainty in an idealized Hohmann delta-v calculation, compare an eclipse power ledger across time steps against a one-second numerical reference, and compare Cowell RK4/J2 propagation to SciPy DOP853. A 50,000-sample simulation (seed 71000) produced mean delta-v 216.678 m/s, standard deviation 0.772 m/s, and 5th--95th percentile interval 215.404--217.947 m/s. Power-ledger net-energy error ranged from 0.0329 to 0.0988 Wh for 120, 60, and 30 s steps and was $4.33\times10^{-10}$ Wh for 15 s in this phase-aligned scenario. In a one-orbit 400 km case, RK4 endpoint position error against DOP853 fell from 29.34 m at 60 s to 0.0905 m at 15 s. These are simulated outputs, not mission predictions or hardware validation.
 \end{abstract}
 \section{Research questions}
-How does seeded altitude input uncertainty propagate to idealized transfer delta-v, and how sensitive is a simplified eclipse/load energy ledger to its integration step?
+How does seeded altitude input uncertainty propagate to idealized transfer delta-v, how sensitive is an eclipse/load energy ledger to integration step, and how does a Cowell RK4/J2 orbit state converge against an independent high-order solver?
 \section{Methods}
 The uncertainty experiment draws 50,000 altitudes with fixed seed 71000, evaluates the package's two-body Hohmann calculation, and reports the mean, standard deviation and empirical 5th/95th percentiles.
 
-Inputs and code are recorded in \url{research/run_experiments.py} and \url{research/results/mission_uncertainty.json}. This estimates one selected altitude uncertainty distribution; it is not a full mission uncertainty model.
+The run protocol is in \texttt{research/run\_experiments.py}; results are in \texttt{research/results/mission\_uncertainty.json}. This estimates one selected altitude uncertainty distribution; it is not a full mission uncertainty model.
 
-The power experiment uses a circular orbit radius of 6,878,137 m, 30 W panel peak, 0.28 panel efficiency, incidence cosine 0.9, 0.36 eclipse fraction, constant 7 W load and one day duration. Net energy at 120, 60, 30 and 15 s steps is compared with a 1 s reference. A finite step grid can alias eclipse transitions, so monotonic error reduction is not assumed.
+The power experiment uses a circular orbit radius of 6,878,137 m, 30 W panel peak, 0.28 panel efficiency, incidence cosine 0.9, 0.36 eclipse fraction, constant 7 W load and one day duration. Net energy at 120, 60, 30 and 15 s steps is compared with a 1 s reference. A separate circular-orbit 400 km Cowell propagation includes first-order Earth J2 and is compared at one orbit with SciPy DOP853 ($rtol=2.3\times10^{-14}$, $atol=10^{-9}$). RK4 output is evaluated at the exact requested final time, including a shortened final step. A finite power-ledger step grid can alias eclipse transitions, so monotonic error reduction is not assumed.
 \section{Results}
 \begin{table}[ht]
 \centering
@@ -36,21 +36,35 @@ Standard deviation & 0.772 m/s \\
 \end{table}
 \begin{table}[ht]
 \centering
+\small
 \begin{tabular}{rr}
 \toprule
-Step (s) & Absolute net-energy difference from 1 s reference (Wh) \\
+Step (s) & Absolute energy difference (Wh) \\
 \midrule
 120 & 0.0315 \\
-60 & 0.0945 \\
-30 & 0.0315 \\
-15 & $6.35\times10^{-10}$ \\
+60 & 0.0988 \\
+30 & 0.0329 \\
+15 & $4.33\times10^{-10}$ \\
 \bottomrule
 \end{tabular}
-\caption{Power ledger timestep comparison. Reference net energy is -53.5605 Wh.}
+\caption{Power ledger timestep comparison. Reference net energy is -57.2495 Wh.}
 \end{table}
 The nonmonotonic 60 s error illustrates transition alignment effects in this coarse rectangular integration. The unusually small 15 s difference is likewise specific to this orbit, grid and phase; it is not a general convergence guarantee.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr}
+\toprule
+RK4 step (s) & Endpoint position error (m) & Velocity error (m/s) \\
+\midrule
+60 & 29.340 & 0.03304 \\
+30 & 1.576 & 0.001780 \\
+15 & 0.0905 & 0.0001022 \\
+\bottomrule
+\end{tabular}
+\caption{One-orbit Cowell RK4/J2 endpoint differences from SciPy DOP853.}
+\end{table}
 \section{Limitations}
-The transfer uses two-body coplanar circular-orbit and impulsive-burn assumptions. Monte Carlo samples only one altitude uncertainty input. The power ledger uses a simplified eclipse fraction, constant load and idealized panel incidence/efficiency; it omits battery state-of-charge limits, thermal behavior, degradation, attitude scheduling, orbital perturbations and faults. The 1 s calculation is a numerical reference, not an analytical truth. No real spacecraft data are included.
+The transfer uses two-body coplanar circular-orbit and impulsive-burn assumptions. Monte Carlo samples only one altitude uncertainty input. The reported power convergence case uses a prescribed eclipse fraction, constant load and fixed panel incidence; it isolates time-grid effects rather than testing battery-rate or state-of-charge constraints, which are implemented separately. Thermal behavior, degradation, attitude scheduling, drag, third bodies and environmental faults are not modeled in these results. DOP853 is an independent numerical reference, not an analytical truth. No real spacecraft data are included.
 \section{Reproduction}
 From repository root, run \url{python research/run_experiments.py}. Exact inputs, seed, outcomes and timestep comparisons are in \url{research/results/mission_uncertainty.json}. Unit tests compare Kepler/Hohmann calculations against direct analytical expressions and check power ledger edge conditions.
 \section*{AI assistance and status}

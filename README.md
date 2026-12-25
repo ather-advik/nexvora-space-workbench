@@ -53,12 +53,13 @@ Run `python research/run_experiments.py` to regenerate the deterministic numeric
 |---|---:|---|
 | Transit recovery | 270 | At 250 and 500 ppm, all 30 trials in each of three gap patterns recovered within the configured period tolerance. At 1000 ppm, recovery was 0.70 random, 0.90 periodic, and 0.60 combined. Wilson 95% intervals are in `summary.json`. |
 | ARX identification | 90 | Synthetic held-out mean R²: step 0.9911, chirp 0.9315, PRBS 0.9566. These are simulated fixture results, not measurements from an ESP32/servo/IMU. |
+| Closed-loop PID gain sweep | 30 | Three fixed gain pairs, ten seeded cases each. Highest tested pair: median final error 0.530°, median overshoot 6.16%; 0/10 cases met the 2% settling criterion within 20 s. |
 | Attitude integration reference | 120 | Constant-torque analytic comparison. Maximum angle error fell from 4.03e-10 rad at 0.2 s to 1.18e-13 rad at 0.025 s across the recorded cases. |
-| Mission uncertainty | 50,000 | Seed 71000 altitude Monte Carlo: Δv mean 216.678 m/s, SD 0.772 m/s, 5th–95th percentiles 215.404–217.947 m/s. Power integration is compared to a 1 s numerical reference in the manifest. |
+| Mission uncertainty and numerical cross-check | 50,000 + 3 step sizes | Seed 71000 altitude Monte Carlo: Δv mean 216.678 m/s, SD 0.772 m/s, 5th–95th percentiles 215.404–217.947 m/s. Cowell RK4/J2 one-orbit endpoint error against SciPy DOP853 decreased from 29.34 m at 60 s to 0.0905 m at 15 s. |
 
 ### Archived Kepler injection campaign
 
-GitHub Actions campaign 51741084324 used 30 confirmed DR25 targets and 30 DR25 false-positive controls. It scored 1,000 box-transit injections into archived PDCSAP light curves and 90 unmodified control runs. No Gaussian noise was added; the observed archive residuals were retained. A blind 2,500-period Astropy BLS search recovered 807/1,000 injected periods within 1%: random cadence gaps 273/334 (81.7%), periodic gaps 269/333 (80.8%), and combined gaps 265/333 (79.6%). On the 20-target held-out set, recovery was 82.3%, 82.7%, and 80.5%. Recovery varied strongly with injected depth: 61.4% at 500 ppm, 88.1% at 1,000 ppm, and 96.1% at 2,000 ppm.
+GitHub Actions campaign 51742956373 used 30 confirmed DR25 targets and 30 DR25 false-positive controls. It scored 1,000 box-transit injections into archived PDCSAP light curves and 90 unmodified control runs. No Gaussian noise was added; the observed archive residuals were retained. A blind 2,500-period Astropy BLS search recovered 807/1,000 injected periods within 1%: random cadence gaps 273/334 (81.7%), periodic gaps 269/333 (80.8%), and combined gaps 265/333 (79.6%). On the 20-target held-out set, recovery was 82.3%, 82.7%, and 80.5%. Recovery varied strongly with injected depth: 61.4% at 500 ppm, 88.1% at 1,000 ppm, and 96.1% at 2,000 ppm.
 
 The best BLS candidate exceeded a 7-MAD SNR threshold on 24/30, 24/30, and 22/30 DR25 false-positive controls across the same gap patterns. This shows the threshold is not a reliable candidate classifier or calibrated false-alarm test. Full row-level trial data are in `REAL_DATA_RESULTS.csv`; FITS file hashes, baseline comparisons, and cluster intervals are in `research/results/real_kepler_summary.json`. Reproduce with `python research/real_kepler_campaign.py --targets 30 --trials 1000 --controls 30`.
 
@@ -73,7 +74,7 @@ cd web && npm ci && npm audit --audit-level=high && npm run build && npm run tes
 pip-audit -r engine/requirements-lock.txt
 ```
 
-GitHub Actions runs Python tests, reproducible numerical experiments, and dependency audit; npm audit, static build, six Chromium end-to-end checks (including offline engine reuse), Lean build/axiom audit, and GitHub Pages deployment. The latest successful validation is workflow run 51741515506; subsequent commits rerun the checks. Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for reporting. Release wheels and source archives can be generated with `python -m build engine`; publication to PyPI is separate.
+GitHub Actions runs Python tests, reproducible numerical experiments, and dependency audit; npm audit, static build, six Chromium end-to-end checks (including offline engine reuse), Lean build/axiom audit, LaTeX compilation, and GitHub Pages deployment. The latest successful validation is workflow run 51743337159. Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for reporting. Release wheels and source archives can be generated with `python -m build engine`; publication to PyPI is separate.
 
 ## Research packages
 
@@ -90,5 +91,3 @@ GitHub Actions builds the static site and deploys the artifact to GitHub Pages a
 ## License
 
 MIT. See [LICENSE](LICENSE). Third-party attribution and source licensing are recorded separately in `provenance/`.
-
-

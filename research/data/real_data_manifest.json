@@ -1,6 +1,6 @@
 {
   "status": "completed reproducible archived-data injection campaign",
-  "campaign": "GitHub Actions run 51741084324",
+  "campaign": "GitHub Actions run 51742956373",
   "source_catalog": "NASA Exoplanet Archive Q1-Q17 DR25 confirmed KOIs",
   "source_catalog_sha256": "964cd3b9ea5ed019fbe35a8f6d99e2564f07bbff98f95d042758ba880f685d82",
   "negative_control_catalog": "NASA Exoplanet Archive Q1-Q17 DR25 false-positive KOIs",
@@ -15,3 +15,4 @@
   "detailed_sha256_and_observation_manifest": "research/results/real_kepler_summary.json",
   "row_level_results": "REAL_DATA_RESULTS.csv"
 }
+

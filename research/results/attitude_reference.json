@@ -17,7 +17,7 @@
       "seed": 1,
       "torque_nm": 0.00010016996724855975,
       "rate_abs_error_rad_s": 2.498001805406602e-16,
-      "angle_abs_error_rad": 3.601323683710689e-10,
+      "angle_abs_error_rad": 3.601325904156738e-10,
       "final_error_deg": 95.65527260113521,
       "classification": "simulated numerical reference"
     },
@@ -71,7 +71,7 @@
       "seed": 7,
       "torque_nm": 0.00010067790572439126,
       "rate_abs_error_rad_s": 1.1102230246251565e-16,
-      "angle_abs_error_rad": 3.693563233042596e-10,
+      "angle_abs_error_rad": 3.693561012596547e-10,
       "final_error_deg": 96.1403181158976,
       "classification": "simulated numerical reference"
     },
@@ -179,7 +179,7 @@
       "seed": 19,
       "torque_nm": 0.00010166743546070408,
       "rate_abs_error_rad_s": 2.220446049250313e-16,
-      "angle_abs_error_rad": 3.8786551748160036e-10,
+      "angle_abs_error_rad": 3.878657395262053e-10,
       "final_error_deg": 97.08524940806073,
       "classification": "simulated numerical reference"
     },
@@ -206,7 +206,7 @@
       "seed": 22,
       "torque_nm": 0.00010190556566967337,
       "rate_abs_error_rad_s": 1.6653345369377348e-16,
-      "angle_abs_error_rad": 3.9243031046964916e-10,
+      "angle_abs_error_rad": 3.9243008842504423e-10,
       "final_error_deg": 97.312647006941,
       "classification": "simulated numerical reference"
     },
@@ -836,7 +836,7 @@
       "seed": 2,
       "torque_nm": 0.00010025488947187516,
       "rate_abs_error_rad_s": 2.6922908347160046e-15,
-      "angle_abs_error_rad": 7.216449660063518e-14,
+      "angle_abs_error_rad": 7.194245199571014e-14,
       "final_error_deg": 95.73636737147916,
       "classification": "simulated numerical reference"
     },
@@ -909,7 +909,7 @@
       "torque_nm": 0.0001009295601841289,
       "rate_abs_error_rad_s": 2.4980018054066022e-15,
       "angle_abs_error_rad": 8.637535131583718e-14,
-      "final_error_deg": 96.38063044436541,
+      "final_error_deg": 96.3806304443654,
       "classification": "simulated numerical reference"
     },
     {
@@ -1025,7 +1025,7 @@
       "seed": 23,
       "torque_nm": 0.00010198387145171616,
       "rate_abs_error_rad_s": 2.220446049250313e-15,
-      "angle_abs_error_rad": 8.260059303211165e-14,
+      "angle_abs_error_rad": 8.282263763703668e-14,
       "final_error_deg": 97.38742354312957,
       "classification": "simulated numerical reference"
     },
@@ -1070,7 +1070,7 @@
       "seed": 28,
       "torque_nm": 0.00010236635382480793,
       "rate_abs_error_rad_s": 6.661338147750939e-16,
-      "angle_abs_error_rad": 9.947598300641403e-14,
+      "angle_abs_error_rad": 9.903189379656396e-14,
       "final_error_deg": 97.75266730506708,
       "classification": "simulated numerical reference"
     },

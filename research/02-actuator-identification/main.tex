@@ -3,20 +3,20 @@
 \usepackage[T1]{fontenc}
 \usepackage{booktabs}
 \usepackage{hyperref}
-\title{Synthetic Actuator Identification and Idealized Attitude Integrator Validation}
+\title{Actuator Identification and Attitude-Control Model Validation in Simulation}
 \author{Advik Bhange \\ NEXVORA Space Workbench}
-\date{Software research draft, version 0.2}
+\date{Software research draft, version 0.3}
 \begin{document}
 \maketitle
 \begin{abstract}
-This software study asks whether a first-order ARX identification pipeline recovers synthetic actuator dynamics under step, chirp and PRBS excitation, and whether the attitude propagation implementation agrees with a constant-torque analytic reference. Across 90 synthetic held-out identification cases, mean R-squared was 0.9911 (step), 0.9315 (chirp) and 0.9566 (PRBS). Across 120 numerical reference cases, maximum attitude-angle error decreased from 4.03e-10 rad at 0.2 s to 1.18e-13 rad at 0.025 s. No physical telemetry was measured; these values characterize generated fixtures and deterministic software comparisons.
+This study evaluates synthetic actuator identification, numerical attitude integration, and seeded PID response under a rigid-body reaction-wheel model. Across 90 generated held-out ARX cases, mean $R^2$ was 0.9911 (step), 0.9315 (chirp), and 0.9566 (PRBS). Across 120 analytic attitude-reference cases, maximum angle error decreased from $4.03\times10^{-10}$ rad at a 0.2 s step to $1.18\times10^{-13}$ rad at 0.025 s. In 30 simulated closed-loop cases, the highest tested gain pair had median final attitude error 0.530 degrees and median overshoot 6.16\%, but none of its ten cases met the 2\% settling criterion within 20 s. No physical telemetry was measured.
 \end{abstract}
 \section{Research questions}
-(1) How does excitation affect held-out fit of the package's first-order ARX estimator on a known synthetic actuator? (2) How does integration step affect error against a constant-torque attitude reference?
+(1) How does excitation affect held-out fit of the first-order ARX estimator on a known synthetic actuator? (2) How does integration step affect error against a constant-torque attitude reference? (3) How do three fixed PID gain pairs compare in a seeded reaction-wheel simulation?
 \section{Methods}
 The identification sweep contains 30 seeded cases for each of step, chirp and PRBS. Synthetic commands and responses are generated with fixed first-order coefficients plus noise; fitting and scoring use separated portions of each generated series. The reported R-squared and angular-velocity RMSE are averaged by excitation in \texttt{research/results/summary.json}. This design is a software regression experiment and must not be interpreted as ESP32/MG90S/MPU6050 measurements.
 
-The attitude reference sweep contains 120 cases spanning time steps 0.2, 0.1, 0.05 and 0.025 s with 30 torque cases per step. Constant inertial-axis torque on an idealized rigid body has a closed-form quadratic angle and linear rate solution. The implementation's quaternion attitude is compared to that reference after propagation. The model's other behaviors (wheel momentum/torque saturation, PID and disturbances) are separately covered by unit tests and are not validated against hardware.
+The attitude reference sweep contains 120 cases spanning time steps 0.2, 0.1, 0.05 and 0.025 s with 30 torque cases per step. Constant inertial-axis torque on an idealized rigid body has a closed-form quadratic angle and linear rate solution. A separate 30-case closed-loop sweep applies three fixed $(K_p,K_d)$ pairs to the three-axis wheel model under seeded disturbance amplitude, frequency, and command-angle draws. It records final error, overshoot, control effort and 2\% settling within 20 s. These are model outputs, not measured hardware performance.
 \section{Results}
 \begin{table}[ht]
 \centering
@@ -46,6 +46,21 @@ Step (s) & Maximum absolute angle error (rad) \\
 \caption{Constant-torque analytic reference; 30 cases per step.}
 \end{table}
 The integrator errors decrease by about four orders of magnitude across an eightfold step reduction. This observed convergence is specific to the constant-torque comparison and does not imply equivalent accuracy under saturation switching or high-frequency disturbances.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$K_p$ & $K_d$ & $N$ & Final error & Overshoot & Settled \\
+\midrule
+0.002 & 0.006 & 10 & 0.428 deg & 38.39\% & 4 \\
+0.004 & 0.012 & 10 & 1.215 deg & 14.44\% & 0 \\
+0.008 & 0.020 & 10 & 0.530 deg & 6.16\% & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Seeded closed-loop simulation. Settled counts are cases reaching the 2\% band within the 20 s simulated horizon.}
+\end{table}
+The gain sweep does not show a monotone improvement in final error, and lower overshoot did not imply settling within the selected horizon. The results illustrate sensitivity of this idealized setup; they do not establish tuned flight gains.
 \section{Limitations}
 All identification data are generated. No physical actuator, sensor calibration, timestamp jitter, quantization, or experiment has been analyzed. A high synthetic R-squared does not establish identifiability or predictive adequacy for actual servo telemetry. The idealized attitude comparison omits real wheel friction, flexible modes, magnetic/environmental torques and sensor errors. MG90S-class devices are bench actuators, not flight-qualified spacecraft wheels.
 \section{Reproduction}

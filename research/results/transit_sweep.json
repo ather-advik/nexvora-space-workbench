@@ -16,7 +16,7 @@
   "downlink_duration_d": 0.12,
   "period_samples": 600,
   "period_tolerance_d": 0.1,
-  "elapsed_s": 2.3617002000000866,
+  "elapsed_s": 1.8341701239999963,
   "rows": [
     {
       "noise_ppm": 250,

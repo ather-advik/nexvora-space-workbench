@@ -1,5 +1,5 @@
 {
-  "protocol": "seeded altitude Monte Carlo plus eclipse power-ledger timestep convergence against 1 s numerical reference",
+  "protocol": "seeded altitude Monte Carlo; eclipse power-ledger timestep convergence; Cowell J2 RK4 compared with independent SciPy DOP853",
   "monte_carlo": {
     "n": 50000,
     "seed": 71000,
@@ -17,39 +17,67 @@
     "load_w": 7.0,
     "duration_s": 86400.0
   },
-  "power_reference_net_energy_wh": -53.56049999923414,
+  "power_reference_net_energy_wh": -57.249481579491714,
   "power_step_results": [
     {
       "step_s": 120.0,
-      "net_energy_wh": -53.59200000000658,
-      "reference_1s_wh": -53.56049999923414,
-      "abs_error_wh": 0.03150000077243931,
-      "minimum_energy_wh": 446.4079999999934,
+      "net_energy_wh": -57.28239999999266,
+      "reference_1s_wh": -57.249481579491714,
+      "abs_error_wh": 0.03291842050094829,
+      "minimum_energy_wh": 442.71760000000734,
       "classification": "simulated numerical convergence"
     },
     {
       "step_s": 60.0,
-      "net_energy_wh": -53.46599999998074,
-      "reference_1s_wh": -53.56049999923414,
-      "abs_error_wh": 0.0944999992534008,
-      "minimum_energy_wh": 446.53400000001926,
+      "net_energy_wh": -57.15072631576703,
+      "reference_1s_wh": -57.249481579491714,
+      "abs_error_wh": 0.09875526372468357,
+      "minimum_energy_wh": 442.84927368423297,
       "classification": "simulated numerical convergence"
     },
     {
       "step_s": 30.0,
-      "net_energy_wh": -53.5290000000324,
-      "reference_1s_wh": -53.56049999923414,
-      "abs_error_wh": 0.03149999920174196,
-      "minimum_energy_wh": 446.4709999999676,
+      "net_energy_wh": -57.2165631579025,
+      "reference_1s_wh": -57.249481579491714,
+      "abs_error_wh": 0.03291842158921554,
+      "minimum_energy_wh": 442.7834368420975,
       "classification": "simulated numerical convergence"
     },
     {
       "step_s": 15.0,
-      "net_energy_wh": -53.56049999986868,
-      "reference_1s_wh": -53.56049999923414,
-      "abs_error_wh": 6.345430847431999e-10,
-      "minimum_energy_wh": 446.4395000001313,
+      "net_energy_wh": -57.2494815790584,
+      "reference_1s_wh": -57.249481579491714,
+      "abs_error_wh": 4.333173819759395e-10,
+      "minimum_energy_wh": 442.7505184209416,
       "classification": "simulated numerical convergence"
     }
-  ]
+  ],
+  "j2_crosscheck": {
+    "duration_s": 5553.624271252228,
+    "initial_altitude_m": 400000.0,
+    "j2": 0.00108262668,
+    "rows": [
+      {
+        "step_s": 60.0,
+        "endpoint_position_error_m": 29.34008324027337,
+        "endpoint_velocity_error_m_s": 0.033040899721294134,
+        "reference": "scipy.integrate.solve_ivp DOP853; rtol=2.3e-14; atol=1e-9",
+        "classification": "simulated numerical cross-validation"
+      },
+      {
+        "step_s": 30.0,
+        "endpoint_position_error_m": 1.5759249061600968,
+        "endpoint_velocity_error_m_s": 0.001779654918860034,
+        "reference": "scipy.integrate.solve_ivp DOP853; rtol=2.3e-14; atol=1e-9",
+        "classification": "simulated numerical cross-validation"
+      },
+      {
+        "step_s": 15.0,
+        "endpoint_position_error_m": 0.09049091190512358,
+        "endpoint_velocity_error_m_s": 0.00010219575668279638,
+        "reference": "scipy.integrate.solve_ivp DOP853; rtol=2.3e-14; atol=1e-9",
+        "classification": "simulated numerical cross-validation"
+      }
+    ]
+  }
 }

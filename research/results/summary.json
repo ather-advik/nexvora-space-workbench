@@ -1,7 +1,7 @@
 {
   "transit": {
     "trial_count": 270,
-    "elapsed_s": 2.3617002000000866,
+    "elapsed_s": 1.8341701239999963,
     "cells": [
       {
         "noise_ppm": 250,
@@ -91,21 +91,44 @@
     "by_excitation": {
       "step": {
         "mean_holdout_r2": 0.9911179683388277,
-        "mean_velocity_rmse_units_s": 1.3835121698635873,
-        "mean_a_bias": -0.01778136169429945,
-        "mean_b_bias": 0.013813797005717386
+        "mean_velocity_rmse_units_s": 1.383512169863587,
+        "mean_a_bias": -0.017781361694299513,
+        "mean_b_bias": 0.013813797005717391
       },
       "chirp": {
         "mean_holdout_r2": 0.9314537265886668,
-        "mean_velocity_rmse_units_s": 1.3935141536541058,
-        "mean_a_bias": -0.007334926654144503,
-        "mean_b_bias": 0.002078977487574647
+        "mean_velocity_rmse_units_s": 1.3935141536541056,
+        "mean_a_bias": -0.007334926654144558,
+        "mean_b_bias": 0.0020789774875746366
       },
       "prbs": {
         "mean_holdout_r2": 0.9566172006490569,
         "mean_velocity_rmse_units_s": 1.4110234716904453,
-        "mean_a_bias": -0.021198325145188712,
-        "mean_b_bias": 2.6326894700356986e-05
+        "mean_a_bias": -0.021198325145188702,
+        "mean_b_bias": 2.632689470035467e-05
+      }
+    }
+  },
+  "closed_loop_pid": {
+    "case_count": 30,
+    "by_gain": {
+      "Kp=0.002,Kd=0.006": {
+        "cases": 10,
+        "median_final_error_deg": 0.42784503041078126,
+        "median_overshoot_pct": 38.38854984037181,
+        "settled_cases": 4
+      },
+      "Kp=0.004,Kd=0.012": {
+        "cases": 10,
+        "median_final_error_deg": 1.2148087049223446,
+        "median_overshoot_pct": 14.435346746988948,
+        "settled_cases": 0
+      },
+      "Kp=0.008,Kd=0.02": {
+        "cases": 10,
+        "median_final_error_deg": 0.5299052045165675,
+        "median_overshoot_pct": 6.155849365372214,
+        "settled_cases": 0
       }
     }
   },
@@ -131,7 +154,7 @@
     }
   },
   "mission": {
-    "protocol": "seeded altitude Monte Carlo plus eclipse power-ledger timestep convergence against 1 s numerical reference",
+    "protocol": "seeded altitude Monte Carlo; eclipse power-ledger timestep convergence; Cowell J2 RK4 compared with independent SciPy DOP853",
     "monte_carlo": {
       "n": 50000,
       "seed": 71000,
@@ -149,40 +172,68 @@
       "load_w": 7.0,
       "duration_s": 86400.0
     },
-    "power_reference_net_energy_wh": -53.56049999923414,
+    "power_reference_net_energy_wh": -57.249481579491714,
     "power_step_results": [
       {
         "step_s": 120.0,
-        "net_energy_wh": -53.59200000000658,
-        "reference_1s_wh": -53.56049999923414,
-        "abs_error_wh": 0.03150000077243931,
-        "minimum_energy_wh": 446.4079999999934,
+        "net_energy_wh": -57.28239999999266,
+        "reference_1s_wh": -57.249481579491714,
+        "abs_error_wh": 0.03291842050094829,
+        "minimum_energy_wh": 442.71760000000734,
         "classification": "simulated numerical convergence"
       },
       {
         "step_s": 60.0,
-        "net_energy_wh": -53.46599999998074,
-        "reference_1s_wh": -53.56049999923414,
-        "abs_error_wh": 0.0944999992534008,
-        "minimum_energy_wh": 446.53400000001926,
+        "net_energy_wh": -57.15072631576703,
+        "reference_1s_wh": -57.249481579491714,
+        "abs_error_wh": 0.09875526372468357,
+        "minimum_energy_wh": 442.84927368423297,
         "classification": "simulated numerical convergence"
       },
       {
         "step_s": 30.0,
-        "net_energy_wh": -53.5290000000324,
-        "reference_1s_wh": -53.56049999923414,
-        "abs_error_wh": 0.03149999920174196,
-        "minimum_energy_wh": 446.4709999999676,
+        "net_energy_wh": -57.2165631579025,
+        "reference_1s_wh": -57.249481579491714,
+        "abs_error_wh": 0.03291842158921554,
+        "minimum_energy_wh": 442.7834368420975,
         "classification": "simulated numerical convergence"
       },
       {
         "step_s": 15.0,
-        "net_energy_wh": -53.56049999986868,
-        "reference_1s_wh": -53.56049999923414,
-        "abs_error_wh": 6.345430847431999e-10,
-        "minimum_energy_wh": 446.4395000001313,
+        "net_energy_wh": -57.2494815790584,
+        "reference_1s_wh": -57.249481579491714,
+        "abs_error_wh": 4.333173819759395e-10,
+        "minimum_energy_wh": 442.7505184209416,
         "classification": "simulated numerical convergence"
       }
-    ]
+    ],
+    "j2_crosscheck": {
+      "duration_s": 5553.624271252228,
+      "initial_altitude_m": 400000.0,
+      "j2": 0.00108262668,
+      "rows": [
+        {
+          "step_s": 60.0,
+          "endpoint_position_error_m": 29.34008324027337,
+          "endpoint_velocity_error_m_s": 0.033040899721294134,
+          "reference": "scipy.integrate.solve_ivp DOP853; rtol=2.3e-14; atol=1e-9",
+          "classification": "simulated numerical cross-validation"
+        },
+        {
+          "step_s": 30.0,
+          "endpoint_position_error_m": 1.5759249061600968,
+          "endpoint_velocity_error_m_s": 0.001779654918860034,
+          "reference": "scipy.integrate.solve_ivp DOP853; rtol=2.3e-14; atol=1e-9",
+          "classification": "simulated numerical cross-validation"
+        },
+        {
+          "step_s": 15.0,
+          "endpoint_position_error_m": 0.09049091190512358,
+          "endpoint_velocity_error_m_s": 0.00010219575668279638,
+          "reference": "scipy.integrate.solve_ivp DOP853; rtol=2.3e-14; atol=1e-9",
+          "classification": "simulated numerical cross-validation"
+        }
+      ]
+    }
   }
 }

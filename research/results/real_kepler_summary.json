@@ -1,0 +1,2806 @@
+{
+  "classification": "archived Kepler observations with controlled injected signals; controls are archived DR25 false-positive targets",
+  "target_count": 30,
+  "unique_positive_targets": 30,
+  "unique_control_targets": 30,
+  "injection_trials": 1000,
+  "null_control_runs": 90,
+  "recovery_tolerance_fraction": 0.01,
+  "control_candidate_snr_mad_threshold": 7.0,
+  "gap_definitions": {
+    "random": "10% independent cadence removal",
+    "periodic": "remove t mod 30 d < 1.5 d",
+    "combined": "both masks"
+  },
+  "noise_model": "archived PDCSAP noise after per-file median detrending and catalog-transit masking; no Gaussian noise added",
+  "period_method": "Blind Astropy BLS over 0.8-20 d constrained by at least three observed cycles, 2500 geometrically spaced trial periods; catalog period is not used to narrow injection searches",
+  "baseline_comparison": "One raw-light-curve baseline per target compared against the existing NumPy binned BLS implementation; results are in source_manifest.",
+  "catalog_source_sha256": "964cd3b9ea5ed019fbe35a8f6d99e2564f07bbff98f95d042758ba880f685d82",
+  "control_catalog_source_sha256": "e3c0f40f9e4b1e3adf9648274664fc38d58ff6cedead648f9b0ff41e7088865a",
+  "source_manifest": [
+    {
+      "group": "positive",
+      "kepid": "757450",
+      "koi_name": "K00889.01",
+      "reference_period_d": 8.884922995,
+      "astropy_baseline_bls": {
+        "period_d": 8.884534057968882,
+        "duration_d": 0.08452663333333334,
+        "depth_ppm": 12558.543281342427,
+        "snr_mad": 96.93123687806394,
+        "power": 0.0011040190654454571,
+        "epoch_d": 134.45303400425598
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 8.892120478301056,
+        "epoch_d": 138.88381455775993,
+        "duration_d": 0.06037616666666667,
+        "depth_ppm": 12437.45539846447,
+        "snr": 34.08566840137276,
+        "power": 0.0021656641550431015,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr000757450-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0007/000757450/kplr000757450-2009166043257_llc.fits",
+          "sha256": "3d6c3f00d0f720dce9eead4a0a1d89bfe4e22242bf910b088dec0a54396344cf",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1452,
+          "time_start_bjd_minus_2454833": 131.51271468758932,
+          "time_stop_bjd_minus_2454833": 164.98438242157863,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47166773398931,
+      "valid_cadences": 1452,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1161345",
+      "koi_name": "K00984.01",
+      "reference_period_d": 4.28746668,
+      "astropy_baseline_bls": {
+        "period_d": 14.642987313109355,
+        "duration_d": 0.06407974999999999,
+        "depth_ppm": 4231.847419931847,
+        "snr_mad": 404.07603398125417,
+        "power": 5.3725597756751484E-05,
+        "epoch_d": 133.2362572717306
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 14.042904520865774,
+        "epoch_d": 127.33242487125511,
+        "duration_d": 0.04577125,
+        "depth_ppm": 2776.0543586728395,
+        "snr": 13.314821742253281,
+        "power": 0.00010018421142998413,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001161345-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0011/001161345/kplr001161345-2009131105131_llc.fits",
+          "sha256": "22d666ecccdec30fc22bead48b4c9dd50ac770cb7d81d01e872a979a3286bbae",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 399,
+          "time_start_bjd_minus_2454833": 120.53931252173061,
+          "time_stop_bjd_minus_2454833": 130.24576227949,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr001161345-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0011/001161345/kplr001161345-2009166043257_llc.fits",
+          "sha256": "44f45887aff95da0143acf1d66efbf88a01c7a2c0356eff5127c71e4bb4c1475",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1298,
+          "time_start_bjd_minus_2454833": 131.5127074951015,
+          "time_stop_bjd_minus_2454833": 164.9843645075889,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.4450519858583,
+      "valid_cadences": 1697,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1432789",
+      "koi_name": "K00992.01",
+      "reference_period_d": 9.93146307,
+      "astropy_baseline_bls": {
+        "period_d": 0.9878338630928903,
+        "duration_d": 0.298095,
+        "depth_ppm": 108.3641655377119,
+        "snr_mad": 5.308806258731639,
+        "power": 2.6890994533447795E-06,
+        "epoch_d": 131.66171160699463
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 8.477139083678404,
+        "epoch_d": 135.04480539186065,
+        "duration_d": 0.3,
+        "depth_ppm": 275.38945043034835,
+        "snr": 4.391279170097231,
+        "power": 4.095324868049782E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001432789-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0014/001432789/kplr001432789-2009166043257_llc.fits",
+          "sha256": "143f47d9a8dd883f986c28862cea3db701a553cb788996c7174b785c26072aca",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1451,
+          "time_start_bjd_minus_2454833": 131.51266410699463,
+          "time_stop_bjd_minus_2454833": 164.9843283713417,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.471664264347055,
+      "valid_cadences": 1451,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1717722",
+      "koi_name": "K03145.01",
+      "reference_period_d": 4.53702121,
+      "astropy_baseline_bls": {
+        "period_d": 19.820481349587556,
+        "duration_d": 0.10047041666666665,
+        "depth_ppm": 1618.5954140259278,
+        "snr_mad": 6.48736264560686,
+        "power": 1.9648883357293233E-05,
+        "epoch_d": 183.9825350123653
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 19.839732888146912,
+        "epoch_d": 174.07184714788804,
+        "duration_d": 0.05287916666666666,
+        "depth_ppm": 1303.4259589748042,
+        "snr": 5.059970366395558,
+        "power": 2.5483788457940823E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001717722-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0017/001717722/kplr001717722-2009259160929_llc.fits",
+          "sha256": "21d0286295bda690e6fe94a138f0205f87d0fb2662aad184ad4f7a3ce0be8bc1",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3701,
+          "time_start_bjd_minus_2454833": 169.76597105403198,
+          "time_stop_bjd_minus_2454833": 258.4678182917705,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 88.70184723773855,
+      "valid_cadences": 3701,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1718189",
+      "koi_name": "K00993.02",
+      "reference_period_d": 13.0607936,
+      "astropy_baseline_bls": {
+        "period_d": 10.931292281343529,
+        "duration_d": 0.13127916666666664,
+        "depth_ppm": 209.05000424560214,
+        "snr_mad": 6.05733322344029,
+        "power": 1.3547590325276746E-06,
+        "epoch_d": 133.3506171350804
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 10.928881469115192,
+        "epoch_d": 138.82392811789126,
+        "duration_d": 0.09377083333333332,
+        "depth_ppm": 225.27434137309,
+        "snr": 5.723743563949344,
+        "power": 2.588174972935054E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001718189-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0017/001718189/kplr001718189-2009166043257_llc.fits",
+          "sha256": "fb3efd0f9894aa04e33e62679e1ea5e10bcc13cdd84d906792e64e545556aa56",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1444,
+          "time_start_bjd_minus_2454833": 131.51270880174707,
+          "time_stop_bjd_minus_2454833": 164.98434331953467,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr001718189-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0017/001718189/kplr001718189-2009259160929_llc.fits",
+          "sha256": "b4232f0de74f14b8ab2596d83e0f3c3f10cf6287b73cd2b4519367a923cc780b",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3742,
+          "time_start_bjd_minus_2454833": 169.76597040955676,
+          "time_stop_bjd_minus_2454833": 258.46782729928964,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 126.95511849754257,
+      "valid_cadences": 5186,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1718958",
+      "koi_name": "K04053.01",
+      "reference_period_d": 1.41975831,
+      "astropy_baseline_bls": {
+        "period_d": 2.1248373295977565,
+        "duration_d": 0.04167916666666666,
+        "depth_ppm": 270.52095647849154,
+        "snr_mad": 6.697736591033898,
+        "power": 2.927263515761516E-07,
+        "epoch_d": 120.82689177563543
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 2.129553172247432,
+        "epoch_d": 121.88691339244825,
+        "duration_d": 0.04167916666666666,
+        "depth_ppm": 318.5358983053367,
+        "snr": 4.689535037944496,
+        "power": 5.07325592545939E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001718958-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0017/001718958/kplr001718958-2009131105131_llc.fits",
+          "sha256": "3686fc7e4984033357a4e1bbba839113d915ef6b2210915372079931b67e0360",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 433,
+          "time_start_bjd_minus_2454833": 120.53930552563543,
+          "time_stop_bjd_minus_2454833": 130.2457491052337,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 9.706443579598272,
+      "valid_cadences": 433,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1724719",
+      "koi_name": "K04212.01",
+      "reference_period_d": 5.79179934,
+      "astropy_baseline_bls": {
+        "period_d": 7.1951668893731116,
+        "duration_d": 0.1925175,
+        "depth_ppm": 161.46634192973113,
+        "snr_mad": 5.019197903932213,
+        "power": 5.605346608876303E-07,
+        "epoch_d": 131.92297174129803
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 7.18032844920723,
+        "epoch_d": 135.45537513081806,
+        "duration_d": 0.18817500000000004,
+        "depth_ppm": 154.0140077241279,
+        "snr": 4.517822293630209,
+        "power": 9.725328975851568E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001724719-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0017/001724719/kplr001724719-2009166043257_llc.fits",
+          "sha256": "8b63e132cd4e6db322a750792cf755fa81a4ea0f416501ff8a3427c84adfcf16",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1394,
+          "time_start_bjd_minus_2454833": 131.51260549129802,
+          "time_stop_bjd_minus_2454833": 164.98428631304705,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47168082174903,
+      "valid_cadences": 1394,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1725016",
+      "koi_name": "K01007.01",
+      "reference_period_d": 7.40742502,
+      "astropy_baseline_bls": {
+        "period_d": 7.408542525508163,
+        "duration_d": 0.15006249999999996,
+        "depth_ppm": 451.7931789949924,
+        "snr_mad": 7.7432824828502325,
+        "power": 7.96056598686965E-06,
+        "epoch_d": 355.49437566791744
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 7.403005008347245,
+        "epoch_d": 359.17941015529505,
+        "duration_d": 0.15312499999999998,
+        "depth_ppm": 395.66047367821676,
+        "snr": 6.705554683544227,
+        "power": 1.283687125536421E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001725016-2010078095331_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0017/001725016/kplr001725016-2010078095331_llc.fits",
+          "sha256": "5d28cce6bd53ed7574b22817863713835ec158fa4c6479a2398d2b0c244a3300",
+          "bytes": 469440,
+          "quarter": 4,
+          "valid_cadences": 3827,
+          "time_start_bjd_minus_2454833": 352.3966569179174,
+          "time_stop_bjd_minus_2454833": 442.2025725812564,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 89.80591566333896,
+      "valid_cadences": 3827,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1865042",
+      "koi_name": "K01002.01",
+      "reference_period_d": 3.4815917,
+      "astropy_baseline_bls": {
+        "period_d": 0.866753619884653,
+        "duration_d": 0.10013237499999998,
+        "depth_ppm": 67.61425759618852,
+        "snr_mad": 5.058679553887871,
+        "power": 3.565916507621316E-07,
+        "epoch_d": 132.21626842857947
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 2.840318494778238,
+        "epoch_d": 133.17378586079352,
+        "duration_d": 0.09787375,
+        "depth_ppm": 100.71039811114427,
+        "snr": 4.036998102091063,
+        "power": 4.868440458098482E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001865042-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0018/001865042/kplr001865042-2009166043257_llc.fits",
+          "sha256": "d90d71eef05b1ee0598ef18fcb6045d31eb07a4d5d702b38f57fb2ac59d313ed",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1397,
+          "time_start_bjd_minus_2454833": 131.51270674107946,
+          "time_stop_bjd_minus_2454833": 164.9843366996938,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47162995861436,
+      "valid_cadences": 1397,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1872821",
+      "koi_name": "K02351.01",
+      "reference_period_d": 10.27380957,
+      "astropy_baseline_bls": {
+        "period_d": 0.8908465415289158,
+        "duration_d": 0.09484999999999996,
+        "depth_ppm": 131.3114742749985,
+        "snr_mad": 4.87986938636376,
+        "power": 1.3190668006349296E-06,
+        "epoch_d": 132.28086950766908
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 3.7221561911541627,
+        "epoch_d": 132.01866714769443,
+        "duration_d": 0.17614999999999997,
+        "depth_ppm": 189.8828954005889,
+        "snr": 4.217816131983932,
+        "power": 2.235441865874081E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001872821-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0018/001872821/kplr001872821-2009166043257_llc.fits",
+          "sha256": "057053ff5db1b641cf1ceaad6a9ed3285372a9721eefeed3c186c5cda0578515",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1450,
+          "time_start_bjd_minus_2454833": 131.5125845076691,
+          "time_stop_bjd_minus_2454833": 164.98426897810714,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47168447043805,
+      "valid_cadences": 1450,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1873513",
+      "koi_name": "K04928.01",
+      "reference_period_d": 3.290304098,
+      "astropy_baseline_bls": {
+        "period_d": 3.2908715198900014,
+        "duration_d": 0.07029458333333333,
+        "depth_ppm": 10530.314723098314,
+        "snr_mad": 111.1754214463423,
+        "power": 0.005211713823872553,
+        "epoch_d": 1276.9272673698963
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 9.871118530884809,
+        "epoch_d": 1281.846778725976,
+        "duration_d": 0.09324791666666667,
+        "depth_ppm": 7643.660667516194,
+        "snr": 27.761990773607792,
+        "power": 0.002804426323206437,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr001873513-2012277125453_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0018/001873513/kplr001873513-2012277125453_llc.fits",
+          "sha256": "c2ed47f5066ccdc6f55128ce08d27ae4430d6cde92442f9e78778d1ca631a70c",
+          "bytes": 506880,
+          "quarter": 14,
+          "valid_cadences": 4114,
+          "time_start_bjd_minus_2454833": 1274.160673411563,
+          "time_stop_bjd_minus_2454833": 1371.3227268137925,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 97.1620534022295,
+      "valid_cadences": 4114,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1995519",
+      "koi_name": "K02634.01",
+      "reference_period_d": 19.9401211,
+      "astropy_baseline_bls": {
+        "period_d": 0.8960188911369438,
+        "duration_d": 0.17488916666666668,
+        "depth_ppm": 140.4579842668018,
+        "snr_mad": 5.264803142470951,
+        "power": 9.242776643801337E-06,
+        "epoch_d": 131.60047526867223
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 7.242737896494156,
+        "epoch_d": 135.16905388189454,
+        "duration_d": 0.17845833333333336,
+        "depth_ppm": 396.9991117604271,
+        "snr": 4.643525309919509,
+        "power": 1.6076046063333947E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr001995519-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0019/001995519/kplr001995519-2009166043257_llc.fits",
+          "sha256": "704e6c7284843c9f44ca7cc03b37fc332c1761c2f983c30e5b8833844c94ea6f",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1418,
+          "time_start_bjd_minus_2454833": 131.5130306853389,
+          "time_stop_bjd_minus_2454833": 164.98451291896345,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr001995519-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0019/001995519/kplr001995519-2009259160929_llc.fits",
+          "sha256": "4e65ea435835587e2d35b2f03d0784ecd14a3e8fafd4add651617bc968cf252a",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3438,
+          "time_start_bjd_minus_2454833": 169.76609176554484,
+          "time_stop_bjd_minus_2454833": 258.4674942951242,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 126.95446360978531,
+      "valid_cadences": 4856,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "1996180",
+      "koi_name": "K02534.01",
+      "reference_period_d": 3.02558494,
+      "astropy_baseline_bls": {
+        "period_d": 1.011018351779628,
+        "duration_d": 0.16629433333333332,
+        "depth_ppm": 78.5215971999934,
+        "snr_mad": 5.510329844475638,
+        "power": 7.429597678339804E-07,
+        "epoch_d": 132.2613420569502
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 6.886346140991829,
+        "epoch_d": 137.82550151952606,
+        "duration_d": 0.16254333333333335,
+        "depth_ppm": 188.94066659000043,
+        "snr": 5.082826169578587,
+        "power": 1.3922444441674748E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr001996180-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0019/001996180/kplr001996180-2009166043257_llc.fits",
+          "sha256": "e6d2e2763bebbf7dc9f6cfad994d0a6a3369c8da71205b05311aca9834bc307e",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1444,
+          "time_start_bjd_minus_2454833": 131.51301755695022,
+          "time_stop_bjd_minus_2454833": 164.9845062369568,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47148868000659,
+      "valid_cadences": 1444,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2142522",
+      "koi_name": "K02403.01",
+      "reference_period_d": 13.32354078,
+      "astropy_baseline_bls": {
+        "period_d": 0.9344451967803983,
+        "duration_d": 0.21462875,
+        "depth_ppm": 39.41449558516384,
+        "snr_mad": 6.42788183038426,
+        "power": 3.1691450229551155E-07,
+        "epoch_d": 120.96324400430551
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 14.089635805486791,
+        "epoch_d": 128.64676634278004,
+        "duration_d": 0.20978750000000004,
+        "depth_ppm": 128.75459809275907,
+        "snr": 5.488145890197936,
+        "power": 5.304878889608934E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002142522-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002142522/kplr002142522-2009131105131_llc.fits",
+          "sha256": "a97016c60402f57b3646a00d79fbd0e94b116e9b20d57579b8c1dba1390ae563",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 419,
+          "time_start_bjd_minus_2454833": 120.53963462930551,
+          "time_stop_bjd_minus_2454833": 130.24605116818566,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002142522-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002142522/kplr002142522-2009166043257_llc.fits",
+          "sha256": "8f08a8fd9cd1b328795fa46a980842d16d0de5df21c54af08cbe21c9e09d4d3d",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1367,
+          "time_start_bjd_minus_2454833": 131.51299151856801,
+          "time_stop_bjd_minus_2454833": 164.98448593645298,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.444851307147474,
+      "valid_cadences": 1786,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2161536",
+      "koi_name": "K02130.01",
+      "reference_period_d": 16.85592593,
+      "astropy_baseline_bls": {
+        "period_d": 7.7402033406386215,
+        "duration_d": 0.12795708333333333,
+        "depth_ppm": 609.1658078731217,
+        "snr_mad": 7.50936064589582,
+        "power": 1.595656820371366E-05,
+        "epoch_d": 137.38181330112988
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 15.448414023372287,
+        "epoch_d": 145.14567132463586,
+        "duration_d": 0.12507083333333335,
+        "depth_ppm": 803.575242047729,
+        "snr": 6.6123959792566485,
+        "power": 2.841225946381092E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002161536-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002161536/kplr002161536-2009166043257_llc.fits",
+          "sha256": "28723e8715fe7dbc05c42550bfa6a0631e7a6902b14e51a70fea054bc28fd51a",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1447,
+          "time_start_bjd_minus_2454833": 131.5126239261299,
+          "time_stop_bjd_minus_2454833": 164.98428067901114,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002161536-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002161536/kplr002161536-2009259160929_llc.fits",
+          "sha256": "be90ab3b09df0f4a58c029b460ace1fb5500e187613e994111d69e5188493ce3",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3809,
+          "time_start_bjd_minus_2454833": 169.76591263519367,
+          "time_stop_bjd_minus_2454833": 258.4678837907559,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 126.95525986462599,
+      "valid_cadences": 5256,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2165002",
+      "koi_name": "K00999.01",
+      "reference_period_d": 16.56806842,
+      "astropy_baseline_bls": {
+        "period_d": 16.571340085243417,
+        "duration_d": 0.17414191666666667,
+        "depth_ppm": 967.0332881997876,
+        "snr_mad": 10.073840089116999,
+        "power": 2.19761044414326E-05,
+        "epoch_d": 146.14049002873867
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 16.570283806343905,
+        "epoch_d": 137.84149687143946,
+        "duration_d": 0.12438708333333334,
+        "depth_ppm": 871.2138692864221,
+        "snr": 8.126046110676457,
+        "power": 3.263758505959181E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002165002-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002165002/kplr002165002-2009166043257_llc.fits",
+          "sha256": "3ef3974819c30688f3dad69e0e137946ee4b535daf4894411741a8140629ab26",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1461,
+          "time_start_bjd_minus_2454833": 131.51256902873865,
+          "time_stop_bjd_minus_2454833": 164.98424706781225,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002165002-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002165002/kplr002165002-2009259160929_llc.fits",
+          "sha256": "99a8bf2c840f3bd416315982eafff3c3a55d83cf56ebd4289073001473cb0f30",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3766,
+          "time_start_bjd_minus_2454833": 169.7658830365981,
+          "time_stop_bjd_minus_2454833": 258.4679319904244,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 126.95536296168575,
+      "valid_cadences": 5227,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2302548",
+      "koi_name": "K00988.01",
+      "reference_period_d": 10.38122447,
+      "astropy_baseline_bls": {
+        "period_d": 10.418081758811374,
+        "duration_d": 0.15045624999999999,
+        "depth_ppm": 702.673179993827,
+        "snr_mad": 19.793846979832768,
+        "power": 6.665619571415603E-06,
+        "epoch_d": 133.06867977416883
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 10.413708202524283,
+        "epoch_d": 138.25366186955284,
+        "duration_d": 0.14706249999999998,
+        "depth_ppm": 577.0667752607403,
+        "snr": 11.097798828177293,
+        "power": 1.1322206145734215E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002302548-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002302548/kplr002302548-2009166043257_llc.fits",
+          "sha256": "7654604c630cc0b80ebcb55aec4f09a9650b5caa0736edcdf5ed8667e257a6aa",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1400,
+          "time_start_bjd_minus_2454833": 131.51264539916883,
+          "time_stop_bjd_minus_2454833": 164.98428863646404,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47164323729521,
+      "valid_cadences": 1400,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2304320",
+      "koi_name": "K02033.01",
+      "reference_period_d": 16.54081386,
+      "astropy_baseline_bls": {
+        "period_d": 16.550008853821517,
+        "duration_d": 0.07582166666666666,
+        "depth_ppm": 270.9039191409662,
+        "snr_mad": 6.49578826458971,
+        "power": 7.338893340593516E-07,
+        "epoch_d": 133.93132580413445
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 16.53823038397329,
+        "epoch_d": 142.24323388660395,
+        "duration_d": 0.07582166666666666,
+        "depth_ppm": 264.18229365841785,
+        "snr": 6.2372406479681946,
+        "power": 1.4656379699350731E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002304320-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002304320/kplr002304320-2009166043257_llc.fits",
+          "sha256": "a5516c0149850d2b2049a7499b6826487b356c57745fd19353774700a5585052",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1462,
+          "time_start_bjd_minus_2454833": 131.51261463746778,
+          "time_stop_bjd_minus_2454833": 164.98426690521592,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002304320-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002304320/kplr002304320-2009259160929_llc.fits",
+          "sha256": "0482f6de4336df7cb3c70c15649da28b474c1e83ab6d43753e88af80cba822d8",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3712,
+          "time_start_bjd_minus_2454833": 169.765898526588,
+          "time_stop_bjd_minus_2454833": 258.4678782885021,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 126.95526365103433,
+      "valid_cadences": 5174,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2307415",
+      "koi_name": "K02053.02",
+      "reference_period_d": 4.6126736,
+      "astropy_baseline_bls": {
+        "period_d": 12.405109860877587,
+        "duration_d": 0.08937541666666665,
+        "depth_ppm": 202.46947438017077,
+        "snr_mad": 6.5283160203656685,
+        "power": 3.6894499250204365E-07,
+        "epoch_d": 120.96817748040772
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 12.405092842623828,
+        "epoch_d": 127.17783844696812,
+        "duration_d": 0.08937541666666665,
+        "depth_ppm": 193.85198909846218,
+        "snr": 6.083995815996757,
+        "power": 6.388360925163152E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002307415-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002307415/kplr002307415-2009131105131_llc.fits",
+          "sha256": "7fa577918cabd72f8c020cd1247c7861891a1cd862302258570f91f6f0c779f9",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 438,
+          "time_start_bjd_minus_2454833": 120.53917548040772,
+          "time_stop_bjd_minus_2454833": 130.24562167807017,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002307415-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002307415/kplr002307415-2009166043257_llc.fits",
+          "sha256": "7336839bbff10a96a9369c3d86604b053271b0f4abc7e7c1388607581ea11003",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1395,
+          "time_start_bjd_minus_2454833": 131.51256668983842,
+          "time_stop_bjd_minus_2454833": 164.98423967031704,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.44506418990932,
+      "valid_cadences": 1833,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2438264",
+      "koi_name": "K00440.01",
+      "reference_period_d": 15.90688891,
+      "astropy_baseline_bls": {
+        "period_d": 15.902186326041853,
+        "duration_d": 0.16283924999999996,
+        "depth_ppm": 773.3312009486183,
+        "snr_mad": 24.01378529199603,
+        "power": 1.8539275537179597E-05,
+        "epoch_d": 146.13335154022616
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 15.897161936560934,
+        "epoch_d": 138.17332962475749,
+        "duration_d": 0.11631374999999998,
+        "depth_ppm": 755.5292780865789,
+        "snr": 19.441855810321993,
+        "power": 3.0824522462485454E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002438264-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0024/002438264/kplr002438264-2009166043257_llc.fits",
+          "sha256": "2c72d02e7b3d50699fe7680235c2c79696c34454ea7574bf408a5aacd8054f6f",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1444,
+          "time_start_bjd_minus_2454833": 131.51271316522616,
+          "time_stop_bjd_minus_2454833": 164.98431912726664,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002438264-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0024/002438264/kplr002438264-2009259160929_llc.fits",
+          "sha256": "2b078dde9997a4e043dd2414cfc8929b2e3ce3ab0a58254aeb59cd4dcce509b4",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3758,
+          "time_start_bjd_minus_2454833": 169.76594253088115,
+          "time_stop_bjd_minus_2454833": 258.46777809844934,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 126.95506493322318,
+      "valid_cadences": 5202,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2438513",
+      "koi_name": "K01944.01",
+      "reference_period_d": 12.18420006,
+      "astropy_baseline_bls": {
+        "period_d": 13.024164547418245,
+        "duration_d": 0.13861925,
+        "depth_ppm": 462.90204761099017,
+        "snr_mad": 13.163459127025979,
+        "power": 6.535488323314646E-06,
+        "epoch_d": 132.29700542921844
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 16.730550918196993,
+        "epoch_d": 138.6997799521763,
+        "duration_d": 0.13549250000000002,
+        "depth_ppm": 610.0616508770903,
+        "snr": 8.720608407414861,
+        "power": 1.1537431753997304E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002438513-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0024/002438513/kplr002438513-2009166043257_llc.fits",
+          "sha256": "d6803c859316b6a00fe699eea4fd76a2d46076a19937165b49c761be777a0e91",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1445,
+          "time_start_bjd_minus_2454833": 131.51271230421844,
+          "time_stop_bjd_minus_2454833": 164.9843200697651,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002438513-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0024/002438513/kplr002438513-2009259160929_llc.fits",
+          "sha256": "c28f6a2e55c737c41faebec35e49278e7b793d9df00bf165d446a87303f00398",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3643,
+          "time_start_bjd_minus_2454833": 169.76594372064574,
+          "time_stop_bjd_minus_2454833": 258.4677813364251,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 126.95506903220667,
+      "valid_cadences": 5088,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2441495",
+      "koi_name": "K00166.01",
+      "reference_period_d": 12.49340725,
+      "astropy_baseline_bls": {
+        "period_d": 12.492334373874153,
+        "duration_d": 0.0923405,
+        "depth_ppm": 637.4994102132448,
+        "snr_mad": 14.087171987126213,
+        "power": 2.6416357371445273E-06,
+        "epoch_d": 125.96758160570391
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 12.498667134713456,
+        "epoch_d": 132.2014215247082,
+        "duration_d": 0.0659575,
+        "depth_ppm": 580.3983598968297,
+        "snr": 12.026680720365956,
+        "power": 4.379209330222088E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002441495-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0024/002441495/kplr002441495-2009131105131_llc.fits",
+          "sha256": "7841a19d42e90fe10330133be876d0ba221d04447c37f53f58126ca6b01a1a9e",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 426,
+          "time_start_bjd_minus_2454833": 120.53927935570391,
+          "time_stop_bjd_minus_2454833": 130.24571748799644,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002441495-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0024/002441495/kplr002441495-2009166043257_llc.fits",
+          "sha256": "2632c1de627f3c45401ea5807e3ffe5b09c8934def70d0562659b036045cf9b7",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1386,
+          "time_start_bjd_minus_2454833": 131.51266126389964,
+          "time_stop_bjd_minus_2454833": 164.98428903786407,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.44500968216016,
+      "valid_cadences": 1812,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2444412",
+      "koi_name": "K00103.01",
+      "reference_period_d": 14.91095177,
+      "astropy_baseline_bls": {
+        "period_d": 14.910316065092225,
+        "duration_d": 0.13577083333333334,
+        "depth_ppm": 685.9184963354668,
+        "snr_mad": 39.63878187794332,
+        "power": 1.0585894131339923E-05,
+        "epoch_d": 126.425864932643
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 14.903505843071786,
+        "epoch_d": 133.87218653702038,
+        "duration_d": 0.13854166666666667,
+        "depth_ppm": 701.4504246448105,
+        "snr": 33.32946139652607,
+        "power": 2.2141471420547324E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002444412-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0024/002444412/kplr002444412-2009131105131_llc.fits",
+          "sha256": "9fee9a1db18ea9a1986775492b64abbc7eb3086f9da439f942f9f274b74a32a9",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 422,
+          "time_start_bjd_minus_2454833": 120.53922951597633,
+          "time_stop_bjd_minus_2454833": 130.24567122210283,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002444412-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0024/002444412/kplr002444412-2009166043257_llc.fits",
+          "sha256": "8606457ff90914e90e7801aeef32e79531ef3f2519635930020450c561aade28",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1364,
+          "time_start_bjd_minus_2454833": 131.51261555272504,
+          "time_stop_bjd_minus_2454833": 164.98426410659158,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002444412-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0024/002444412/kplr002444412-2009259160929_llc.fits",
+          "sha256": "9e8b845dd0850dfdba6253ff5a87fa3b033835fa48cf903b05c1f1dfb67a5691",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3740,
+          "time_start_bjd_minus_2454833": 169.78632957558148,
+          "time_stop_bjd_minus_2454833": 258.46787181231775,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 137.92864229634142,
+      "valid_cadences": 5526,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2556650",
+      "koi_name": "K02156.01",
+      "reference_period_d": 2.852348262,
+      "astropy_baseline_bls": {
+        "period_d": 2.8536467247317696,
+        "duration_d": 0.03,
+        "depth_ppm": 1139.1070210417665,
+        "snr_mad": 5.780843872281393,
+        "power": 1.038051844309318E-05,
+        "epoch_d": 132.04047381948098
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 6.212005695604346,
+        "epoch_d": 135.99331421055845,
+        "duration_d": 0.025,
+        "depth_ppm": 1016.0709243410876,
+        "snr": 4.3669671876584495,
+        "power": 1.3421201602787579E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002556650-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0025/002556650/kplr002556650-2009166043257_llc.fits",
+          "sha256": "55f109abfedb1a2382778131fd381129fa0d7e837ca1e5f2ba29bef7d8091e61",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1423,
+          "time_start_bjd_minus_2454833": 131.51297381948098,
+          "time_stop_bjd_minus_2454833": 164.98445699839795,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47148317891697,
+      "valid_cadences": 1423,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2557816",
+      "koi_name": "K00488.01",
+      "reference_period_d": 9.3789167,
+      "astropy_baseline_bls": {
+        "period_d": 9.36016431971438,
+        "duration_d": 0.1364935833333333,
+        "depth_ppm": 591.7451553346178,
+        "snr_mad": 6.859925307910988,
+        "power": 2.9763797953269235E-06,
+        "epoch_d": 138.96160217372176
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 9.370577187185411,
+        "epoch_d": 134.20802984997715,
+        "duration_d": 0.13927916666666665,
+        "depth_ppm": 428.59422518143015,
+        "snr": 5.478087693841453,
+        "power": 4.041246216895151E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002557816-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0025/002557816/kplr002557816-2009166043257_llc.fits",
+          "sha256": "5e1750827705c8bc1b4468fa1bbb0ebcf8c62f5485d867c11689787ffd2df1f6",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1425,
+          "time_start_bjd_minus_2454833": 131.51295234038844,
+          "time_stop_bjd_minus_2454833": 164.96401525444526,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.45106291405682,
+      "valid_cadences": 1425,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2571238",
+      "koi_name": "K00084.01",
+      "reference_period_d": 9.286964466,
+      "astropy_baseline_bls": {
+        "period_d": 9.285440187314258,
+        "duration_d": 0.1374000833333333,
+        "depth_ppm": 615.9729186785502,
+        "snr_mad": 38.06974647900048,
+        "power": 4.553071638544462E-06,
+        "epoch_d": 126.71251139771422
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 9.269829805795485,
+        "epoch_d": 122.04750853476826,
+        "duration_d": 0.14020416666666666,
+        "depth_ppm": 547.2080451231591,
+        "snr": 25.666189473435036,
+        "power": 7.485916116187734E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002571238-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0025/002571238/kplr002571238-2009131105131_llc.fits",
+          "sha256": "f940c519743459c1f72d3d6eae9f828888a828cc5f46b15440cc54bfa8dd1699",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 438,
+          "time_start_bjd_minus_2454833": 120.5393219393809,
+          "time_stop_bjd_minus_2454833": 130.24575594079215,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002571238-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0025/002571238/kplr002571238-2009166043257_llc.fits",
+          "sha256": "42f842199685d6d4e57c45b94a12079bf925f91460ecb11f1049ba6344e80b32",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1349,
+          "time_start_bjd_minus_2454833": 131.51269910365227,
+          "time_stop_bjd_minus_2454833": 164.98430580958666,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.44498387020576,
+      "valid_cadences": 1787,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2574338",
+      "koi_name": "K01030.01",
+      "reference_period_d": 9.22961384,
+      "astropy_baseline_bls": {
+        "period_d": 2.606248048293018,
+        "duration_d": 0.0651875,
+        "depth_ppm": 400.47908411141486,
+        "snr_mad": 4.932073668033695,
+        "power": 2.8067111941875597E-06,
+        "epoch_d": 133.85287966956435
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 7.284062729170472,
+        "epoch_d": 134.89683685568338,
+        "duration_d": 0.0651875,
+        "depth_ppm": 671.6598373537774,
+        "snr": 4.077072303318228,
+        "power": 4.060142434026925E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002574338-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0025/002574338/kplr002574338-2009166043257_llc.fits",
+          "sha256": "42fcde5c35c0856326554117986d1e4210091fdd5035aa0a60c27d837dd2b281",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1443,
+          "time_start_bjd_minus_2454833": 131.51264841956436,
+          "time_stop_bjd_minus_2454833": 164.98427701774926,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47162859818491,
+      "valid_cadences": 1443,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2581316",
+      "koi_name": "K03681.02",
+      "reference_period_d": 10.51421162,
+      "astropy_baseline_bls": {
+        "period_d": 8.69755677703888,
+        "duration_d": 0.21485041666666665,
+        "depth_ppm": 107.81601321177986,
+        "snr_mad": 10.119003796061214,
+        "power": 3.4872878114648074E-07,
+        "epoch_d": 120.98581588181916
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 8.684911735384887,
+        "epoch_d": 125.28555842421943,
+        "duration_d": 0.2100041666666667,
+        "depth_ppm": 101.76718915983668,
+        "snr": 8.690119438487285,
+        "power": 5.903239650011567E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002581316-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0025/002581316/kplr002581316-2009131105131_llc.fits",
+          "sha256": "db3f54862f87fca02256b3c91891c8e340e54d56bd4c8339cdca3b101d1869f5",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 436,
+          "time_start_bjd_minus_2454833": 120.53915317348583,
+          "time_stop_bjd_minus_2454833": 130.245598147274,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002581316-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0025/002581316/kplr002581316-2009166043257_llc.fits",
+          "sha256": "818cfe71262d9d1586c380c564f4837a98beb1ad1d67944739f138e0d5a8c12e",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1429,
+          "time_start_bjd_minus_2454833": 131.51254304262693,
+          "time_stop_bjd_minus_2454833": 164.98421664080524,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.445063467319414,
+      "valid_cadences": 1865,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2584163",
+      "koi_name": "K01031.01",
+      "reference_period_d": 14.5598556,
+      "astropy_baseline_bls": {
+        "period_d": 12.274886506918937,
+        "duration_d": 0.29525999999999997,
+        "depth_ppm": 265.7638587958575,
+        "snr_mad": 5.420496450539802,
+        "power": 3.6374670750663214E-06,
+        "epoch_d": 132.95599235024667
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 14.550918196994992,
+        "epoch_d": 143.2015067628406,
+        "duration_d": 0.3,
+        "depth_ppm": 247.28480057314235,
+        "snr": 4.593740702919188,
+        "power": 6.1149772594498775E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002584163-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0025/002584163/kplr002584163-2009166043257_llc.fits",
+          "sha256": "053239fb869925bd1f2afb70ecf43ca6feaf5b77dd514d3647e0cb4cf40ffb8d",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1456,
+          "time_start_bjd_minus_2454833": 131.51249901691335,
+          "time_stop_bjd_minus_2454833": 164.98419165085943,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002584163-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0025/002584163/kplr002584163-2009259160929_llc.fits",
+          "sha256": "edda3c6ff68ae7409c8087653146f495297e86c57941d1e0c8374d7d9dad5f30",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3526,
+          "time_start_bjd_minus_2454833": 169.765831164259,
+          "time_stop_bjd_minus_2454833": 258.4679722622095,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 126.95547324529616,
+      "valid_cadences": 4982,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "positive",
+      "kepid": "2692377",
+      "koi_name": "K00299.01",
+      "reference_period_d": 1.541676547,
+      "astropy_baseline_bls": {
+        "period_d": 1.545791118695321,
+        "duration_d": 0.05576083333333333,
+        "depth_ppm": 257.803888322318,
+        "snr_mad": 7.138960073180649,
+        "power": 4.320084914216904E-07,
+        "epoch_d": 121.19208944024504
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 1.5440579938819163,
+        "epoch_d": 121.95105320027774,
+        "duration_d": 0.05576083333333333,
+        "depth_ppm": 241.01511753432914,
+        "snr": 6.3265190299613145,
+        "power": 7.551477294411243E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002692377-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0026/002692377/kplr002692377-2009131105131_llc.fits",
+          "sha256": "2809dbf5d8084100a69140ee8d204313c071e358c5783a2f14ed2ffb08088588",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 422,
+          "time_start_bjd_minus_2454833": 120.53968769024505,
+          "time_stop_bjd_minus_2454833": 130.24609323672485,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 9.7064055464798,
+      "valid_cadences": 422,
+      "catalog_transits_masked": true
+    },
+    {
+      "group": "control",
+      "kepid": "892772",
+      "koi_name": "K01009.01",
+      "reference_period_d": 5.09246539,
+      "astropy_baseline_bls": {
+        "period_d": 1.2984472114449557,
+        "duration_d": 0.14940916666666668,
+        "depth_ppm": 108.52633930603214,
+        "snr_mad": 4.870230418611096,
+        "power": 2.561707675289044E-06,
+        "epoch_d": 352.58593736511386
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 5.0951585976627705,
+        "epoch_d": 354.89528607264447,
+        "duration_d": 0.15245833333333333,
+        "depth_ppm": 180.51344202952,
+        "snr": 4.245183068512447,
+        "power": 4.07313784416811E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr000892772-2010078095331_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0008/000892772/kplr000892772-2010078095331_llc.fits",
+          "sha256": "b768ae190a305325364a61c8996c4ead6c435e1a37badb57a25be7138b662cd3",
+          "bytes": 469440,
+          "quarter": 4,
+          "valid_cadences": 3839,
+          "time_start_bjd_minus_2454833": 352.4578723651139,
+          "time_stop_bjd_minus_2454833": 442.2026352799876,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 89.74476291487372,
+      "valid_cadences": 3839,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1026032",
+      "koi_name": "K06252.01",
+      "reference_period_d": 8.460438928,
+      "astropy_baseline_bls": {
+        "period_d": 8.463850159453898,
+        "duration_d": 0.1381018333333333,
+        "depth_ppm": 56060.80854716996,
+        "snr_mad": 673.532305926635,
+        "power": 0.03771377105954933,
+        "epoch_d": 133.77758360593526
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 8.442556381343804,
+        "epoch_d": 137.9753783798548,
+        "duration_d": 0.1381018333333333,
+        "depth_ppm": 50689.971709070014,
+        "snr": 32.54869807561427,
+        "power": 0.0693757772603906,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001026032-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0010/001026032/kplr001026032-2009166043257_llc.fits",
+          "sha256": "3e3989b56fcba687049e67d49c9adc1599ad22f2cd7b8cdc2610ec291f890993",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1441,
+          "time_start_bjd_minus_2454833": 131.5127135392686,
+          "time_stop_bjd_minus_2454833": 164.98437375934736,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.471660220078775,
+      "valid_cadences": 1441,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1433962",
+      "koi_name": "K00982.01",
+      "reference_period_d": 1.592633181,
+      "astropy_baseline_bls": {
+        "period_d": 1.5927373631571546,
+        "duration_d": 0.22705375,
+        "depth_ppm": 340.9193609697016,
+        "snr_mad": 8.202435193369725,
+        "power": 1.139014904703099E-05,
+        "epoch_d": 132.30733149062598
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 0.8,
+        "epoch_d": 131.771050445272,
+        "duration_d": 0.16218125,
+        "depth_ppm": 242.50166644439994,
+        "snr": 7.070299416960743,
+        "power": 1.6465976303927082E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001433962-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0014/001433962/kplr001433962-2009166043257_llc.fits",
+          "sha256": "011095a55fa5f5db0d6e45f3cd99d997717feef40bf6b5e76c1e0f3fe1b3b094",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1443,
+          "time_start_bjd_minus_2454833": 131.512643365626,
+          "time_stop_bjd_minus_2454833": 164.98431448043266,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47167111480667,
+      "valid_cadences": 1443,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1433980",
+      "koi_name": "K03924.01",
+      "reference_period_d": 1.592634161,
+      "astropy_baseline_bls": {
+        "period_d": 1.5935616160380401,
+        "duration_d": 0.26100666666666666,
+        "depth_ppm": 98811.15342449823,
+        "snr_mad": 133.97598260707016,
+        "power": 3.295229863864408,
+        "epoch_d": 907.911008618303
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 4.774624373956594,
+        "epoch_d": 910.2510585053426,
+        "duration_d": 0.26100666666666666,
+        "depth_ppm": 80869.07737955022,
+        "snr": 28.59476335375494,
+        "power": 1.5172353808829662,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001433980-2011271113734_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0014/001433980/kplr001433980-2011271113734_llc.fits",
+          "sha256": "52075062202c980331c0c340e6cc85b0134c1389d919214e5d7016c36f803c00",
+          "bytes": 486720,
+          "quarter": 10,
+          "valid_cadences": 4187,
+          "time_start_bjd_minus_2454833": 906.8669819516363,
+          "time_stop_bjd_minus_2454833": 1000.2689251382544,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 93.40194318661815,
+      "valid_cadences": 4187,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1434395",
+      "koi_name": "K07623.01",
+      "reference_period_d": 2.2227289,
+      "astropy_baseline_bls": {
+        "period_d": 1.7777102433123413,
+        "duration_d": 0.14502541666666666,
+        "depth_ppm": 712.8798223958645,
+        "snr_mad": 7.361336658160925,
+        "power": 1.1180348105941506E-05,
+        "epoch_d": 121.24528647688584
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 1.7758198450151164,
+        "epoch_d": 122.07921045706821,
+        "duration_d": 0.14175416666666665,
+        "depth_ppm": 684.8433080354816,
+        "snr": 6.521879158583597,
+        "power": 1.78223935493173E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001434395-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0014/001434395/kplr001434395-2009131105131_llc.fits",
+          "sha256": "2c5e23a98ee38510378cf4de4537b8c1d193f0d8c3e9ae0cda79517dfc67b5f7",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 429,
+          "time_start_bjd_minus_2454833": 120.53924168521917,
+          "time_stop_bjd_minus_2454833": 130.24569277476985,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 9.706451089550683,
+      "valid_cadences": 429,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1571511",
+      "koi_name": "K00362.01",
+      "reference_period_d": 14.022451457,
+      "astropy_baseline_bls": {
+        "period_d": 14.03371176083087,
+        "duration_d": 0.30660137083333333,
+        "depth_ppm": 17154.05294655532,
+        "snr_mad": 617.5433801001187,
+        "power": 0.005738099883617853,
+        "epoch_d": 121.49448410364955
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 14.036462732795826,
+        "epoch_d": 128.37998326454723,
+        "duration_d": 0.33692458333333336,
+        "depth_ppm": 15768.21448977761,
+        "snr": 39.738871319491196,
+        "power": 0.010194100116020935,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001571511-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0015/001571511/kplr001571511-2009131105131_llc.fits",
+          "sha256": "9320060c350a44d46573cf2a1d5b762529c5008a844e31a3afb3cd5806e704d7",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 436,
+          "time_start_bjd_minus_2454833": 120.53930290989956,
+          "time_stop_bjd_minus_2454833": 130.24574797588866,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr001571511-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0015/001571511/kplr001571511-2009166043257_llc.fits",
+          "sha256": "730ce0bd49847d8d94afb24c3a430343db51f12d5a6c539533864e38b4a284d7",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1406,
+          "time_start_bjd_minus_2454833": 131.51269260348636,
+          "time_stop_bjd_minus_2454833": 164.96390278769832,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.424599877798755,
+      "valid_cadences": 1842,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1572948",
+      "koi_name": "K04924.01",
+      "reference_period_d": 3.0031801,
+      "astropy_baseline_bls": {
+        "period_d": 3.003264233194622,
+        "duration_d": 0.082075,
+        "depth_ppm": 285.0866581172361,
+        "snr_mad": 8.658948452650359,
+        "power": 4.551366547641417E-06,
+        "epoch_d": 1276.3193248986604
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 12.018697829716194,
+        "epoch_d": 1279.252884900198,
+        "duration_d": 0.11725000000000001,
+        "depth_ppm": 279.81058029146504,
+        "snr": 5.556008472940253,
+        "power": 3.836404081309273E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001572948-2012277125453_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0015/001572948/kplr001572948-2012277125453_llc.fits",
+          "sha256": "63aa834c8d7031c0ff673788afdca269d243f678c5b947a28ce532d98b4da7d3",
+          "bytes": 506880,
+          "quarter": 14,
+          "valid_cadences": 4013,
+          "time_start_bjd_minus_2454833": 1274.1607523986604,
+          "time_stop_bjd_minus_2454833": 1371.322655612552,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 97.16190321389149,
+      "valid_cadences": 4013,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1575690",
+      "koi_name": "K03658.01",
+      "reference_period_d": 2.252417903,
+      "astropy_baseline_bls": {
+        "period_d": 1.1269128316898152,
+        "duration_d": 0.05765374999999999,
+        "depth_ppm": 14562.25807081209,
+        "snr_mad": 92.43697001477709,
+        "power": 0.020569757931730385,
+        "epoch_d": 353.14613818967024
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 6.761936560934891,
+        "epoch_d": 356.50080949136066,
+        "duration_d": 0.05765374999999999,
+        "depth_ppm": 14861.249882927603,
+        "snr": 20.641970582936466,
+        "power": 0.009496840167561074,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001575690-2010078095331_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0015/001575690/kplr001575690-2010078095331_llc.fits",
+          "sha256": "6295feadb10b445d7b1549d5aba1524434c97804e8c5b423b3cf55d4283cd25c",
+          "bytes": 469440,
+          "quarter": 4,
+          "valid_cadences": 3910,
+          "time_start_bjd_minus_2454833": 352.39663943967025,
+          "time_stop_bjd_minus_2454833": 442.20259844687826,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 89.805959007208,
+      "valid_cadences": 3910,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1724513",
+      "koi_name": "K04224.01",
+      "reference_period_d": 1.975208831,
+      "astropy_baseline_bls": {
+        "period_d": 8.392752466338242,
+        "duration_d": 0.06178083333333333,
+        "depth_ppm": 334.66722431305715,
+        "snr_mad": 5.025098106870276,
+        "power": 4.480086041176244E-07,
+        "epoch_d": 138.54679474457768
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 6.903674071870012,
+        "epoch_d": 135.08663153547204,
+        "duration_d": 0.044129166666666664,
+        "depth_ppm": 209.63038458883005,
+        "snr": 4.304785666323869,
+        "power": 6.591734721429119E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001724513-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0017/001724513/kplr001724513-2009166043257_llc.fits",
+          "sha256": "94cfe5218aaa75f00ca89bb1e0160d151ea15e0567b09f7cbea7946897bd4cb1",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1434,
+          "time_start_bjd_minus_2454833": 131.51260557791102,
+          "time_stop_bjd_minus_2454833": 164.98428350184986,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47167792393884,
+      "valid_cadences": 1434,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1725193",
+      "koi_name": "K04925.01",
+      "reference_period_d": 2.96384168,
+      "astropy_baseline_bls": {
+        "period_d": 2.964828292514189,
+        "duration_d": 0.15974,
+        "depth_ppm": 26231.9015908546,
+        "snr_mad": 596.7689220773462,
+        "power": 0.06915532243776415,
+        "epoch_d": 172.6412351246189
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 5.928547579298831,
+        "epoch_d": 175.54947105116315,
+        "duration_d": 0.15974,
+        "depth_ppm": 26482.033075755342,
+        "snr": 42.280595926721084,
+        "power": 0.07223370181001619,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "development",
+      "files": [
+        {
+          "filename": "kplr001725193-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0017/001725193/kplr001725193-2009259160929_llc.fits",
+          "sha256": "e0b65a95d7b20d8723840115eecd3def6ce8c7db806c3a7ddb08e127b1aa08d0",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3766,
+          "time_start_bjd_minus_2454833": 169.7659151246189,
+          "time_stop_bjd_minus_2454833": 258.4679329045175,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 88.7020177798986,
+      "valid_cadences": 3766,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "1868404",
+      "koi_name": "K07625.01",
+      "reference_period_d": 6.12601169,
+      "astropy_baseline_bls": {
+        "period_d": 3.760046681136362,
+        "duration_d": 0.09603708333333333,
+        "depth_ppm": 90.87149557999606,
+        "snr_mad": 5.172649453692162,
+        "power": 2.0231190336915852E-07,
+        "epoch_d": 121.47688322347894
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 4.590371177612157,
+        "epoch_d": 122.90788954279348,
+        "duration_d": 0.09387083333333333,
+        "depth_ppm": 88.99290820531434,
+        "snr": 4.410398511170546,
+        "power": 3.2470924614441956E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr001868404-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0018/001868404/kplr001868404-2009131105131_llc.fits",
+          "sha256": "155b70ce6e1889e92b367f240be15a2e3347e61a0feb5f2ebc9381b68a4a29b3",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 431,
+          "time_start_bjd_minus_2454833": 120.5392580151456,
+          "time_stop_bjd_minus_2454833": 130.24570312420838,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr001868404-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0018/001868404/kplr001868404-2009166043257_llc.fits",
+          "sha256": "d4db1e0a48086ac5590841505cd1e18575b189c74e96068ea0fe03a5b3f8b4a3",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1308,
+          "time_start_bjd_minus_2454833": 131.51264784121304,
+          "time_stop_bjd_minus_2454833": 164.98430126310268,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.445043247957074,
+      "valid_cadences": 1739,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2010191",
+      "koi_name": "K03999.01",
+      "reference_period_d": 3.43525124,
+      "astropy_baseline_bls": {
+        "period_d": 10.243772393411817,
+        "duration_d": 0.24987375,
+        "depth_ppm": 380.0280584998991,
+        "snr_mad": 6.62673619355893,
+        "power": 3.17726915543846E-06,
+        "epoch_d": 131.65080918446554
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 10.25808264729546,
+        "epoch_d": 136.68675397367159,
+        "duration_d": 0.24423750000000002,
+        "depth_ppm": 346.4467687331895,
+        "snr": 6.198030626491832,
+        "power": 6.0012681782834045E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002010191-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0020/002010191/kplr002010191-2009166043257_llc.fits",
+          "sha256": "9bfe51ed8963241d44926107fb94d26c22dcf0a13c79e0ce79c9419d6c839cf9",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1446,
+          "time_start_bjd_minus_2454833": 131.51272105946555,
+          "time_stop_bjd_minus_2454833": 164.98433809271955,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.471617033254006,
+      "valid_cadences": 1446,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2010607",
+      "koi_name": "K04929.01",
+      "reference_period_d": 18.622214,
+      "astropy_baseline_bls": {
+        "period_d": 18.632151579065468,
+        "duration_d": 0.24494166666666664,
+        "depth_ppm": 665.515357359739,
+        "snr_mad": 69.65141582877982,
+        "power": 1.660915090806229E-05,
+        "epoch_d": 122.96940977898905
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 18.621702838063438,
+        "epoch_d": 132.24315786334822,
+        "duration_d": 0.2394166666666667,
+        "depth_ppm": 630.3139111159745,
+        "snr": 43.25039434045216,
+        "power": 3.178365012370533E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002010607-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0020/002010607/kplr002010607-2009131105131_llc.fits",
+          "sha256": "87d43b4d55c7e4e839dd6760b5ccdaafb698fe2d848d4df2c880fcf00b8721d6",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 432,
+          "time_start_bjd_minus_2454833": 120.53933061232237,
+          "time_stop_bjd_minus_2454833": 130.24576991482172,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002010607-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0020/002010607/kplr002010607-2009166043257_llc.fits",
+          "sha256": "879808d2ae3751fb377d6619f88689318e56e61aafa3bb222bdca7ddf12ea683",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1324,
+          "time_start_bjd_minus_2454833": 131.51271374625503,
+          "time_stop_bjd_minus_2454833": 164.98433505171852,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002010607-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0020/002010607/kplr002010607-2009259160929_llc.fits",
+          "sha256": "e89e6f89a17d48313c587b8a58a4d5507d85708a567fb5a530954dc3fb7a38b9",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3372,
+          "time_start_bjd_minus_2454833": 169.76596036431147,
+          "time_stop_bjd_minus_2454833": 258.467803881882,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 137.92847326955962,
+      "valid_cadences": 5128,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2012722",
+      "koi_name": "K06257.01",
+      "reference_period_d": 2.32539968,
+      "astropy_baseline_bls": {
+        "period_d": 2.400291788571272,
+        "duration_d": 0.3,
+        "depth_ppm": 376.75289362335195,
+        "snr_mad": 13.520121854977011,
+        "power": 3.903425428473141E-06,
+        "epoch_d": 121.61929290411906
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 2.353178039940377,
+        "epoch_d": 122.46963426500766,
+        "duration_d": 0.699625,
+        "depth_ppm": 270.108106908605,
+        "snr": 13.239949783510461,
+        "power": 9.046840287801047E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002012722-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0020/002012722/kplr002012722-2009131105131_llc.fits",
+          "sha256": "bd9006cb8c9bdb647dee964e2d0acf93f45a95e9a4ca38a1a64a51e5ebbdfb98",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 431,
+          "time_start_bjd_minus_2454833": 120.53929290411907,
+          "time_stop_bjd_minus_2454833": 130.24573514959775,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 9.706442245478684,
+      "valid_cadences": 431,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2014991",
+      "koi_name": "K02178.01",
+      "reference_period_d": 6.49676881,
+      "astropy_baseline_bls": {
+        "period_d": 1.9779121053619755,
+        "duration_d": 0.14003791666666668,
+        "depth_ppm": 459.6239040004627,
+        "snr_mad": 13.262294763508347,
+        "power": 1.3731518653360725E-05,
+        "epoch_d": 120.66823507068393
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 1.9698677056382554,
+        "epoch_d": 121.7103158638652,
+        "duration_d": 0.1368791666666667,
+        "depth_ppm": 397.2221068411501,
+        "snr": 11.728236321271813,
+        "power": 1.909203366176197E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002014991-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0020/002014991/kplr002014991-2009131105131_llc.fits",
+          "sha256": "b2d768a585f129b428e236474910ff36b845a720f5e404cc76fd8a859a55e982",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 433,
+          "time_start_bjd_minus_2454833": 120.53925277901726,
+          "time_stop_bjd_minus_2454833": 130.24569813895505,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002014991-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0020/002014991/kplr002014991-2009166043257_llc.fits",
+          "sha256": "f754d421b0f101950b8285a5c3811a208d62561ac61c8498cb6a03e5de691939",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1361,
+          "time_start_bjd_minus_2454833": 131.51264289810206,
+          "time_stop_bjd_minus_2454833": 164.98429811965616,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.4450453406389,
+      "valid_cadences": 1794,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2019076",
+      "koi_name": "K03585.01",
+      "reference_period_d": 3.564614021,
+      "astropy_baseline_bls": {
+        "period_d": 3.5644597294587483,
+        "duration_d": 0.10039283333333332,
+        "depth_ppm": 55897.93702122858,
+        "snr_mad": 580.29668744956,
+        "power": 0.16404041656953489,
+        "epoch_d": 171.07100068957143
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 3.5565943238731217,
+        "epoch_d": 172.85815503227224,
+        "duration_d": 0.18644383333333336,
+        "depth_ppm": 27730.653416272584,
+        "snr": 35.78777379831054,
+        "power": 0.14072501241749774,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002019076-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0020/002019076/kplr002019076-2009259160929_llc.fits",
+          "sha256": "8d84747f2808251f9c663c9f5a6a87a290f3425c469af329238f32d914c0f05a",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3622,
+          "time_start_bjd_minus_2454833": 169.7658938562381,
+          "time_stop_bjd_minus_2454833": 258.46793669476756,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 88.70204283852945,
+      "valid_cadences": 3622,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2021440",
+      "koi_name": "K01987.01",
+      "reference_period_d": 7.81153999,
+      "astropy_baseline_bls": {
+        "period_d": 1.6896258993691171,
+        "duration_d": 0.24434666666666663,
+        "depth_ppm": 312.9647640227353,
+        "snr_mad": 8.153507648198296,
+        "power": 9.843667823740542E-06,
+        "epoch_d": 132.9611639842209
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 7.802802812129713,
+        "epoch_d": 132.3681078013404,
+        "duration_d": 0.17453333333333332,
+        "depth_ppm": 610.5583711625846,
+        "snr": 6.498238662693145,
+        "power": 1.3792916410078215E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002021440-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0020/002021440/kplr002021440-2009166043257_llc.fits",
+          "sha256": "cb86e85493d4097d554a6b94bef802ec5388dc56e25ebcc3b63105e2e9a95227",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1452,
+          "time_start_bjd_minus_2454833": 131.51253731755423,
+          "time_stop_bjd_minus_2454833": 164.9842327580409,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.471695440486656,
+      "valid_cadences": 1452,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2140389",
+      "koi_name": "K07627.01",
+      "reference_period_d": 0.967427812,
+      "astropy_baseline_bls": {
+        "period_d": 0.9680129158240958,
+        "duration_d": 0.29196154166666666,
+        "depth_ppm": 6768.528822796853,
+        "snr_mad": 93.17290933832498,
+        "power": 0.025701083140442817,
+        "epoch_d": 352.80985544179487
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 4.83873121869783,
+        "epoch_d": 357.09820673315534,
+        "duration_d": 0.17174208333333332,
+        "depth_ppm": 7733.686962460915,
+        "snr": 20.650437078162454,
+        "power": 0.007117379769967216,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002140389-2010078095331_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002140389/kplr002140389-2010078095331_llc.fits",
+          "sha256": "7e5f649c9e9b7c88a498c285813d235d6c81de3b5b5596cbb787420f36444ec8",
+          "bytes": 469440,
+          "quarter": 4,
+          "valid_cadences": 3746,
+          "time_start_bjd_minus_2454833": 352.45778417096153,
+          "time_stop_bjd_minus_2454833": 442.20305699478195,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 89.74527282382041,
+      "valid_cadences": 3746,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2161623",
+      "koi_name": "K06094.01",
+      "reference_period_d": 2.283466438,
+      "astropy_baseline_bls": {
+        "period_d": 2.2856029827778492,
+        "duration_d": 0.2274970833333333,
+        "depth_ppm": 546997.5046102724,
+        "snr_mad": 313.4980248729796,
+        "power": 58.9436351998234,
+        "epoch_d": 1276.32191828105
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 2.274457429048414,
+        "epoch_d": 1275.27410839575,
+        "duration_d": 0.3249958333333333,
+        "depth_ppm": 275530.4674829086,
+        "snr": 35.77053675968666,
+        "power": 43.34862898998094,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002161623-2012277125453_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002161623/kplr002161623-2012277125453_llc.fits",
+          "sha256": "0a8f6cd4780247fbd8eb03f4aa242a5fdc9dbb7fe69f42554c293c77d384a943",
+          "bytes": 506880,
+          "quarter": 14,
+          "valid_cadences": 4095,
+          "time_start_bjd_minus_2454833": 1274.1606959893834,
+          "time_stop_bjd_minus_2454833": 1371.322662428669,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 97.1619664392856,
+      "valid_cadences": 4095,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2162994",
+      "koi_name": "K06260.01",
+      "reference_period_d": 4.101595158,
+      "astropy_baseline_bls": {
+        "period_d": 2.051430720947462,
+        "duration_d": 0.17802225000000002,
+        "depth_ppm": 240803.64764232925,
+        "snr_mad": 2721.0354218135453,
+        "power": 3.537170199788915,
+        "epoch_d": 132.63413730802716
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 2.044941497209112,
+        "epoch_d": 131.5748344829422,
+        "duration_d": 0.17802225000000002,
+        "depth_ppm": 212219.61799827853,
+        "snr": 32.7469431027319,
+        "power": 5.449497117863566,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002162994-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002162994/kplr002162994-2009166043257_llc.fits",
+          "sha256": "b373dcced94b5d80edb199e58f50e599971f605c236e1caa3c84564f4f22658d",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1472,
+          "time_start_bjd_minus_2454833": 131.51259713302716,
+          "time_stop_bjd_minus_2454833": 164.98426200087124,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47166486784408,
+      "valid_cadences": 1472,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2166200",
+      "koi_name": "K03735.01",
+      "reference_period_d": 8.096939227,
+      "astropy_baseline_bls": {
+        "period_d": 8.09713465762114,
+        "duration_d": 0.08409625000000001,
+        "depth_ppm": 31421.26911637075,
+        "snr_mad": 115.53970110674906,
+        "power": 0.022707811516318066,
+        "epoch_d": 909.9484410417315
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 8.108180300500834,
+        "epoch_d": 913.882218474547,
+        "duration_d": 0.15617875,
+        "depth_ppm": 18121.91621067782,
+        "snr": 42.795970533077615,
+        "power": 0.02824273085462717,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002166200-2011271113734_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002166200/kplr002166200-2011271113734_llc.fits",
+          "sha256": "7ca48d869b14009ae55c52f416ea2dc2e35476957a6e0a7ab5a210012a754a52",
+          "bytes": 486720,
+          "quarter": 10,
+          "valid_cadences": 4175,
+          "time_start_bjd_minus_2454833": 906.8873375417315,
+          "time_stop_bjd_minus_2454833": 1000.2689691865526,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 93.38163164482103,
+      "valid_cadences": 4175,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2166206",
+      "koi_name": "K01028.01",
+      "reference_period_d": 8.09695764,
+      "astropy_baseline_bls": {
+        "period_d": 11.53855434527556,
+        "duration_d": 0.13552583333333335,
+        "depth_ppm": 203.04991232132662,
+        "snr_mad": 5.653552925820625,
+        "power": 3.9167803549013513E-07,
+        "epoch_d": 131.6425935830702
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 10.580102303225628,
+        "epoch_d": 126.28382058885808,
+        "duration_d": 0.13829166666666667,
+        "depth_ppm": 156.88292043386133,
+        "snr": 4.57089739262972,
+        "power": 6.153062680964316E-07,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002166206-2009131105131_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002166206/kplr002166206-2009131105131_llc.fits",
+          "sha256": "a8a18d5bc84a4e5d2d9c72768cbbce2b0f71fb041eb4fbb8817725f2e312b5f4",
+          "bytes": 77760,
+          "quarter": 0,
+          "valid_cadences": 434,
+          "time_start_bjd_minus_2454833": 120.53915566640353,
+          "time_stop_bjd_minus_2454833": 130.24560491694137,
+          "classification": "archived_observation"
+        },
+        {
+          "filename": "kplr002166206-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002166206/kplr002166206-2009166043257_llc.fits",
+          "sha256": "a4f3f79f053694ba56f23b3d801167a42ac829f18f8d586913962b5a74d7f715",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1408,
+          "time_start_bjd_minus_2454833": 131.51255035991198,
+          "time_stop_bjd_minus_2454833": 164.98423662070127,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 44.44508095429774,
+      "valid_cadences": 1842,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2167444",
+      "koi_name": "K06261.01",
+      "reference_period_d": 2.43574046,
+      "astropy_baseline_bls": {
+        "period_d": 1.2174589027910607,
+        "duration_d": 0.3,
+        "depth_ppm": 3958.794438364321,
+        "snr_mad": 29.3321492618759,
+        "power": 0.007373701127158024,
+        "epoch_d": 170.06586284529186
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 1.2166944908180302,
+        "epoch_d": 170.57589042749407,
+        "duration_d": 0.3,
+        "depth_ppm": 2912.39087578181,
+        "snr": 20.67447168510605,
+        "power": 0.007922207252856887,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002167444-2009259160929_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002167444/kplr002167444-2009259160929_llc.fits",
+          "sha256": "9b62839ffccf260a74cd11a2f9e83cae13d11c648ebc15883da677ef34511e6e",
+          "bytes": 466560,
+          "quarter": 2,
+          "valid_cadences": 3778,
+          "time_start_bjd_minus_2454833": 169.76586284529185,
+          "time_stop_bjd_minus_2454833": 258.4679667054734,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 88.70210386018152,
+      "valid_cadences": 3778,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2167890",
+      "koi_name": "K03670.01",
+      "reference_period_d": 2.64830047,
+      "astropy_baseline_bls": {
+        "period_d": 2.6471123069757305,
+        "duration_d": 0.07698541666666667,
+        "depth_ppm": 8314.883318214625,
+        "snr_mad": 38.13406939039711,
+        "power": 0.002488942245438859,
+        "epoch_d": 352.8586214436919
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 7.947913188647746,
+        "epoch_d": 354.1353149537086,
+        "duration_d": 0.10997916666666667,
+        "depth_ppm": 7215.752587968533,
+        "snr": 15.372436874697485,
+        "power": 0.0017182138185555613,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002167890-2010078095331_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0021/002167890/kplr002167890-2010078095331_llc.fits",
+          "sha256": "0e28736a761a07975748fbdb6fb65738a80975b5899279a801351d72fa653568",
+          "bytes": 469440,
+          "quarter": 4,
+          "valid_cadences": 2308,
+          "time_start_bjd_minus_2454833": 352.3967089436919,
+          "time_stop_bjd_minus_2454833": 442.20252238937246,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 89.80581344568054,
+      "valid_cadences": 2308,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2305372",
+      "koi_name": "K06264.01",
+      "reference_period_d": 1.40469182,
+      "astropy_baseline_bls": {
+        "period_d": 1.4078671935232598,
+        "duration_d": 0.18267870833333336,
+        "depth_ppm": 439917.0149146812,
+        "snr_mad": 174.15387781184438,
+        "power": 17.99800914106428,
+        "epoch_d": 132.91922388568577
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 1.4051798057256786,
+        "epoch_d": 132.16544685630313,
+        "duration_d": 0.18267870833333336,
+        "depth_ppm": 385040.21033583855,
+        "snr": 31.404077081303065,
+        "power": 28.465145006489628,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002305372-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002305372/kplr002305372-2009166043257_llc.fits",
+          "sha256": "a4592c54ea35b3b7205d81c11d1a648f4dad1029dcf441582e67f32d1b00fb77",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1435,
+          "time_start_bjd_minus_2454833": 131.5125978315191,
+          "time_stop_bjd_minus_2454833": 164.98425814263464,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.471660311115556,
+      "valid_cadences": 1435,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2306740",
+      "koi_name": "K06265.01",
+      "reference_period_d": 10.306982793,
+      "astropy_baseline_bls": {
+        "period_d": 10.297941200196934,
+        "duration_d": 0.3,
+        "depth_ppm": 252529.73510578426,
+        "snr_mad": 1376.0570400703912,
+        "power": 1.7855954791527318,
+        "epoch_d": 133.4325766781566
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 10.327261570406462,
+        "epoch_d": 138.47225295386534,
+        "duration_d": 0.3,
+        "depth_ppm": 247141.43799656437,
+        "snr": 30.10310036368871,
+        "power": 3.2371811898755127,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002306740-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002306740/kplr002306740-2009166043257_llc.fits",
+          "sha256": "f31ca179d3584868064cbecf24a596322f4bc0870b4111972283ccda0477a773",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1472,
+          "time_start_bjd_minus_2454833": 131.51257667815662,
+          "time_stop_bjd_minus_2454833": 164.98424463100673,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47166795285011,
+      "valid_cadences": 1472,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2308411",
+      "koi_name": "K07631.01",
+      "reference_period_d": 0.983304511,
+      "astropy_baseline_bls": {
+        "period_d": 2.7042384897996157,
+        "duration_d": 0.09864166666666667,
+        "depth_ppm": 278.62716189414607,
+        "snr_mad": 5.603138439296355,
+        "power": 1.9796439313022606E-06,
+        "epoch_d": 133.35299914111408
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 2.701994926560448,
+        "epoch_d": 131.9747366504819,
+        "duration_d": 0.09641666666666668,
+        "depth_ppm": 223.82328963915253,
+        "snr": 4.183453694396308,
+        "power": 2.4547463842597063E-06,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002308411-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002308411/kplr002308411-2009166043257_llc.fits",
+          "sha256": "1a356e4be1ed0e9fd931a9116f5d5559462f780beee56289c4ba31de4750867d",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1457,
+          "time_start_bjd_minus_2454833": 131.51255330778076,
+          "time_stop_bjd_minus_2454833": 164.98423406259099,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47168075481022,
+      "valid_cadences": 1457,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2308957",
+      "koi_name": "K06266.01",
+      "reference_period_d": 1.109841858,
+      "astropy_baseline_bls": {
+        "period_d": 1.1093295998119013,
+        "duration_d": 0.23681933333333327,
+        "depth_ppm": 220075.127420582,
+        "snr_mad": 217.6812544942899,
+        "power": 7.749289873469665,
+        "epoch_d": 132.17564121173024
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 1.1112355796728988,
+        "epoch_d": 132.58966577623772,
+        "duration_d": 0.2368193333333333,
+        "depth_ppm": 172872.81952387834,
+        "snr": 30.917093541507054,
+        "power": 9.443663706722791,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002308957-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002308957/kplr002308957-2009166043257_llc.fits",
+          "sha256": "0444eba5e244ce3a630bff491fdd8bacf6dbf5b13ae354ccaf312b134bd8b93b",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1469,
+          "time_start_bjd_minus_2454833": 131.5125470783969,
+          "time_stop_bjd_minus_2454833": 164.98423244907463,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47168537067773,
+      "valid_cadences": 1469,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2309585",
+      "koi_name": "K01004.01",
+      "reference_period_d": 1.838514968,
+      "astropy_baseline_bls": {
+        "period_d": 1.83849407307579,
+        "duration_d": 0.07989041666666666,
+        "depth_ppm": 1398.3651714641599,
+        "snr_mad": 24.59483330486465,
+        "power": 0.0001300357726588053,
+        "epoch_d": 352.71627443856005
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 5.511853088480801,
+        "epoch_d": 357.26724962051946,
+        "duration_d": 0.14836791666666668,
+        "depth_ppm": 990.7749034206953,
+        "snr": 11.133311575984395,
+        "power": 6.184299928264214E-05,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002309585-2010078095331_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002309585/kplr002309585-2010078095331_llc.fits",
+          "sha256": "e3fc6a15881e61a795330c445200994d146fe1360a1cf2ba0283d8a540f72dda",
+          "bytes": 469440,
+          "quarter": 4,
+          "valid_cadences": 2813,
+          "time_start_bjd_minus_2454833": 352.39671277189336,
+          "time_stop_bjd_minus_2454833": 442.1412377318775,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 89.74452495998412,
+      "valid_cadences": 2813,
+      "catalog_transits_masked": false
+    },
+    {
+      "group": "control",
+      "kepid": "2309587",
+      "koi_name": "K05982.01",
+      "reference_period_d": 1.838514245,
+      "astropy_baseline_bls": {
+        "period_d": 1.8402892084672893,
+        "duration_d": 0.09508625,
+        "depth_ppm": 87361.57941949238,
+        "snr_mad": 122.09754803196493,
+        "power": 0.2747536401120579,
+        "epoch_d": 132.0925598296047
+      },
+      "numpy_binned_baseline_bls": {
+        "period_d": 1.837452021021826,
+        "epoch_d": 132.9841213851576,
+        "duration_d": 0.09508625,
+        "depth_ppm": 79850.84999137919,
+        "snr": 31.928267032229893,
+        "power": 0.48458802657027633,
+        "backend": "numpy_binned_fallback"
+      },
+      "split": "held_out",
+      "files": [
+        {
+          "filename": "kplr002309587-2009166043257_llc.fits",
+          "url": "https://archive.stsci.edu/pub/kepler/lightcurves/0023/002309587/kplr002309587-2009166043257_llc.fits",
+          "sha256": "ced9f22867baeea37a9554ee8956e7541742f605c5d2d988ff158f2d6a64a14c",
+          "bytes": 192960,
+          "quarter": 1,
+          "valid_cadences": 1437,
+          "time_start_bjd_minus_2454833": 131.51253370460472,
+          "time_stop_bjd_minus_2454833": 164.9842217342084,
+          "classification": "archived_observation"
+        }
+      ],
+      "observed_time_span_d": 33.47168802960368,
+      "valid_cadences": 1437,
+      "catalog_transits_masked": false
+    }
+  ],
+  "failures": [],
+  "trials_by_pattern": {
+    "random": {
+      "n": 334,
+      "recovered": 273,
+      "recovery_fraction": 0.8173652694610778,
+      "wilson95_trial_level": [
+        0.7723994525926973,
+        0.8551138216514705
+      ],
+      "target_cluster_bootstrap95": [
+        0.7282828282828284,
+        0.9010101010101009
+      ]
+    },
+    "periodic": {
+      "n": 333,
+      "recovered": 269,
+      "recovery_fraction": 0.8078078078078078,
+      "wilson95_trial_level": [
+        0.7620730825752747,
+        0.8465218353950951
+      ],
+      "target_cluster_bootstrap95": [
+        0.7219507575757577,
+        0.8987373737373737
+      ]
+    },
+    "combined": {
+      "n": 333,
+      "recovered": 265,
+      "recovery_fraction": 0.7957957957957958,
+      "wilson95_trial_level": [
+        0.7492409337019152,
+        0.8356039386891232
+      ],
+      "target_cluster_bootstrap95": [
+        0.7032828282828283,
+        0.8888952020202022
+      ]
+    }
+  },
+  "false_positive_control_detection_by_pattern": {
+    "random": {
+      "n": 30,
+      "detections": 24,
+      "fraction": 0.8,
+      "wilson95": [
+        0.6269430358685175,
+        0.9049489282271013
+      ],
+      "target_cluster_bootstrap95": [
+        0.6658333333333336,
+        0.9333333333333333
+      ]
+    },
+    "periodic": {
+      "n": 30,
+      "detections": 24,
+      "fraction": 0.8,
+      "wilson95": [
+        0.6269430358685175,
+        0.9049489282271013
+      ],
+      "target_cluster_bootstrap95": [
+        0.6666666666666666,
+        0.9333333333333333
+      ]
+    },
+    "combined": {
+      "n": 30,
+      "detections": 22,
+      "fraction": 0.7333333333333333,
+      "wilson95": [
+        0.555520383048111,
+        0.8581733668040368
+      ],
+      "target_cluster_bootstrap95": [
+        0.5666666666666667,
+        0.9
+      ]
+    }
+  },
+  "primary_held_out": {
+    "random": {
+      "injection_trials": 220,
+      "targets": 20,
+      "recovered": 181,
+      "recovery_fraction": 0.8227272727272728,
+      "target_cluster_bootstrap95": [
+        0.7272727272727272,
+        0.9090909090909092
+      ],
+      "false_positive_controls": 20,
+      "control_detections": 16,
+      "control_detection_fraction": 0.8,
+      "control_target_cluster_bootstrap95": [
+        0.6,
+        0.95
+      ]
+    },
+    "periodic": {
+      "injection_trials": 220,
+      "targets": 20,
+      "recovered": 182,
+      "recovery_fraction": 0.8272727272727273,
+      "target_cluster_bootstrap95": [
+        0.7272727272727273,
+        0.9227272727272726
+      ],
+      "false_positive_controls": 20,
+      "control_detections": 16,
+      "control_detection_fraction": 0.8,
+      "control_target_cluster_bootstrap95": [
+        0.6,
+        0.95
+      ]
+    },
+    "combined": {
+      "injection_trials": 220,
+      "targets": 20,
+      "recovered": 177,
+      "recovery_fraction": 0.8045454545454546,
+      "target_cluster_bootstrap95": [
+        0.7000000000000001,
+        0.9
+      ],
+      "false_positive_controls": 20,
+      "control_detections": 16,
+      "control_detection_fraction": 0.8,
+      "control_target_cluster_bootstrap95": [
+        0.6,
+        0.95
+      ]
+    }
+  },
+  "overall_recovery": {
+    "n": 1000,
+    "recovered": 807,
+    "fraction": 0.807
+  },
+  "recovery_by_injected_depth_ppm": {}
+}

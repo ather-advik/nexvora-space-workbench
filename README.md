@@ -20,7 +20,7 @@ flowchart LR
 - **ADCS:** rigid-body quaternion propagation with three reaction wheels, wheel momentum and torque saturation, PID control with anti-windup, gravity-gradient and configurable sinusoidal disturbances. This is a simulated idealized model. MG90S/MPU6050 work is actuator identification only, not flight qualification.
 - **Orbit and power:** two-body Kepler periods, coplanar Hohmann transfers, eclipse and energy ledger with explicit SI units and stated idealizations.
 - **Telemetry:** CRC-protected packet framing, sequence/time integrity checks, fault injection, anomaly flags, and lossless zlib/LZMA compression measurements.
-- **Web:** real Three.js/React Three Fiber 1U CubeSat and reaction wheel visualization, Plotly scientific plots, interactive controls, and local Pyodide execution of the packaged Python engine. The UI requires network access to load the pinned Pyodide runtime from jsDelivr on first visit; it does not imply a static-hosted Python server.
+- **Web:** Three.js/React Three Fiber 1U CubeSat and reaction wheel visualization, interactive Plotly charts, and Pyodide execution of the packaged Python engine in the browser. The pinned Pyodide core and NumPy wheel are served from this repository and cached by a service worker; after the first successful load the workbench can rerun calculations offline. Static hosting does not provide a Python server.
 - **Formal methods:** Lean 4 + Mathlib source and CI build for named arithmetic/orbital lemmas. Only statements that pass the recorded Lean build are presented as verified.
 
 ## Install and run
@@ -43,11 +43,11 @@ npm run build
 npm run test:e2e
 ```
 
-Builds use static export. GitHub Pages project path configuration is handled by CI. The Pyodide browser runtime is downloaded from its pinned CDN URL; offline browser execution is not currently supported.
+Builds use static export. GitHub Pages project paths are configured by CI. The browser runtime is pinned to Pyodide 314.0.8 and NumPy's wheel digest is checked against the Pyodide lockfile during asset preparation. See `web/THIRD_PARTY_NOTICES.md` for attribution and license details.
 
 ## Reproducible study results
 
-Run `python research/run_experiments.py` to regenerate versioned CSV/JSON manifests under `research/results/`. The committed results were generated with deterministic seeds and are synthetic/simulated:
+Run `python research/run_experiments.py` to regenerate the deterministic numerical studies under `research/results/`. These experiments are simulated. A separate archived-data injection campaign uses public Kepler observations and is reported separately below:
 
 | Study | Cases | Result summary |
 |---|---:|---|
@@ -55,6 +55,12 @@ Run `python research/run_experiments.py` to regenerate versioned CSV/JSON manife
 | ARX identification | 90 | Synthetic held-out mean R²: step 0.9911, chirp 0.9315, PRBS 0.9566. These are simulated fixture results, not measurements from an ESP32/servo/IMU. |
 | Attitude integration reference | 120 | Constant-torque analytic comparison. Maximum angle error fell from 4.03e-10 rad at 0.2 s to 1.18e-13 rad at 0.025 s across the recorded cases. |
 | Mission uncertainty | 50,000 | Seed 71000 altitude Monte Carlo: Δv mean 216.678 m/s, SD 0.772 m/s, 5th–95th percentiles 215.404–217.947 m/s. Power integration is compared to a 1 s numerical reference in the manifest. |
+
+### Archived Kepler injection campaign
+
+GitHub Actions campaign 51741084324 used 30 confirmed DR25 targets and 30 DR25 false-positive controls. It scored 1,000 box-transit injections into archived PDCSAP light curves and 90 unmodified control runs. No Gaussian noise was added; the observed archive residuals were retained. A blind 2,500-period Astropy BLS search recovered 807/1,000 injected periods within 1%: random cadence gaps 273/334 (81.7%), periodic gaps 269/333 (80.8%), and combined gaps 265/333 (79.6%). On the 20-target held-out set, recovery was 82.3%, 82.7%, and 80.5%. Recovery varied strongly with injected depth: 61.4% at 500 ppm, 88.1% at 1,000 ppm, and 96.1% at 2,000 ppm.
+
+The best BLS candidate exceeded a 7-MAD SNR threshold on 24/30, 24/30, and 22/30 DR25 false-positive controls across the same gap patterns. This shows the threshold is not a reliable candidate classifier or calibrated false-alarm test. Full row-level trial data are in `REAL_DATA_RESULTS.csv`; FITS file hashes, baseline comparisons, and cluster intervals are in `research/results/real_kepler_summary.json`. Reproduce with `python research/real_kepler_campaign.py --targets 30 --trials 1000 --controls 30`.
 
 These experiments validate software behavior under specified synthetic assumptions; they do not validate a physical spacecraft or establish operational performance. Full protocols and limitations are in the three manuscript packages.
 
@@ -67,7 +73,7 @@ cd web && npm ci && npm audit --audit-level=high && npm run build && npm run tes
 python -m pip_audit -r engine/requirements-lock.txt
 ```
 
-GitHub Actions runs Python tests and dependency audit, web audit/build/browser checks, Lean build and Pages deployment. Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for supported reporting. Release wheels and source archives are generated with `python -m build engine`; they are installable artifacts, not uploaded to PyPI by this workflow.
+GitHub Actions runs Python tests, reproducible numerical experiments, and dependency audit; npm audit, static build, six Chromium end-to-end checks (including offline engine reuse), Lean build/axiom audit, and GitHub Pages deployment. The latest successful validation is workflow run 51741515506; subsequent commits rerun the checks. Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for reporting. Release wheels and source archives can be generated with `python -m build engine`; publication to PyPI is separate.
 
 ## Research packages
 
@@ -84,3 +90,4 @@ GitHub Actions builds the static site and deploys the artifact to GitHub Pages a
 ## License
 
 MIT. See [LICENSE](LICENSE). Third-party attribution and source licensing are recorded separately in `provenance/`.
+

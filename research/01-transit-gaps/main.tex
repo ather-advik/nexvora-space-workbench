@@ -4,41 +4,62 @@
 \usepackage{booktabs}
 \usepackage{siunitx}
 \usepackage{hyperref}
-\title{Synthetic Transit Recovery Under Structured Observation Gaps: A Reproducible BLS Study}
+\title{Transit Recovery Under Structured Observation Gaps in Archived Kepler Light Curves}
 \author{Advik Bhange \\ NEXVORA Space Workbench}
-\date{Software research draft, version 0.2}
+\date{Software research draft, version 0.3}
 \begin{document}
 \maketitle
 \begin{abstract}
-We evaluate a deterministic Box Least Squares (BLS) recovery pipeline under three simulated observation-gap patterns and Gaussian noise levels. A seeded sweep of 270 synthetic light curves (30 independent seeds in each of nine noise-pattern cells) recovered the injected period within the prespecified tolerance in all 180 trials at 250 and 500 ppm. At 1000 ppm, recovery fractions were 0.70 for random gaps, 0.90 for periodic downlink gaps, and 0.60 for combined gaps. These are synthetic benchmark results and do not estimate performance on archived or observed stellar data.
+We evaluate period recovery for controlled synthetic transit injections placed into archived Kepler long-cadence photometry. The fixed campaign used 30 confirmed DR25 targets, 30 catalog false-positive controls, and 1,000 injected signals with depths of 500, 1000, or 2000 ppm. A period-blind Astropy Box Least Squares search recovered 807/1000 injected periods within 1\% of their catalog reference period. Overall recovery was 81.7\% with random 10\% cadence removal, 80.8\% with periodic 1.5-day-per-30-day masking, and 79.6\% with both masks. On the 20-target held-out set, rates were 82.3\%, 82.7\%, and 80.5\%. At a 7-MAD SNR threshold, the search also returned candidates on 73.3--80.0\% of DR25 false-positive control light curves. This high control detection rate demonstrates that this simple BLS experiment is not a vetted candidate classifier or a calibrated false-alarm test.
 \end{abstract}
 \section{Research question}
-How do noise amplitude and structured cadence loss affect period recovery in the NEXVORA BLS pipeline on a controlled transit fixture?
-\section{Methods}
-The experiment uses a fixed synthetic box-like transit, Gaussian additive noise, and three observation patterns: random dropout, periodic downlink windows, and their combination. Noise levels were 250, 500, and 1000 ppm. Thirty independent deterministic seeds were run per cell (270 total). Each trial searches the configured period grid using Astropy's \texttt{BoxLeastSquares}; an explicit NumPy fallback is also tested by the software suite. A trial counts as recovered if its best period is within the fixed tolerance encoded in \texttt{research/run\_experiments.py}. Cell fractions and Wilson score 95\% intervals are calculated from binomial counts.
+How do controlled gap patterns and injection depth affect period recovery in archived Kepler photometry under a broad, period-blind BLS search, and how often does the same candidate threshold trigger on DR25 false-positive controls?
+\section{Data and methods}
+The campaign uses public Kepler long-cadence FITS light curves retrieved from MAST and DR25 confirmed and false-positive KOI catalogs from the NASA Exoplanet Archive. The committed run uses 30 unique targets in each catalog group. Files are selected in deterministic catalog order; targets enter scoring only when at least 3.1 reference periods are covered. Flux is quality filtered with \texttt{SAP\_QUALITY == 0}, normalized by a per-file median filter, and concatenated over available quarters. Native catalog transits are interpolated over in confirmed targets before injection. These data are archival observations; the injected transit is simulated, not an observed new signal.
+
+Each of 1,000 trials is balanced as closely as integer counts permit across 30 confirmed targets, three gap patterns, and three injection depths (500, 1000, and 2000 ppm). Random masking removes 10\% of cadences with a deterministic seed. Periodic masking removes times satisfying \(t \bmod 30 < 1.5\) days; the combined case applies both. Injected epoch is seeded and offset from the catalog transit epoch. Search periods span 0.8 days to the smaller of 20 days or one third of the observed baseline, using 2,500 geometric trial periods. The period search does not use the catalog period to narrow this range; the three tested transit durations are centered on the catalog duration. A period is recovered when relative error is at most 1\%.
+
+The first 10 confirmed targets are the development split; the remaining 20 are held out. The first 10 false-positive controls are likewise development controls, with 20 held out. Null controls receive no injected signal. A control is counted as a threshold crossing if its best BLS candidate has robust MAD-based SNR at least 7. Trial-level Wilson intervals and target-cluster bootstrap intervals are reported separately. The latter resample targets to reflect repeated injections per star.
 \section{Results}
 \begin{table}[ht]
 \centering
 \begin{tabular}{lrrr}
 \toprule
-Noise (ppm) & Random & Periodic downlink & Combined \\
+Gap pattern & Trials / recovered & Recovery & 95\% target-cluster bootstrap \\
 \midrule
-250 & 1.00 [0.886, 1.000] & 1.00 [0.886, 1.000] & 1.00 [0.886, 1.000] \\
-500 & 1.00 [0.886, 1.000] & 1.00 [0.886, 1.000] & 1.00 [0.886, 1.000] \\
-1000 & 0.70 [0.521, 0.833] & 0.90 [0.744, 0.965] & 0.60 [0.423, 0.754] \\
+Random 10\% & 334 / 273 & 81.7\% & 72.8--90.1\% \\
+Periodic 1.5 d / 30 d & 333 / 269 & 80.8\% & 72.2--89.9\% \\
+Combined & 333 / 265 & 79.6\% & 70.3--88.9\% \\
 \bottomrule
 \end{tabular}
-\caption{Recovery fraction and Wilson 95\% interval, 30 trials per cell.}
+\caption{All confirmed-target injection trials. Recovery means period error no greater than 1\%.}
 \end{table}
-The complete row-level records and runtime are in \texttt{research/results/transit\_sweep.csv} and \texttt{summary.json}. The observed 0.90 recovery in the periodic-gap cell exceeding the random-gap cell at 1000 ppm is a finite-sample outcome, not evidence that periodic gaps improve general recovery.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Gap pattern & Held-out trials / recovered & Held-out recovery & Held-out controls over 7 MAD \\
+\midrule
+Random 10\% & 220 / 181 & 82.3\% [72.7, 90.9] & 16 / 20 (80.0\%) \\
+Periodic 1.5 d / 30 d & 220 / 182 & 82.7\% [72.7, 92.3] & 16 / 20 (80.0\%) \\
+Combined & 220 / 177 & 80.5\% [70.0, 90.0] & 16 / 20 (80.0\%) \\
+\bottomrule
+\end{tabular}
+\caption{Held-out confirmed-target recovery and catalog false-positive control threshold crossings. Brackets show target-cluster bootstrap 95\% intervals for recovery.}
+\end{table}
+Across depth, recovery was 221/360 (61.4\%) at 500 ppm, 317/360 (88.1\%) at 1000 ppm, and 269/280 (96.1\%) at 2000 ppm. The uneven 2000-ppm count follows from distributing exactly 1,000 trials over the 270 target-pattern-depth cells. Control threshold crossings were 24/30 (80.0\%) under random gaps, 24/30 (80.0\%) under periodic gaps, and 22/30 (73.3\%) under combined gaps. Thus the threshold is permissive on this selected control set; these fractions must not be presented as generic instrument false-alarm rates or catalog reliability estimates.
+
+The target-specific raw BLS and NumPy binned-fallback baseline values, data-file URLs and SHA-256 hashes are recorded in \texttt{research/results/real\_kepler\_summary.json}. Trial records and injected epochs, seeds, depths, errors, and candidate SNRs are in \texttt{REAL\_DATA\_RESULTS.csv}. No retrieval failures occurred in this campaign.
 \section{Limitations}
-The light curves are simulated and simplified; no Kepler archive observations, stellar variability, instrumental systematics, transit timing variations, or astrophysical false positives are represented. Thirty seeds per cell leave broad uncertainty. Results are conditional on this injected period, transit shape, cadence, search grid, and recovery tolerance. The study does not claim astrophysical discovery capability or novelty.
+This is a controlled injection-recovery study on a deterministic, catalog-ordered sample, not an independent population survey. It uses pipeline-corrected PDCSAP flux and catalog-derived period and duration labels; the duration neighborhood is a prior. Median filtering and transit interpolation can change local noise and correlated structure. The imposed periodic mask is a sensitivity scenario, not an archived spacecraft downlink log. Transit shapes are box-like and depth/epoch injections are simulated. The 30 controls are DR25 false-positive targets, not labeled pure noise, and the high threshold-crossing fraction shows that BLS plus a robust-SNR cutoff does not supply full vetting. This study does not establish discovery completeness, astrophysical reliability, pipeline equivalence, or novelty.
 \section{Reproduction}
-From the repository root, install the package and run \texttt{python research/run\_experiments.py}. The runner records fixed seeds and emits CSV/JSON manifests. The software tests cover both Astropy and NumPy BLS paths. Environment versions and full input parameters are recorded in the manifest.
+From the repository root, install the pinned environment with \texttt{python -m pip install -r engine/requirements-lock.txt} and run \texttt{python research/real\_kepler\_campaign.py --targets 30 --trials 1000 --controls 30}. The runner downloads missing public MAST FITS atomically, records SHA-256 digests, and writes CSV/JSON manifests. A successful run is preserved as GitHub Actions campaign 51741084324. The committed raw FITS files permit offline reproduction of the archived inputs; the campaign still queries MAST directory listings before using its cache.
 \section*{AI assistance and status}
-AI assistance was used in drafting implementation, documentation, and manuscript wording. This is an unreviewed software research draft, not a peer-reviewed publication. Human review is required before scientific reuse.
+AI assistance was used in code, documentation, and manuscript drafting. This is an unreviewed software research draft, not a peer-reviewed publication or a claim of discovery. Human review remains necessary before scientific reuse.
 \begin{thebibliography}{9}
 \bibitem{kovacs} G. Kov\'acs, S. Zucker, and T. Mazeh, ``A box-fitting algorithm in the search for periodic transits,'' \emph{Astronomy \& Astrophysics}, 391, 369--377, 2002. doi:10.1051/0004-6361:20020802.
+\bibitem{thompson} S. E. Thompson et al., ``Planetary Candidates Observed by Kepler. VIII. A Fully Automated Catalog with Measured Completeness and Reliability Based on Data Release 25,'' \emph{The Astrophysical Journal Supplement Series}, 235, 38, 2018. doi:10.3847/1538-4365/aab4f9.
+\bibitem{mast} Mikulski Archive for Space Telescopes, ``Kepler data and public light-curve archive,'' \url{https://archive.stsci.edu/missions-and-data/kepler} (accessed 2026-12-25).
 \bibitem{astropy} Astropy Collaboration et al., ``The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project and the Latest Major Release (v5.0) of the Core Package,'' \emph{The Astrophysical Journal}, 935, 167, 2022. doi:10.3847/1538-4357/ac7c74.
 \end{thebibliography}
 \end{document}

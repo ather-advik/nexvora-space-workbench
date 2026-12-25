@@ -102,6 +102,26 @@ def test_j2_zero_matches_circular_two_body_and_refines():
     assert np.linalg.norm(fine['position_m'][-1]-np.array([r,0,0])) < np.linalg.norm(coarse['position_m'][-1]-np.array([r,0,0]))
     assert np.linalg.norm(fine['position_m'][-1]-np.array([r,0,0]))<1.
 
+def test_j2_propagation_cross_checks_scipy_dop853():
+    from scipy.integrate import solve_ivp
+    from nexvora_space.mission import EARTH_J2
+    from nexvora_space.orbit import R_EARTH
+    radius=R_EARTH+400e3; v=np.sqrt(MU_EARTH/radius); duration=period(radius)
+    initial=np.array([radius,0.,0.,0.,v,0.])
+    def rhs(_t,s):
+        pos=s[:3]; rn=np.linalg.norm(pos); z2=(pos[2]/rn)**2
+        factor=1.5*EARTH_J2*MU_EARTH*R_EARTH**2/rn**5
+        acc=-MU_EARTH*pos/rn**3+factor*np.array([pos[0]*(5*z2-1),pos[1]*(5*z2-1),pos[2]*(5*z2-3)])
+        return np.r_[s[3:],acc]
+    ref=solve_ivp(rhs,(0,duration),initial,method='DOP853',rtol=2.3e-14,atol=1e-9,t_eval=[duration]).y[:,-1]
+    errors=[]
+    for dt in (60.,30.,15.):
+        out=propagate_orbit_j2(initial[:3],initial[3:],duration,dt)
+        final=np.r_[out['position_m'][-1],out['velocity_m_s'][-1]]
+        errors.append(np.linalg.norm(final[:3]-ref[:3]))
+    assert errors[2]<errors[1]<errors[0]
+    assert errors[2]<5.
+
 def test_battery_efficiency_and_rate_limits_create_unmet_load():
     r=simulate_power_budget(6_778_137,0,50,.9,2,.1,duration_s=100,step_s=10,
                             discharge_efficiency=.8,max_discharge_w=20)

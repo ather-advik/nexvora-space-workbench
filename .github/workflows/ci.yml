@@ -16,6 +16,12 @@ jobs:
       - run: python -m pip install -r engine/requirements-lock.txt
       - run: python -m pip install --no-deps ./engine
       - run: python -m pytest -q tests
+      - run: python research/run_experiments.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reproducible-numerical-results-${{ github.run_id }}
+          path: research/results/
+          retention-days: 30
       - run: python -m pip install pip-audit && pip-audit
 
   web:
@@ -54,6 +60,25 @@ jobs:
           use-mathlib-cache: 'true'
           build: 'true'
           axiom-audit: 'true'
+
+  manuscripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-science
+      - name: Compile all research drafts twice for references
+        run: |
+          for dir in research/01-transit-gaps research/02-actuator-identification research/03-mission-uncertainty; do
+            (cd "$dir" && pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex && pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex)
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-manuscript-pdfs-${{ github.run_id }}
+          path: |
+            research/01-transit-gaps/main.pdf
+            research/02-actuator-identification/main.pdf
+            research/03-mission-uncertainty/main.pdf
+          retention-days: 30
 
   deploy-pages:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

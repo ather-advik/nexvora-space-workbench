@@ -308,8 +308,19 @@ def run(target_count: int = 30, trials: int = 1000, controls_count: int = 30) ->
              "catalog_source_sha256":hashlib.sha256(CATALOG.read_bytes()).hexdigest(),
              "control_catalog_source_sha256":hashlib.sha256(CONTROL_CATALOG.read_bytes()).hexdigest(),"source_manifest":source_manifest,
              "failures":failures,"trials_by_pattern":{},"false_positive_control_detection_by_pattern":{},"primary_held_out":{}}
+    injections=[x for x in output if x["record_type"]=="injection"]
+    summary["overall_recovery"]={"n":len(injections),"recovered":sum(x["recovered"] for x in injections),
+                                 "fraction":sum(x["recovered"] for x in injections)/len(injections),
+                                 "wilson95_trial_level":_wilson(sum(x["recovered"] for x in injections),len(injections))}
+    summary["recovery_by_injected_depth_ppm"]={}
+    for depth in (500.0,1000.0,2000.0):
+        group=[x for x in injections if x["injected_depth_ppm"]==depth]
+        recovered=sum(x["recovered"] for x in group)
+        summary["recovery_by_injected_depth_ppm"][str(int(depth))]={"n":len(group),"recovered":recovered,
+            "fraction":recovered/len(group),"wilson95_trial_level":_wilson(recovered,len(group)),
+            "target_cluster_bootstrap95":_cluster_ci(group,"recovered",510+int(depth))}
     for pattern in PATTERNS:
-        ir=[x for x in output if x["record_type"]=="injection" and x["gap_pattern"]==pattern]
+        ir=[x for x in injections if x["gap_pattern"]==pattern]
         nr=[x for x in output if x["record_type"]=="null_control" and x["gap_pattern"]==pattern]
         k=sum(x["recovered"] for x in ir)
         summary["trials_by_pattern"][pattern]={"n":len(ir),"recovered":k,"recovery_fraction":k/len(ir),

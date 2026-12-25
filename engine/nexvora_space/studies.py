@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from .transit import inject,search
 from .orbit import MU_EARTH,R_EARTH
-from .mission import simulate_power_budget,monte_carlo_transfer
+from .mission import simulate_power_budget,monte_carlo_transfer,propagate_orbit_j2,EARTH_J2
 from .adcs import simulate_attitude,step_excitation,chirp_excitation,prbs_excitation
 
 def _wilson(k,n,z=1.959963984540054):
@@ -98,4 +98,23 @@ def mission_numerical_sweep(seed=71000,monte_carlo_samples=50000):
     for dt in (120.,60.,30.,15.):
         out=simulate_power_budget(radius,panel,load,eclipse,1e9,500.,panel_efficiency=eff,incidence_cosine=cosine,duration_s=day,step_s=dt)
         delta=float(out["battery_wh"][-1]-out["battery_wh"][0]); rows.append({"step_s":dt,"net_energy_wh":delta,"reference_1s_wh":ref_delta,"abs_error_wh":abs(delta-ref_delta),"minimum_energy_wh":out["minimum_battery_wh"],"classification":"simulated numerical convergence"})
-    return {"protocol":"seeded altitude Monte Carlo plus eclipse power-ledger timestep convergence against 1 s numerical reference","monte_carlo":mc,"power_inputs":{"orbit_radius_m":radius,"panel_peak_w":panel,"panel_efficiency":eff,"incidence_cosine":cosine,"eclipse_fraction":eclipse,"load_w":load,"duration_s":day},"power_reference_net_energy_wh":ref_delta,"power_step_results":rows}
+    # Independent orbital integration cross-check: RK4 Cowell/J2 against
+    # SciPy DOP853 on the same SI state equations and tolerances.
+    from scipy.integrate import solve_ivp
+    r0=R_EARTH+400e3; v0=np.sqrt(MU_EARTH/r0); duration=2*np.pi*np.sqrt(r0**3/MU_EARTH)
+    initial=np.array([r0,0.,0.,0.,v0,0.]); re=R_EARTH; mu=MU_EARTH
+    def rhs(_t,s):
+        pos=s[:3]; vel=s[3:]; rn=np.linalg.norm(pos); z2r2=(pos[2]/rn)**2
+        factor=1.5*EARTH_J2*mu*re**2/rn**5
+        acc=-mu*pos/rn**3+factor*np.array([pos[0]*(5*z2r2-1),pos[1]*(5*z2r2-1),pos[2]*(5*z2r2-3)])
+        return np.r_[vel,acc]
+    reference=solve_ivp(rhs,(0.,duration),initial,method="DOP853",rtol=2.3e-14,atol=1e-9,t_eval=[duration])
+    cross=[]
+    for dt in (60.,30.,15.):
+        out=propagate_orbit_j2(initial[:3],initial[3:],duration,dt)
+        error=np.r_[out["position_m"][-1],out["velocity_m_s"][-1]]-reference.y[:,-1]
+        cross.append({"step_s":dt,"endpoint_position_error_m":float(np.linalg.norm(error[:3])),
+                      "endpoint_velocity_error_m_s":float(np.linalg.norm(error[3:])),
+                      "reference":"scipy.integrate.solve_ivp DOP853; rtol=2.3e-14; atol=1e-9",
+                      "classification":"simulated numerical cross-validation"})
+    return {"protocol":"seeded altitude Monte Carlo; eclipse power-ledger timestep convergence; Cowell J2 RK4 compared with independent SciPy DOP853","monte_carlo":mc,"power_inputs":{"orbit_radius_m":radius,"panel_peak_w":panel,"panel_efficiency":eff,"incidence_cosine":cosine,"eclipse_fraction":eclipse,"load_w":load,"duration_s":day},"power_reference_net_energy_wh":ref_delta,"power_step_results":rows,"j2_crosscheck":{"duration_s":duration,"initial_altitude_m":400e3,"j2":EARTH_J2,"rows":cross}}

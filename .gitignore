@@ -4,6 +4,8 @@ __pycache__/
 *.egg-info/
 engine/build/
 web/node_modules/
+web/.npm-cache/
+web/.npm-global/
 web/.next/
 web/out/
 web/public/python/

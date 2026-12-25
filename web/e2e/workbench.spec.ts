@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 test('Pyodide transit matrix returns BLS and recovery results',async({page})=>{
- await page.goto('/'); await page.getByRole('button',{name:/RUN 9 CASE MATRIX/}).click();
- await expect(page.getByText(/\d+(\.\d+)?% \(9\)/)).toBeVisible({timeout:100_000});
+ await page.goto('/'); await page.getByRole('button',{name:/RUN 45 CASE MATRIX/}).click();
+ await expect(page.getByText(/\d+(\.\d+)?% \(45\)/)).toBeVisible({timeout:100_000});
  await expect(page.getByText('INDEPENDENT-SEED RECOVERY TABLE')).toBeVisible();
  await expect(page.locator('.js-plotly-plot').first()).toBeVisible();
 });
@@ -32,4 +32,20 @@ test('Lean theorem viewer only lists verified source propositions',async({page})
  await expect(page.getByText('kepler_period_squared')).toBeVisible();
  await expect(page.getByText('positive_le_dvd_factorial')).toBeVisible();
 });
+test('installed workbench reruns the Python engine with network disabled',async({page})=>{
+ await page.goto('/');
+ await expect(page.getByRole('navigation',{name:'Mission systems'})).toBeVisible();
+ const manifest=await page.request.get('/manifest.webmanifest');
+ expect(manifest.ok()).toBeTruthy();
+ await page.getByRole('button',{name:/RUN 45 CASE MATRIX/}).click();
+ await expect(page.getByText(/\d+(\.\d+)?% \(45\)/)).toBeVisible({timeout:120_000});
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready});
+ await page.reload();
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{timeout:30_000});
+ await page.context().setOffline(true);
+ await page.getByRole('button',{name:/RUN 45 CASE MATRIX/}).click();
+ await expect(page.getByText(/\d+(\.\d+)?% \(45\)/)).toBeVisible({timeout:120_000});
+ await expect(page.getByText(/OFFLINE · CACHE READY/)).toBeVisible();
+});
+
 

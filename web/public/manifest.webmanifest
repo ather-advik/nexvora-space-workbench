@@ -1,0 +1,13 @@
+{
+  "name": "NEXVORA Space Workbench",
+  "short_name": "NEXVORA",
+  "description": "Offline-capable, browser-local scientific mission analysis workstation.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1116",
+  "theme_color": "#0b1116",
+  "icons": [
+    {"src":"./nexvora-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

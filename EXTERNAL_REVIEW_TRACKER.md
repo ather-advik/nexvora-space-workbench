@@ -2,11 +2,12 @@
 
 | Workstream | State | Evidence / next action |
 |---|---|---|
-| Independent scientific review | Not conducted | Recruit reviewers after data validation; no endorsement claimed. |
-| Manuscript venue screening | Not completed | Check current scope, authorship, AI and submission policies before recommending a venue. |
-| Research mentorship outreach | Drafting not begun | Prepare individually addressed drafts only after verifying institutional pages; student sends them. |
+| Internal adversarial review | Completed as internal AI-assisted read-only passes | Findings and code responses are recorded in `REVIEW_SUMMARY.md`; this is not external review. |
+| Independent external scientific review | Not conducted | No endorsement or peer review is claimed. |
+| Manuscript venue screening | Not completed | Drafts compile with recorded results; check current venue scope, authorship, AI, data and submission policies before any submission. |
+| Research mentorship outreach | Not performed | No external parties contacted. |
 | Competitions | Not screened | Verify current eligibility and deadlines before inclusion. |
-| Demonstration / poster / educator package | Existing software demo script and student guide; Phase III package pending | Recheck figures against validated data before external use. |
-| Community contribution | Existing repository contribution instructions | Use GitHub issues/PRs; no external contacts made. |
+| Demonstration / poster / educator package | Existing software demo script and student guide | Recheck figures and excerpts against current generated results before external use. |
+| Community contribution | Repository contribution instructions exist | Use GitHub issues/PRs; no external contacts made. |
 
-No external parties have been contacted. No users, awards, citations, feedback, or endorsements are represented as existing.
+No users, awards, citations, feedback, endorsements, paper acceptance, physical experiment, or flight qualification are represented as existing.

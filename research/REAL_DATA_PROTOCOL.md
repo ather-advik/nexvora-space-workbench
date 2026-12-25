@@ -1,25 +1,34 @@
-# Archived Kepler validation protocol (Phase III)
+# Archived Kepler validation protocol and execution record
 
-**Status: not yet executed; no archived light curve has been included in the results.** The published transit sweep remains a synthetic software benchmark.
+**Status:** executed as GitHub Actions campaign [51742956373](https://github.com/ather-advik/nexvora-space-workbench/actions/runs/51742956373). This is a controlled injection-recovery experiment on archived observations, not a new planet search or a pipeline reliability estimate.
 
-## Preregistered selection and processing
+## Data and target selection
 
-Use the NASA Exoplanet Archive Q1–Q17 DR25 KOI table to enumerate targets and periods. The fetched catalog snapshot and its checksum are in `research/data/`. Provisional candidates are the first 30 unique KIC IDs in ascending order with `CONFIRMED` disposition and finite positive DR25 period. Before analysis, require MAST long-cadence PDCSAP coverage with at least three catalog-predicted transits, preserve excluded-target reasons, and freeze the coverage-qualified list. Do not rank by measured NEXVORA recovery. Controls must be selected from the same Kepler target population, with disposition `FALSE POSITIVE` and no confirmed-planet label; report those controls separately.
+The campaign uses NASA Exoplanet Archive Q1–Q17 DR25 confirmed and false-positive KOI snapshots. It selects 30 unique confirmed targets and 30 unique false-positive controls in catalog order, excluding identifiers that do not meet the implemented period/duration constraints. A target is scored only when public MAST Kepler long-cadence coverage spans at least 3.1 catalog periods. The archived FITS inputs are kept under `research/data/kepler/`; each file's MAST URL, target, quarter, byte count, usable cadence count, and SHA-256 are listed in `research/results/real_kepler_summary.json`.
 
-Retrieve Kepler long-cadence light curves from MAST through `astroquery.mast.Observations`. Preserve the original FITS files, observation/product metadata, MAST query timestamp, target and quarter identifiers, archive URLs, byte counts, and SHA-256 digests. Prefer PDCSAP flux, discard non-finite flux/time and non-positive quality rows under an explicitly recorded quality mask, and normalize each quarter independently by its median. Do not stitch across quarter discontinuities without a documented transform. Keep each target wholly in one analysis partition; use one quarter/segment only to estimate noise and different quarter/segments for injection evaluation. A target is never used in both tuning and final evaluation.
+PDCSAP flux is filtered to finite positive flux with `SAP_QUALITY == 0`. Each file is median filtered and normalized, then target segments are time sorted and deduplicated. For confirmed targets, catalog transit neighborhoods are interpolated over before injection. Controls are not altered and receive no injected signal. The deterministic first 10 targets per group form development samples; the remaining 20 per group are held out.
 
-Inject periodic box transits at catalog periods into held-out archived flux residuals. Stratify trial counts equally over targets, depths and the three frozen gap conditions (random, periodic downlink, combined). Seed each trial from SHA-256 of `target_id|segment_id|gap|trial_index`, so the trial is independent of execution order. Compare recovered periods against the catalog period using the prespecified relative tolerance of 1%; count a trial as a false positive if the strongest BLS candidate is outside tolerance. Report target-clustered bootstrap 95% intervals alongside trial counts; do not treat injections within one target as independent astronomical targets. Compare the period grid and power ranking with Astropy `BoxLeastSquares`; Lightkurve is an optional independent I/O and preprocessing cross-check, not ground truth.
+## Injection and scoring
 
-## Required output and provenance
+The 1,000 trials are distributed over the 30 confirmed targets, random/periodic/combined gap patterns, and 500/1,000/2,000 ppm depths. Random masking removes 10% of cadences. Periodic masking removes `t mod 30 d < 1.5 d`; combined masking applies both. Epochs are seeded and offset from catalog transit epochs. Period search uses 2,500 geometrically spaced periods from 0.8 d to `min(20 d, observed baseline / 3)` and does not use the known period to narrow the search. The duration grid is centered on the catalog duration. Recovery is relative period error at most 1%.
 
-`REAL_DATA_RESULTS.csv` must contain one row per trial and fields for target, segment, catalog period, injected period/depth, noise estimate, gap pattern, seed, recovery flag, recovered period, relative error, false-positive flag, backend, and source checksums. `real_data_manifest.json` must record API/query version, all selected/excluded targets, exact parameters, file checksums, software versions, and execution timestamp. This report is deliberately not populated with invented observational metrics.
+A separate unmodified-control run for each gap pattern flags a best candidate at robust MAD-based SNR >= 7. This is a threshold-crossing diagnostic for these selected DR25 false-positive objects, not an instrument false-alarm rate. Injections that fail the period tolerance are recorded as misses/wrong periods and are not counted as control false positives.
 
-## Current execution status
+## Results and reproducibility
 
-The public catalog query succeeded and is preserved with provenance. A MAST filtered query for the first provisional target returned no rows, and a retry timed out; no light-curve FITS file has been obtained. Therefore the 30-target archive sample, controls, and injection experiment are not yet executed. `REAL_DATA_RESULTS.csv` is intentionally header-only. The optional dependencies are recorded in `research/requirements.txt`, but an end-to-end campaign runner has not yet been implemented or validated. Do not infer that protocol completion means experimental completion.
+The campaign recovered 807 of 1,000 injected periods overall: 273/334 random-gap trials (81.7%), 269/333 periodic-gap trials (80.8%), and 265/333 combined-gap trials (79.6%). Held-out recovery across 20 targets was 82.3%, 82.7%, and 80.5%, respectively. By injection depth, recovery was 221/360 (61.4%) at 500 ppm, 317/360 (88.1%) at 1,000 ppm, and 269/280 (96.1%) at 2,000 ppm. The 7-MAD control threshold crossed on 24/30, 24/30, and 22/30 controls across the three patterns, showing that threshold alone does not vet candidates.
 
-## Reference sources
+- Trial-level records: `REAL_DATA_RESULTS.csv`.
+- Observation/file manifest, backend baselines, uncertainty intervals, and aggregate results: `research/results/real_kepler_summary.json`.
+- Retrieval/coverage errors: `research/results/real_kepler_failures.csv` (header-only for this successful run).
+- Reproduce with `python research/real_kepler_campaign.py --targets 30 --trials 1000 --controls 30` after installing `engine/requirements-lock.txt`.
 
-- NASA Exoplanet Archive, [Kepler Stellar data resources](https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_stellar_docs.html) and [TAP/API documentation](https://exoplanetarchive.ipac.caltech.edu/docs/program_interfaces.html).
-- STScI MAST, [API Advanced Search](https://outerspace.stsci.edu/spaces/MASTDOCS/pages/153686876/API%2BAdvanced%2BSearch).
-- NASA Exoplanet Archive, [Kepler data products overview](https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_Data_Products_Overview.html).
+The raw archive files are committed so cached-data reproduction is possible. The script still reads MAST directory listings before reusing cached files.
+
+## Limitations
+
+This deterministic sample is not population representative. PDCSAP processing, per-file median filtering, native-transit interpolation, a catalog-duration prior, box-shaped synthetic injections, and imposed gap masks affect the measured rates. The DR25 false-positive controls are not pure noise. No Kepler pipeline completeness, exoplanet discovery, physical validation, or originality claim follows from these results.
+
+## References
+
+See the cited MAST archive and DR25 catalog papers in `research/01-transit-gaps/main.tex`. The campaign uses publicly archived inputs; exact source checksums are retained in the JSON manifest.

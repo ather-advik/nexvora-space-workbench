@@ -1,17 +1,42 @@
-# Phase III reproducibility guide
+# Reviewer reproduction guide
 
-## Current release evidence
+## Software and numerical suite
 
-The repository's existing synthetic experiments can be reproduced with `python research/run_experiments.py` in an environment satisfying `engine/requirements-lock.txt`. These fixtures are software benchmarks and do not contain archive observations or physical hardware telemetry. Use `python -m pytest -q tests` for the current numerical suite, `npm ci && npm run build && npm run test:e2e` in `web/`, and `lake build` plus the repository Lean axiom audit in `lean/`.
+Use the repository's Python lock file and Node lock file. The current Python package requires Python 3.11+; the verified CI run uses Python 3.13. From the repository root:
+
+```sh
+python -m pip install -r engine/requirements-lock.txt
+python -m pip install --no-deps ./engine
+python -m pytest -q tests
+python research/run_experiments.py
+```
+
+For the browser app:
+
+```sh
+cd web
+npm ci
+npm audit --audit-level=high
+npm run build
+npm run test:e2e
+```
+
+The end-to-end suite checks transit BLS, the 3D reaction-wheel model and fault injection, orbit/power with geometric eclipse, telemetry integrity/compression, theorem labels, and offline Python execution. GitHub Actions builds static output and deploys Pages; Pyodide runs in the browser, not on a static-hosting server.
 
 ## Archived Kepler campaign
 
-The catalog snapshot is `research/data/q1_q17_dr25_confirmed_koi.csv`; verify it against `research/data/real_data_manifest.json`. The real-data protocol is `research/REAL_DATA_PROTOCOL.md`. `REAL_DATA_RESULTS.csv` is currently header-only because no archived light curve has been retrieved or processed. An end-to-end campaign runner remains to be implemented. Never fill the results with generated fixtures. Preserve downloaded original FITS files outside Git if archive size is too large, and publish their checksums and exact MAST product identifiers in the manifest. Keep held-out targets separate from tuning.
+The committed `REAL_DATA_RESULTS.csv`, 82 MAST FITS files, and `research/results/real_kepler_summary.json` correspond to successful Actions campaign 51742956373. Re-run with:
 
-## Hardware campaign
+```sh
+python research/real_kepler_campaign.py --targets 30 --trials 1000 --controls 30
+```
 
-No physical telemetry is currently available. Follow `HARDWARE_VALIDATION_PROTOCOL.pdf`; label every run and raw file with measured provenance. Stop if board/sensor/servo identities or supply limits are uncertain. Keep the raw acquisition and calibration files immutable.
+The run records individual seeds, injected depths and epochs, period error, backend, source checksums, and control detections. Its threshold crosses frequently on DR25 false-positive controls; do not interpret it as an astrophysical reliability or Kepler pipeline completeness result. See `research/REAL_DATA_PROTOCOL.md` for implemented design and limitations.
 
-## Releasing
+## Hardware boundary
 
-Rebuild from the tagged source, run full CI and local package checks, and verify artifact checksums. PyPI and Zenodo account-side steps remain unperformed and require their respective owner authorization. A GitHub release or DOI is not a scientific review.
+No physical telemetry is included. MG90S/MPU6050-style models support actuator identification and simulation only. A future bench run must preserve immutable raw files and device identity, calibration, units, timestamps, power limits, and session-level validation partitions. No flight qualification or physical validation is claimed.
+
+## Distribution and review
+
+Wheel and sdist build, `twine check`, and wheel-install smoke checks run in CI. The Python files are attached to the GitHub release; PyPI publication is separate. Lean statements shown in the UI are built with the pinned Mathlib target and axiom audit. Internal AI-assisted adversarial passes are documented in `REVIEW_SUMMARY.md`; no independent external or peer review has occurred.

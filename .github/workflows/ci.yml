@@ -23,6 +23,15 @@ jobs:
           path: research/results/
           retention-days: 30
       - run: python -m pip install pip-audit && pip-audit
+      - run: python -m pip install build twine
+      - run: python -m build engine --outdir dist
+      - run: python -m twine check dist/*
+      - run: python -m pip install --no-deps --target dist/install dist/*.whl && PYTHONPATH=dist/install python -c "from nexvora_space.orbit import period; assert period(6_778_137) > 5000"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexvora-space-python-0.3.0-${{ github.run_id }}
+          path: dist/nexvora_space-0.3.0*
+          retention-days: 30
 
   web:
     runs-on: ubuntu-latest

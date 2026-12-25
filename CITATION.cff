@@ -6,11 +6,12 @@ title: NEXVORA Space Workbench
 authors:
   - family-names: Bhange
     given-names: Advik
-version: 0.2.0
-date-released: 2026-12-24
+version: 0.3.0
+date-released: 2026-12-25
 url: https://github.com/ather-advik/nexvora-space-workbench
 license: MIT
 abstract: >-
   Educational and research software for reproducible space-science numerical
   kernels and a browser-based mission analysis workstation. Simulated,
   archived, and physically measured inputs must be distinguished.
+

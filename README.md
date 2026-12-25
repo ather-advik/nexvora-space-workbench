@@ -1,6 +1,6 @@
 # NEXVORA Space Workbench
 
-NEXVORA is an independent scientific Python package and browser based aerospace engineering workstation. Version 0.2.0 contains executable orbital, transit, actuator identification, attitude propagation, power and telemetry tools. All bundled study results are simulated numerical experiments unless explicitly marked otherwise.
+NEXVORA is an independent scientific Python package and browser based aerospace engineering workstation. Version 0.3.0 contains executable orbital, transit, actuator identification, attitude propagation, power and telemetry tools. All bundled study results are simulated numerical experiments unless explicitly marked otherwise.
 
 ```mermaid
 flowchart LR
@@ -74,7 +74,7 @@ cd web && npm ci && npm audit --audit-level=high && npm run build && npm run tes
 pip-audit -r engine/requirements-lock.txt
 ```
 
-GitHub Actions runs 27 Python tests, reproducible numerical experiments, a pip dependency audit and wheel/sdist smoke check; npm audit, static build, six Chromium end-to-end checks (including offline engine reuse and a failed-wheel simulation), Lean build/axiom audit, warning-free final-pass LaTeX compilation, and GitHub Pages deployment. The latest successful full workflow is 51744630891. Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for reporting. PyPI publication is separate from the GitHub release.
+GitHub Actions runs 27 Python tests, reproducible numerical experiments, a pip dependency audit and wheel/sdist smoke check; npm audit, static build, six Chromium end-to-end checks (including offline engine reuse and a failed-wheel simulation), Lean build/axiom audit, warning-free final-pass LaTeX compilation, and GitHub Pages deployment. The latest successful full workflow is [51746008636](https://github.com/ather-advik/nexvora-space-workbench/actions/runs/51746008636). Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for reporting. The v0.3.0 wheel, source archive, manuscript PDFs and SHA-256 list are attached to the [GitHub release](https://github.com/ather-advik/nexvora-space-workbench/releases/tag/v0.3.0). PyPI publication is separate from the GitHub release.
 
 ## Research packages
 
@@ -91,3 +91,4 @@ GitHub Actions builds the static site and deploys the artifact to GitHub Pages a
 ## License
 
 MIT. See [LICENSE](LICENSE). Third-party attribution and source licensing are recorded separately in `provenance/`.
+

@@ -2,7 +2,7 @@
 
 **Repository:** https://github.com/ather-advik/nexvora-space-workbench  
 **Release candidate:** commit `3804da1` plus the compiled research PDFs and checksums  
-**Release state:** v0.3.0 assets staged after successful CI; GitHub release publication is the remaining action  
+**Release:** [v0.3.0](https://github.com/ather-advik/nexvora-space-workbench/releases/tag/v0.3.0), published with the Python wheel, source archive, three manuscript PDFs and SHA-256 manifest  
 **Pages:** https://ather-advik.github.io/nexvora-space-workbench/
 
 ## Completed
@@ -20,14 +20,15 @@
 
 ## Latest verification and blocker
 
-GitHub Actions run [51746008636](https://github.com/ather-advik/nexvora-space-workbench/actions/runs/51746008636) passed Python tests, experiments, audit and package checks; web build, six E2E tests and security audit; Lean; all three manuscript final-pass warning checks; and Pages deployment. The initial manuscript warning was fixed and the final compiled PDFs are saved under `research/pdfs/`. The deployed Pages site returned HTTP 200.
+GitHub Actions run [51746815744](https://github.com/ather-advik/nexvora-space-workbench/actions/runs/51746815744) passed Python tests, experiments, audit and package checks; web build, six E2E tests and security audit; Lean; all three manuscript final-pass warning checks; and Pages deployment. The initial manuscript warning was fixed and the final compiled PDFs are saved under `research/pdfs/`. The deployed Pages site returned HTTP 200.
 
-## Remaining before release
+## Release verification
 
-- Publish the v0.3.0 GitHub release with the verified wheel, sdist, three PDFs and `SHA256SUMS-v0.3.0.txt`; confirm the tag, assets and download checksums.
+The public release contains six assets: wheel, sdist, three research PDFs, and the SHA-256 manifest. The uploaded binary digests match the committed manifest. The release tag points to commit `aacd69ddf0e044491d1026c8538eda0227730074`; the final main-branch CI run also passed all jobs and deployed Pages.
 
 ## Evidence limits
 
 The Kepler data are archived observations with controlled injected signals, not a measurement of survey completeness. The control result is a method-specific threshold crossing count, not an astrophysical false-positive rate. The MG90S/MPU6050 setup is an actuator identification/simulation context; no physical bench session, flight qualification or hardware validation is claimed. Mission models are idealized and do not constitute mission design certification. Manuscripts are research drafts, not peer-reviewed publications. No Zenodo DOI or PyPI upload is claimed. AI assistance was used in code and documentation drafting; authorship, interpretation and publication claims remain subject to author review.
+
 
 

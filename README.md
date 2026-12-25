@@ -74,7 +74,7 @@ cd web && npm ci && npm audit --audit-level=high && npm run build && npm run tes
 pip-audit -r engine/requirements-lock.txt
 ```
 
-GitHub Actions runs Python tests, reproducible numerical experiments, and dependency audit; npm audit, static build, six Chromium end-to-end checks (including offline engine reuse), Lean build/axiom audit, LaTeX compilation, and GitHub Pages deployment. The latest successful validation is workflow run 51743337159. Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for reporting. Release wheels and source archives can be generated with `python -m build engine`; publication to PyPI is separate.
+GitHub Actions runs 27 Python tests, reproducible numerical experiments, a pip dependency audit and wheel/sdist smoke check; npm audit, static build, six Chromium end-to-end checks (including offline engine reuse and a failed-wheel simulation), Lean build/axiom audit, warning-free final-pass LaTeX compilation, and GitHub Pages deployment. The latest successful full workflow is 51744630891. Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for reporting. PyPI publication is separate from the GitHub release.
 
 ## Research packages
 

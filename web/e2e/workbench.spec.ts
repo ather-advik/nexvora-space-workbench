@@ -9,8 +9,10 @@ test('reaction wheel propagation renders 3D vehicle and telemetry',async({page})
  await page.goto('/'); await page.getByRole('button',{name:'ADCS / DIGITAL TWIN'}).click();
  await expect(page.getByText(/PID integral Ki/)).toBeVisible();
  await expect(page.locator('.threeCanvas canvas')).toBeVisible({timeout:30_000});
+ await page.getByLabel('Failed reaction wheel').selectOption('2');
  await page.getByRole('button',{name:/RUN ATTITUDE SIMULATION/}).click();
  await expect(page.getByText(/\d+\.\d+°/).last()).toBeVisible({timeout:100_000});
+ await expect(page.getByText(/Disabled wheel axes 2/)).toBeVisible();
  await expect(page.locator('.js-plotly-plot').first()).toBeVisible();
 });
 test('orbit and power module executes Python budget',async({page})=>{

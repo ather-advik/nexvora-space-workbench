@@ -80,6 +80,15 @@ def test_gyro_bias_and_noise_are_deterministic_and_separate_from_truth():
     assert np.array_equal(a['gyro_measured_rad_s'],b['gyro_measured_rad_s'])
     assert np.allclose(a['gyro_measured_rad_s'][:,0]-a['omega_rad_s'][:,0],.02,atol=.005)
 
+def test_reaction_wheel_actuator_effectiveness_fault_is_explicit():
+    out=simulate_attitude(duration_s=.2,dt=.02,desired_quaternion=(.98,.1,.1,.1),gravity_gradient_enabled=False,
+        kp_nm_rad=.004,ki_nm_rad_s=0,kd_nm_s_rad=0,actuator_effectiveness=(0,1,.5))
+    assert np.all(out['wheel_torque_nm'][:,0]==0)
+    assert np.any(np.abs(out['wheel_torque_nm'][:,1])>0)
+    assert np.any(np.abs(out['wheel_torque_nm'][:,2])>0)
+    assert out['actuator_fault_axes']==[0,2]
+    with np.testing.assert_raises(ValueError): simulate_attitude(actuator_effectiveness=(1.,-0.1,1.))
+
 def test_pid_robustness_monte_carlo_is_seeded():
     a=pid_robustness_monte_carlo(samples=4,seed=9,duration_s=.5,dt=.02)
     b=pid_robustness_monte_carlo(samples=4,seed=9,duration_s=.5,dt=.02)
@@ -136,3 +145,4 @@ def test_gap_noise_study_is_seed_reproducible():
     a=transit_gap_noise_sweep(**kw); b=transit_gap_noise_sweep(**kw)
     assert a['rows']==b['rows'] and a['trial_count']==6
     assert all(0<=r['cell_recovery_wilson95_low']<=r['cell_recovery_wilson95_high']<=1 for r in a['rows'])
+

@@ -31,7 +31,7 @@ def simulate_attitude(duration_s=20.,dt=.02,inertia_kg_m2=(.012,.010,.008),wheel
                       gravity_gradient_enabled=True,gravity_gradient_radius_m=6_778_137.,gravity_mu_m3_s2=3.986004418e14,
                       gravity_direction_inertial=(1.,0.,0.),initial_wheel_momentum_nms=(0.,0.,0.),
                       wheel_viscous_nm_per_rad_s=0.,wheel_coulomb_nm=0.,gyro_bias_rad_s=(0.,0.,0.),
-                      gyro_noise_std_rad_s=0.,sensor_seed=17):
+                      gyro_noise_std_rad_s=0.,sensor_seed=17,actuator_effectiveness=(1.,1.,1.)):
     """Integrate quaternion attitude and orthogonal wheel momentum with RK4.
 
     PID output requests body torque, realized by equal/opposite wheel torque.
@@ -50,6 +50,8 @@ def simulate_attitude(duration_s=20.,dt=.02,inertia_kg_m2=(.012,.010,.008),wheel
     rg=rg/np.linalg.norm(rg)
     hb=np.asarray(initial_wheel_momentum_nms,float); bias=np.asarray(gyro_bias_rad_s,float)
     if hb.shape!=(3,) or np.any(np.abs(hb)>max_wheel_momentum_nms) or bias.shape!=(3,): raise ValueError("initial wheel momentum and gyro bias must be 3-vectors; momentum within limits")
+    effectiveness=np.asarray(actuator_effectiveness,float)
+    if effectiveness.shape!=(3,) or np.any(~np.isfinite(effectiveness)) or np.any((effectiveness<0)|(effectiveness>1)): raise ValueError("actuator effectiveness must be a 3-vector in [0, 1]")
     axes=np.eye(3); qd=_qnorm(desired_quaternion); q0=_qnorm(initial_quaternion)
     rng=np.random.default_rng(sensor_seed)
     t=np.arange(0.,duration_s+dt/2,dt); n=len(t); state=np.r_[w0,hb,q0]; integ=np.zeros(3)
@@ -65,7 +67,7 @@ def simulate_attitude(duration_s=20.,dt=.02,inertia_kg_m2=(.012,.010,.008),wheel
         w_meas=w+bias+rng.normal(0.,gyro_noise_std_rad_s,3)
         requested=kp_nm_rad*err+ki_nm_rad_s*integ-kd_nm_s_rad*w_meas
         # A motor torque u applies body torque -A*u.
-        motor=np.clip(-requested,-max_wheel_torque_nm,max_wheel_torque_nm)
+        motor=np.clip(-requested,-max_wheel_torque_nm,max_wheel_torque_nm)*effectiveness
         desired_motor=-requested
         saturated=np.abs(motor-desired_motor)>1e-12
         integ += np.where(saturated & (err*requested>0),0.,err*dt)
@@ -112,7 +114,8 @@ def simulate_attitude(duration_s=20.,dt=.02,inertia_kg_m2=(.012,.010,.008),wheel
             "wheel_speed_rad_s":wheel_h/wheel_inertia_kg_m2,"disturbance_nm":dist,"attitude_angle_deg":attitude,
             "attitude_error_deg":signed,"attitude_error_magnitude_deg":angle,"closed_loop_metrics":metrics,
             "max_rate_rad_s":float(np.max(np.linalg.norm(rates,axis=1))),"final_error_deg":float(angle[-1]),
-            "classification":"simulated","model":"rigid-body Euler equation with orthogonal reaction wheels; RK4; viscous/Coulomb wheel friction, gyro bias/noise, gravity-gradient and sinusoidal external torque"}
+            "actuator_effectiveness":effectiveness,"actuator_fault_axes":np.flatnonzero(effectiveness<1.).tolist(),
+            "classification":"simulated","model":"rigid-body Euler equation with orthogonal reaction wheels; RK4; wheel torque/momentum saturation, viscous/Coulomb friction, actuator effectiveness faults, gyro bias/noise, gravity-gradient and sinusoidal external torque"}
 
 
 def pid_robustness_monte_carlo(samples=100,seed=20261225,duration_s=8.,dt=.02):

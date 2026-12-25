@@ -16,7 +16,7 @@ How does seeded altitude input uncertainty propagate to idealized transfer delta
 \section{Methods}
 The uncertainty experiment draws 50,000 altitudes with fixed seed 71000, evaluates the package's two-body Hohmann calculation, and reports the mean, standard deviation and empirical 5th/95th percentiles.
 
-The run protocol is in \texttt{research/run\_experiments.py}; results are in \texttt{research/results/mission\_uncertainty.json}. This estimates one selected altitude uncertainty distribution; it is not a full mission uncertainty model.
+The run protocol is in \texttt{run\_experiments.py}; numerical results are in \texttt{mission\_uncertainty.json}. This estimates one selected altitude uncertainty distribution; it is not a full mission uncertainty model.
 
 The power experiment uses a circular orbit radius of 6,878,137 m, 30 W panel peak, 0.28 panel efficiency, incidence cosine 0.9, 0.36 eclipse fraction, constant 7 W load and one day duration. Net energy at 120, 60, 30 and 15 s steps is compared with a 1 s reference. A separate circular-orbit 400 km Cowell propagation includes first-order Earth J2 and is compared at one orbit with SciPy DOP853 ($rtol=2.3\times10^{-14}$, $atol=10^{-9}$). RK4 output is evaluated at the exact requested final time, including a shortened final step. A finite power-ledger step grid can alias eclipse transitions, so monotonic error reduction is not assumed.
 \section{Results}

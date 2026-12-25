@@ -75,10 +75,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-science
-      - name: Compile all research drafts twice for references
+      - name: Compile manuscripts and reject final-pass LaTeX warnings
         run: |
           for dir in research/01-transit-gaps research/02-actuator-identification research/03-mission-uncertainty; do
-            (cd "$dir" && pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex && pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex)
+            (cd "$dir" && \
+              pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex > first-pass.log && \
+              pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex > second-pass.log && \
+              pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex > final-pass.log && \
+              if grep -E 'Overfull|Underfull|LaTeX Warning|Package .* Warning' final-pass.log; then echo "Unresolved LaTeX warning in $dir"; exit 1; fi)
           done
       - uses: actions/upload-artifact@v4
         with:

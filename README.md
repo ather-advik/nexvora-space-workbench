@@ -65,6 +65,14 @@ The best BLS candidate exceeded a 7-MAD SNR threshold on 24/30, 24/30, and 22/30
 
 These experiments validate software behavior under specified synthetic assumptions; they do not validate a physical spacecraft or establish operational performance. Full protocols and limitations are in the three manuscript packages.
 
+### Archived Kepler Q1 cross-check (limited observational software check)
+
+`python research/real_kepler_validation.py` downloads four public Q1 long-cadence PDCSAP light curves from MAST, checks each file against the SHA-256 recorded in `research/real_kepler_q1_targets.json`, and compares the package's Astropy and NumPy BLS backends. The check crosses two flux treatments (median and 301-cadence rolling-median normalization) with 2,500- and 5,000-sample period grids, writing 32 rows to `research/results/real_kepler_q1_validation.csv`. Raw FITS files stay outside the repository.
+
+In this selected four-target check, the two catalog-confirmed controls had best grid errors of 0.0207% (KIC 10666592, catalog period 2.204735417 d) and 0.00434% (KIC 8191672, 3.548465446 d). The two catalog false-positive controls did not recover their catalog periods within this search: best errors were 350% (KIC 1433962, 1.592633181 d) and 69.6% (KIC 2014991, 6.49676881 d). These four hand-selected targets are a reproducibility/sanity check, not a blinded benchmark, a sensitivity estimate, an independent discovery, or a validation of the model's false-positive classifier. Reported box depths are algorithm outputs and are not vetted physical transit depths. Results depend on one Q1 segment, the stated search range, cadence quality filtering and detrending choice; catalog dispositions are comparison labels, not labels inferred by NEXVORA.
+
+Source products: [MAST Kepler archive](https://archive.stsci.edu/missions-and-data/kepler); catalog comparison: [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/intro.html). The retrieval, hash check, data cleaning, backend comparison and tests were AI-assisted implementation. A human maintainer must reproduce and review the result before claiming independent student achievement or using it in a submission.
+
 ## Validation and security
 
 ```sh

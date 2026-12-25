@@ -1,0 +1,11 @@
+{
+  "catalog_as_of": "2026-12-25",
+  "catalog_source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select%20kepid%2Ckepoi_name%2Ckoi_period%2Ckoi_disposition%20from%20cumulative%20where%20kepid%20in%20(10666592%2C8191672%2C1433962%2C2014991)&format=csv",
+  "observation_source": "NASA Mikulski Archive for Space Telescopes (MAST), Kepler Q1 long-cadence PDCSAP FITS",
+  "targets": [
+    {"kic": 10666592, "koi": "K00002.01", "catalog_period_d": 2.204735417, "disposition": "CONFIRMED", "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0106/010666592/kplr010666592-2009166043257_llc.fits", "sha256": "37faa7dc82fa5d9ec6d794369d93def0d78a49c91e61cf19bb4cafe571bb8f6c"},
+    {"kic": 8191672, "koi": "K00018.01", "catalog_period_d": 3.548465446, "disposition": "CONFIRMED", "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0081/008191672/kplr008191672-2009166043257_llc.fits", "sha256": "71a3ecb678bc394b42fd3b3072eb1f65fcacf88ad829547eba2745469298bd96"},
+    {"kic": 1433962, "koi": "K00982.01", "catalog_period_d": 1.592633181, "disposition": "FALSE POSITIVE", "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0014/001433962/kplr001433962-2009166043257_llc.fits", "sha256": "011095a55fa5f5db0d6e45f3cd99d997717feef40bf6b5e76c1e0f3fe1b3b094"},
+    {"kic": 2014991, "koi": "K02178.01", "catalog_period_d": 6.496768810, "disposition": "FALSE POSITIVE", "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0020/002014991/kplr002014991-2009166043257_llc.fits", "sha256": "f754d421b0f101950b8285a5c3811a208d62561ac61c8498cb6a03e5de691939"}
+  ]
+}

@@ -1,0 +1,23 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\title{NEXVORA Space Workbench\\Scientific Validation Status}
+\author{Advik Bhange}
+\date{Phase III execution record, 25 December 2026}
+\begin{document}
+\maketitle
+\section*{Scope and evidence boundary}
+This report distinguishes reproducible software tests from astronomical observation, physical hardware testing, mathematical proof, and independent review. It records the current evidence state and does not interpret missing evidence as a successful experiment.
+\section*{Existing software evidence}
+The v0.2.0 repository contains a Python scientific package, static Next.js/Pyodide interface, Three.js/R3F model, Plotly plots, synthetic transit and actuator fixtures, orbital/power and telemetry modules, Lean 4 proofs, and three manuscript drafts. The last published release is v0.2.0. GitHub Actions run 51730006358 completed successfully for Python, web, and Lean CI on the documentation commit. Those checks are software/build evidence only.
+\section*{Phase III observations}
+No archived MAST light curve was downloaded or analyzed in this execution checkpoint; therefore no real-data completeness, false-positive rate, or period-error result is reported. Existing transit statistics (270 synthetic trials) remain synthetic. Local Windows serial enumeration found COM3--COM6 identified as Standard Serial over Bluetooth; no ESP32 device was identified and no physical experiment was performed. The existing attitude and orbital modules are numerical models, not flight-qualified simulations. Existing Lean verification results apply only to the committed theorem set; expanded Phase III propositions have not been added. No independent scientific review has occurred.
+\section*{Distribution and release}
+The GitHub repository and Pages deployment exist. PyPI name lookup returned HTTP 404 on the check date; name availability is time-sensitive. PyPI upload and Zenodo DOI creation were not performed. They require package-owner/author approval and account-side configuration. No new v0.3.0 release has been published.
+\section*{Reproducibility and limitations}
+The archival validation protocol is in \texttt{research/REAL\_DATA\_PROTOCOL.md}; it defines target selection, holdout separation, trial seeding, provenance, and outputs, but is not a substitute for executed results. Hardware collection requirements are in \texttt{HARDWARE\_VALIDATION\_PROTOCOL.pdf}. See \texttt{FINAL\_EXECUTION\_REPORT.md} for a workstream checklist and exact remaining actions.
+\section*{AI disclosure}
+AI assistance was used to draft and edit code and documentation. Student authorship, interpretation, data provenance, and any claims must be reviewed by the named author before external submission. This document does not claim peer review, discovery, physical validation, or publication.
+\end{document}

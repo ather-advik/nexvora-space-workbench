@@ -1,0 +1,20 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\title{Student Mastery and Technical Interview Guide}
+\author{NEXVORA Space Workbench}
+\date{Phase III}
+\begin{document}
+\maketitle
+\begin{enumerate}
+\item Derive the two-body period formula and check units when radius is entered in metres. State the central-body and orbit assumptions.
+\item Explain how transit duration, depth, cadence, white noise, correlated stellar variability, and periodic observation gaps affect a Box Least Squares recovery.
+\item Identify how random row-wise train/test splitting leaks time-series structure. Design a session-level actuator holdout and explain which parameters may be tuned on training data.
+\item Explain an ARX coefficient and why a high $R^2$ does not establish physical validity. Identify friction, saturation, deadband, sensor bias, and unmodeled dynamics.
+\item Halve an eclipse or attitude integration step and quantify the numerical change. Separate discretization error from uncertainty in physical inputs and model assumptions.
+\item Distinguish simulated, archived, and physically measured inputs. Give the required provenance, checksums, calibration, and uncertainty record for each.
+\item Explain static hosting versus browser-local Pyodide and an API backend. Discuss reproducibility, dependency size, security, testing, and offline operation.
+\item Review a failed transit injection or saturated wheel case. Report the failure rather than dropping it, and explain how it affects the interval and scope of a conclusion.
+\end{enumerate}
+For interviews, require candidates to distinguish numerical correctness, model validity, observational evidence, physical validation, and flight qualification. Unsupported experimental claims are a blocking review finding.
+\end{document}

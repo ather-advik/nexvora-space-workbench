@@ -1,0 +1,255 @@
+{
+  "status": "catalog retrieval succeeded; light-curve retrieval and injection experiment not executed",
+  "source": "NASA Exoplanet Archive TAP, q1_q17_dr25_koi",
+  "query": "select kepid,kepoi_name,koi_period,koi_disposition,koi_time0bk,koi_duration,koi_depth from q1_q17_dr25_koi where koi_disposition='CONFIRMED' and koi_period>0 order by kepid",
+  "source_url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+kepid%2Ckepoi_name%2Ckoi_period%2Ckoi_disposition%2Ckoi_time0bk%2Ckoi_duration%2Ckoi_depth+from+q1_q17_dr25_koi+where+koi_disposition%3D%27CONFIRMED%27+and+koi_period%3E0+order+by+kepid&format=csv",
+  "rows": 2731,
+  "sha256": "964cd3b9ea5ed019fbe35a8f6d99e2564f07bbff98f95d042758ba880f685d82",
+  "selection": "First 30 unique KIC IDs in ascending order from confirmed targets with positive DR25 period. This is a deterministic provisional catalog sample, not a coverage-filtered final sample.",
+  "provisional_targets": [
+    {
+      "kepid": "757450",
+      "kepoi_name": "K00889.01",
+      "koi_period": "8.884922995",
+      "koi_time0bk": "169.991686",
+      "koi_duration": "2.07004",
+      "koi_depth": "16053.4"
+    },
+    {
+      "kepid": "1026957",
+      "kepoi_name": "K00958.01",
+      "koi_period": "21.76129812",
+      "koi_time0bk": "166.540438",
+      "koi_duration": "1.243",
+      "koi_depth": "1300.7"
+    },
+    {
+      "kepid": "1161345",
+      "kepoi_name": "K00984.01",
+      "koi_period": "4.28746668",
+      "koi_time0bk": "262.06245",
+      "koi_duration": "1.5693",
+      "koi_depth": "790.1"
+    },
+    {
+      "kepid": "1432789",
+      "kepoi_name": "K00992.01",
+      "koi_period": "9.93146307",
+      "koi_time0bk": "136.49128",
+      "koi_duration": "5.678",
+      "koi_depth": "398.6"
+    },
+    {
+      "kepid": "1717722",
+      "kepoi_name": "K03145.01",
+      "koi_period": "4.53702121",
+      "koi_time0bk": "132.1846",
+      "koi_duration": "1.813",
+      "koi_depth": "504.4"
+    },
+    {
+      "kepid": "1718189",
+      "kepoi_name": "K00993.02",
+      "koi_period": "13.0607936",
+      "koi_time0bk": "137.63148",
+      "koi_duration": "3.215",
+      "koi_depth": "236.6"
+    },
+    {
+      "kepid": "1718958",
+      "kepoi_name": "K04053.01",
+      "koi_period": "1.41975831",
+      "koi_time0bk": "132.92",
+      "koi_duration": "1.429",
+      "koi_depth": "60.9"
+    },
+    {
+      "kepid": "1724719",
+      "kepoi_name": "K04212.01",
+      "koi_period": "5.79179934",
+      "koi_time0bk": "133.35814",
+      "koi_duration": "3.474",
+      "koi_depth": "118.5"
+    },
+    {
+      "kepid": "1725016",
+      "kepoi_name": "K01007.01",
+      "koi_period": "7.40742502",
+      "koi_time0bk": "355.49652",
+      "koi_duration": "3.675",
+      "koi_depth": "442"
+    },
+    {
+      "kepid": "1849702",
+      "kepoi_name": "K02538.01",
+      "koi_period": "39.8312536",
+      "koi_time0bk": "155.6409",
+      "koi_duration": "2.442",
+      "koi_depth": "388.8"
+    },
+    {
+      "kepid": "1865042",
+      "kepoi_name": "K01002.01",
+      "koi_period": "3.4815917",
+      "koi_time0bk": "132.98828",
+      "koi_duration": "1.8069",
+      "koi_depth": "135.2"
+    },
+    {
+      "kepid": "1871056",
+      "kepoi_name": "K01001.01",
+      "koi_period": "40.8065333",
+      "koi_time0bk": "155.71586",
+      "koi_duration": "13.135",
+      "koi_depth": "313.9"
+    },
+    {
+      "kepid": "1872821",
+      "kepoi_name": "K02351.01",
+      "koi_period": "10.27380957",
+      "koi_time0bk": "134.65748",
+      "koi_duration": "3.252",
+      "koi_depth": "352.8"
+    },
+    {
+      "kepid": "1873513",
+      "kepoi_name": "K04928.01",
+      "koi_period": "3.290304098",
+      "koi_time0bk": "131.90944",
+      "koi_duration": "1.7215",
+      "koi_depth": "13552.6"
+    },
+    {
+      "kepid": "1995519",
+      "kepoi_name": "K02634.01",
+      "koi_period": "19.9401211",
+      "koi_time0bk": "142.34849",
+      "koi_duration": "4.283",
+      "koi_depth": "758.9"
+    },
+    {
+      "kepid": "1996180",
+      "kepoi_name": "K02534.01",
+      "koi_period": "3.02558494",
+      "koi_time0bk": "134.36744",
+      "koi_duration": "3.0008",
+      "koi_depth": "128.3"
+    },
+    {
+      "kepid": "2142522",
+      "kepoi_name": "K02403.01",
+      "koi_period": "13.32354078",
+      "koi_time0bk": "134.03671",
+      "koi_duration": "3.873",
+      "koi_depth": "116.6"
+    },
+    {
+      "kepid": "2161536",
+      "kepoi_name": "K02130.01",
+      "koi_period": "16.85592593",
+      "koi_time0bk": "138.26808",
+      "koi_duration": "2.309",
+      "koi_depth": "871.5"
+    },
+    {
+      "kepid": "2164169",
+      "kepoi_name": "K01029.01",
+      "koi_period": "32.3122867",
+      "koi_time0bk": "133.867",
+      "koi_duration": "6.569",
+      "koi_depth": "677.8"
+    },
+    {
+      "kepid": "2165002",
+      "kepoi_name": "K00999.02",
+      "koi_period": "47.3329299",
+      "koi_time0bk": "151.41614",
+      "koi_duration": "2.708",
+      "koi_depth": "931.5"
+    },
+    {
+      "kepid": "2302548",
+      "kepoi_name": "K00988.01",
+      "koi_period": "10.38122447",
+      "koi_time0bk": "268.02421",
+      "koi_duration": "2.715",
+      "koi_depth": "801.5"
+    },
+    {
+      "kepid": "2304320",
+      "kepoi_name": "K02033.01",
+      "koi_period": "16.54081386",
+      "koi_time0bk": "133.95274",
+      "koi_duration": "2.5996",
+      "koi_depth": "370"
+    },
+    {
+      "kepid": "2307415",
+      "kepoi_name": "K02053.02",
+      "koi_period": "4.6126736",
+      "koi_time0bk": "132.7757",
+      "koi_duration": "3.0643",
+      "koi_depth": "133.2"
+    },
+    {
+      "kepid": "2438264",
+      "kepoi_name": "K00440.01",
+      "koi_period": "15.90688891",
+      "koi_time0bk": "177.9305",
+      "koi_duration": "3.9879",
+      "koi_depth": "924.7"
+    },
+    {
+      "kepid": "2438513",
+      "kepoi_name": "K01944.01",
+      "koi_period": "12.18420006",
+      "koi_time0bk": "139.05644",
+      "koi_duration": "2.5014",
+      "koi_depth": "499.3"
+    },
+    {
+      "kepid": "2439243",
+      "kepoi_name": "K02280.01",
+      "koi_period": "26.0203329",
+      "koi_time0bk": "154.5286",
+      "koi_duration": "4.965",
+      "koi_depth": "1164.4"
+    },
+    {
+      "kepid": "2441495",
+      "kepoi_name": "K00166.01",
+      "koi_period": "12.49340725",
+      "koi_time0bk": "138.462232",
+      "koi_duration": "2.2614",
+      "koi_depth": "715.7"
+    },
+    {
+      "kepid": "2442448",
+      "kepoi_name": "K02812.01",
+      "koi_period": "76.6139446",
+      "koi_time0bk": "153.79301",
+      "koi_duration": "10.22",
+      "koi_depth": "498.7"
+    },
+    {
+      "kepid": "2444412",
+      "kepoi_name": "K00103.01",
+      "koi_period": "14.91095177",
+      "koi_time0bk": "141.336726",
+      "koi_duration": "3.325",
+      "koi_depth": "864.5"
+    },
+    {
+      "kepid": "2556650",
+      "kepoi_name": "K02156.01",
+      "koi_period": "2.852348262",
+      "koi_time0bk": "132.044534",
+      "koi_duration": "0.7051",
+      "koi_depth": "1402.9"
+    }
+  ],
+  "mast_attempt": "MAST Filtered query for KIC 757450 returned zero matching rows; a free-text retry timed out at 30 s. No FITS was downloaded.",
+  "real_data_results_rows": 0,
+  "retrieved_at_utc": "2026-12-25 (clock time not recorded by retrieval command)",
+  "controls": "Not fetched; no false-positive control sample frozen."
+}

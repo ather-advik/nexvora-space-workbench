@@ -1,0 +1,3 @@
+# Optional archived-data validation environment; independent of runtime package.
+astroquery==0.4.11
+lightkurve==2.5.1

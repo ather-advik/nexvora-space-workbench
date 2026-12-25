@@ -1,0 +1,33 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\title{ECHO-X Bench Hardware Validation Protocol}
+\author{NEXVORA Space Workbench}
+\date{Collection protocol; no physical run claimed}
+\begin{document}
+\maketitle
+\section*{Purpose and safety boundary}
+This bench protocol identifies an MG90S servo/fixture with an MPU6050 and ESP32. It is not a spacecraft qualification test. Do not attach a flight article or human-bearing mechanism. Secure the servo horn, keep fingers clear, use current-limited regulated supply sized for servo stall current, share signal ground, and disconnect power before rewiring. Do not power the servo from an ESP32 GPIO or 3.3 V regulator. Confirm the exact board and sensor pinout from their own manufacturer documentation before wiring.
+\section*{Wiring}
+\begin{center}\begin{tabular}{ll}
+\toprule Signal & Connection \\
+\midrule
+ESP32 3V3 & MPU6050 VCC only if breakout accepts 3.3 V \\
+ESP32 GND & MPU6050 GND and servo supply negative (common reference) \\
+ESP32 SDA/SCL & MPU6050 SDA/SCL (I2C; verify board pin mapping) \\
+ESP32 PWM-capable GPIO & MG90S signal \\
+Regulated servo supply positive & MG90S V+ (voltage per servo documentation) \\
+\bottomrule
+\end{tabular}\end{center}
+Never infer the servo supply voltage from the connector. Verify the exact MG90S variant and vendor datasheet; stop if the unit is counterfeit/unknown or supply requirements cannot be established.
+\section*{Calibration and collection}
+Record board IDs, firmware commit, sensor range, sample rate, servo supply voltage/current, ambient temperature, fixture orientation, and calibration date. With servo detached, collect at least 60 s stationary IMU data at each of six orientations. Estimate gyro bias from stationary samples; estimate accelerometer offset/scale using a documented six-face procedure. Repeat the stationary run after the experiment. Reject runs with clipping, I2C errors, timing gaps, loose fixture, or thermal drift beyond the preregistered limit.
+\section*{Excitation and split}
+Use three distinct excitation sessions: step (small safe angle increments), chirp (low-to-high frequency below mechanical resonance), and seeded PRBS. Start at low amplitude and stop for binding, abnormal sound, overheating, or current-limit trips. Log monotonic timestamp, commanded angle/PWM, measured gyro axes, accelerometer axes, supply voltage/current when available, and status flags. Preserve raw immutable CSV plus metadata and SHA-256. Split by entire session: fit on sessions 1--2 and assess only the held-out session 3; repeat with the split rotated, never random-split adjacent time samples. Keep raw calibration records with all transformed data.
+\section*{Analysis and uncertainty}
+Report sampling jitter, missing packets, calibrated sensor bias/noise, actuator deadband and saturation, model residuals, R-squared, velocity RMSE in deg/s, confidence intervals from session-level resampling, and failure cases. Distinguish commanded servo angle from measured body attitude: an MPU6050 alone does not provide absolute attitude/yaw. Do not call servo position an attitude measurement. Report the mount geometry and axis transformation. Compare only like-for-like quantities.
+\section*{Reproduction template}
+Record operator, date, hardware IDs, wiring photograph, firmware hash, calibration, supply limits, environment, excitation parameters and seeds, session hashes, exclusions, model version, split, metrics, uncertainty, and deviations. Label every row \texttt{measured}. Never append simulated samples to measured files. Current project status: no target ESP32 was detected; no physical trial has been executed.
+\end{document}

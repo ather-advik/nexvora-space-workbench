@@ -28,7 +28,7 @@ flowchart LR
 The installable package supports Python 3.11+. The exact repository lock and CI run use Python 3.13.
 
 ```sh
-python -m pip install .
+python -m pip install ./engine
 python -m pip install pytest
 pytest -q
 nexvora-bench --trials 12 --seed 2026 --csv benchmark.csv --json benchmark.json
@@ -70,7 +70,7 @@ These experiments validate software behavior under specified synthetic assumptio
 python -m pytest -q tests
 python research/run_experiments.py
 cd web && npm ci && npm audit --audit-level=high && npm run build && npm run test:e2e
-python -m pip_audit -r engine/requirements-lock.txt
+pip-audit -r engine/requirements-lock.txt
 ```
 
 GitHub Actions runs Python tests, reproducible numerical experiments, and dependency audit; npm audit, static build, six Chromium end-to-end checks (including offline engine reuse), Lean build/axiom audit, and GitHub Pages deployment. The latest successful validation is workflow run 51741515506; subsequent commits rerun the checks. Dependency versions are pinned in Python lock metadata and `web/package-lock.json`. Review `SECURITY.md` for reporting. Release wheels and source archives can be generated with `python -m build engine`; publication to PyPI is separate.
@@ -90,4 +90,5 @@ GitHub Actions builds the static site and deploys the artifact to GitHub Pages a
 ## License
 
 MIT. See [LICENSE](LICENSE). Third-party attribution and source licensing are recorded separately in `provenance/`.
+
 

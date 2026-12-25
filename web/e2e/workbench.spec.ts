@@ -18,7 +18,7 @@ test('orbit and power module executes Python budget',async({page})=>{
  await expect(page.getByLabel('Sun beta angle')).toBeVisible();
  await page.getByRole('button',{name:/RUN ORBIT & POWER CASE/}).click();
  await expect(page.getByText(/\d+\.\d m\/s/)).toBeVisible({timeout:100_000});
- await expect(page.getByText('GEOMETRIC ECLIPSE')).toBeVisible();
+ await expect(page.getByText('GEOMETRIC ECLIPSE',{exact:true})).toBeVisible();
  await expect(page.getByText(/ENERGY (POSITIVE|DEFICIT)/)).toBeVisible();
 });
 test('telemetry integrity rejects corruption and compares lossless codecs',async({page})=>{

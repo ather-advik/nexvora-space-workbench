@@ -1,6 +1,7 @@
 """Generate deterministic numerical study artifacts used by the manuscript drafts."""
 import csv, json, sys
 from pathlib import Path
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))

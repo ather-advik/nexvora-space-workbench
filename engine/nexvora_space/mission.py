@@ -18,8 +18,7 @@ def simulate_power_budget(orbit_radius_m,panel_peak_w,load_w,eclipse_fraction,ba
     panel pointing projection. Battery charge/discharge losses and power limits
     are explicit; unmet load and curtailed generation are returned separately.
     """
-    vals=(orbit_radius_m,panel_peak_w,battery_capacity_wh,duration_s,step_s)
-    if min(vals)<=0 or load_w<0 or not 0<=eclipse_fraction<1 or not 0<panel_efficiency<=1 or not 0<=incidence_cosine<=1: raise ValueError("invalid power budget parameter")
+    if min(orbit_radius_m,battery_capacity_wh,duration_s,step_s)<=0 or panel_peak_w<0 or load_w<0 or not 0<=eclipse_fraction<1 or not 0<panel_efficiency<=1 or not 0<=incidence_cosine<=1: raise ValueError("invalid power budget parameter")
     if not 0<charge_efficiency<=1 or not 0<discharge_efficiency<=1 or max_charge_w<=0 or max_discharge_w<=0: raise ValueError("battery efficiencies and charge/discharge power limits must be positive")
     if not 0<=initial_battery_wh<=battery_capacity_wh: raise ValueError("initial charge must be within battery capacity")
     t=np.arange(0,duration_s+step_s/2,step_s); orb=2*np.pi*np.sqrt(orbit_radius_m**3/MU_EARTH); phase=t%orb
@@ -79,7 +78,9 @@ def propagate_orbit_j2(initial_position_m,initial_velocity_m_s,duration_s,dt_s,m
     r0=np.asarray(initial_position_m,float); v0=np.asarray(initial_velocity_m_s,float)
     if r0.shape!=(3,) or v0.shape!=(3,) or np.any(~np.isfinite(r0)) or np.any(~np.isfinite(v0)): raise ValueError("position and velocity must be finite 3-vectors")
     if np.linalg.norm(r0)<=body_radius_m or min(duration_s,dt_s,mu,body_radius_m)<=0 or j2<0: raise ValueError("invalid orbit propagation parameters")
-    times=np.arange(0.,duration_s+dt_s/2,dt_s); state=np.r_[r0,v0]; states=np.empty((len(times),6)); states[0]=state
+    times=np.arange(0.,duration_s,dt_s)
+    if len(times)==0 or times[-1] < duration_s: times=np.r_[times,duration_s]
+    state=np.r_[r0,v0]; states=np.empty((len(times),6)); states[0]=state
     def deriv(s):
         r=s[:3]; v=s[3:]; rn=np.linalg.norm(r); central=-mu*r/rn**3
         z2r2=(r[2]/rn)**2

@@ -89,7 +89,7 @@ def test_geometric_eclipse_matches_circular_analytic_limit():
     from math import asin
     r=6_778_137.; exact=asin(6_378_137/r)/np.pi
     assert abs(circular_eclipse_fraction(r)-exact)<1e-12
-    assert circular_eclipse_fraction(r,beta_angle_rad=np.deg2rad(70))==0
+    assert circular_eclipse_fraction(r,beta_angle_rad=np.deg2rad(75))==0
     result=simulate_geometric_power_budget(r,20,5,40,15,beta_angle_rad=0,duration_s=500,step_s=10)
     assert 0<result['eclipse_fraction']<.5 and np.all((result['battery_wh']>=0)&(result['battery_wh']<=40))
 
